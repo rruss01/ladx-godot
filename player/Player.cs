@@ -36,7 +36,8 @@ public partial class Player : CharacterBody2D
 
 	// --- Power bracelet ---
 	private CarriedObject _carried;            // what Link is lifting or carrying; null = empty-handed
-	private ItemPowerBracelet _liftedWith;     // the bracelet that lifted it (power, sounds)
+	private ItemButton _carryButton;
+	private AudioStream _throwSound;
 	public bool IsCarrying => _carried != null && IsInstanceValid(_carried);
 	public int PullProgress { get; private set; }
 	public int AdvancePull() => ++PullProgress;
@@ -436,7 +437,7 @@ public partial class Player : CharacterBody2D
 		if (ThrowPressed())
 		{
 			_carried.Throw(_facing);
-			PlayOneShot(_liftedWith?.ThrowSound);
+			PlayOneShot(_throwSound);
 			_carried = null;
 			return true;
 		}
@@ -445,38 +446,17 @@ public partial class Player : CharacterBody2D
 	}
 
 	// need to change: bombs can do the same thing
-	public void BeginCarrying(CarriedObject carried, ItemPowerBracelet bracelet)
+	public void BeginCarrying(CarriedObject carried, ItemButton button, AudioStream throwSound)
 	{
 		_carried = carried;
-		_liftedWith = bracelet;
+		_carryButton = button;
+		_throwSound = throwSound;
 		GetParent().AddChild(carried);
-	}
-
-	// Which equipped item is the bracelet, and on which button? Null if neither is.
-	private ItemPowerBracelet FindBracelet(out ItemButton button)
-	{
-		foreach (ItemButton b in Buttons)
-		{
-			if (Inventory.Instance.GetEquipped(b) is ItemPowerBracelet bracelet)
-			{
-				button = b;
-				return bracelet;
-			}
-		}
-
-		button = ItemButton.B;
-		return null;
 	}
 
 	// Throw on a fresh press of the bracelet's button. If the bracelet has been
 	// unequipped in the meantime, either button throws.
-	private bool ThrowPressed()
-	{
-		if (FindBracelet(out ItemButton button) != null)
-			return Input.IsActionJustPressed(ActionFor(button));
-
-		return Input.IsActionJustPressed(ActionFor(ItemButton.A)) || Input.IsActionJustPressed(ActionFor(ItemButton.B));
-	}
+	private bool ThrowPressed() => Input.IsActionJustPressed(ActionFor(_carryButton));
 
 	// Shows "name-direction" (e.g. grab-right) if the sprite sheet has it, otherwise the fallback
 	// animation, so the code works before every pose has been drawn.

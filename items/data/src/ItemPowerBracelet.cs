@@ -44,7 +44,7 @@ public partial class ItemPowerBracelet : ItemData
 		new Vector2(0, 8),   // down
 	];
 	
-	public Vector2 ProbePoint(Vector2 playerPos, Vector2I facing) => 
+	public static Vector2 ProbePoint(Vector2 playerPos, Vector2I facing) => 
 		playerPos + LiftProbe[SwordHitbox.DirectionIndex(facing)];
 
 	// The d-pad direction opposite to the way the player faces: the one you hold to pull.
@@ -66,6 +66,7 @@ public partial class ItemPowerBracelet : ItemData
 		player.LockMovement();
 
 		Vector2 probe = ProbePoint(player.GlobalPosition, player.Facing);
+		Bomb bomb = FindLiftableBomb(player, probe);
 		bool liftable = InteractiveTiles.Instance != null
 			&& InteractiveTiles.Instance.CanInteract(probe, Interaction.Lift, Power);
 		bool pulling = Input.IsActionPressed(PullAction(player.Facing, player));
@@ -83,18 +84,31 @@ public partial class ItemPowerBracelet : ItemData
 		if (player.AdvancePull() < PullTicks)
 			return;
 
-		if (InteractiveTiles.Instance.TryLift(probe, Power, out LiftedTile tile))
+		int dir = SwordHitbox.DirectionIndex(player.Facing);
+		CarriedObject carried = null;
+
+		if (bomb != null)
+			carried = CarriedObject.CreateFromBomb(player, bomb, dir, LiftStageTicks);
+		else if (InteractiveTiles.Instance.TryLift(probe, Power, out LiftedTile tile))
+			carried = CarriedObject.Create(player, tile, dir, LiftStageTicks);
+
+		if (carried != null)
 		{
-			CarriedObject carried = CarriedObject.Create(player, tile, SwordHitbox.DirectionIndex(player.Facing), LiftStageTicks);
-			player.BeginCarrying(carried, this);
+			player.BeginCarrying(carried, button, ThrowSound);
 			player.PlayOneShot(LiftSound);
 		}
-
 		player.ResetPull();
 	}
 
 	public override void OnRelease(Player player, ItemButton button)
 	{
 		player.ResetPull();
+	}
+	private static Bomb FindLiftableBomb(Player player, Vector2 probe)
+	{
+		foreach (Node n in player.GetTree().GetNodesInGroup("bomb"))
+			if (n is Bomb b && b.CanLift && b.LiftArea.HasPoint(probe))
+				return b;
+		return null;
 	}
 }

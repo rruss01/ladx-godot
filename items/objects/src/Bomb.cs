@@ -15,6 +15,28 @@ public partial class Bomb : CharacterBody2D
 	
 	private int _fuse; // frames into the fuse
 	private bool _isHeld = false;
+	public bool CanLift => !_isHeld && _phase == Phase.Placed;
+	
+	public Rect2 LiftArea => new Rect2(GlobalPosition - new Vector2(8, 8), new Vector2(16, 16));
+	public Texture2D CurrentTexture =>
+		_sprite.SpriteFrames.GetFrameTexture(_sprite.Animation, _sprite.Frame);
+		
+	public void OnLifted() {
+		_isHeld = true;
+		Visible = false;
+	}
+	
+	public void OnThrown() {
+		_isHeld = false;
+		_fuse = FuseTicks;
+		_phase = Phase.Placed;
+		_sprite.Frame = 0;
+	}
+	
+	public void OnLanded(Vector2 position) {
+		GlobalPosition = position;
+		Visible = true;
+	}
 	
 	private AnimatedSprite2D _sprite;
 	
@@ -34,7 +56,7 @@ public partial class Bomb : CharacterBody2D
 	}
 	
 	private void UpdateFuse() {
-		if (_fuse > 0)	
+		if (_fuse > 0)
 			_fuse--;
 		
 		if (_fuse > 48) {

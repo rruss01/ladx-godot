@@ -32,9 +32,25 @@ public partial class CarriedObject : CharacterBody2D
 
 	private Sprite2D _sprite;
 	private ScreenScroller _scroller;
+	
+	private Bomb _bomb;
 
 	// True once the object is over Link's head and he may walk and throw.
 	public bool IsLifted => _phase != Phase.Lifting;
+
+	public static CarriedObject CreateFromBomb(Player player, Bomb bomb, int direction, int stageTicks)
+	{
+		Texture2D art = bomb.CurrentTexture;
+		bomb.OnLifted();
+		return new CarriedObject 
+		{
+			_player = player,
+			_tile = new LiftedTile(-1, default, art, "", ""),
+			_direction = direction,
+			_stageTicks = stageTicks,
+			_bomb = bomb,
+		};
+	}
 
 	public static CarriedObject Create(Player player, LiftedTile tile, int direction, int stageTicks)
 	{
@@ -78,10 +94,23 @@ public partial class CarriedObject : CharacterBody2D
 			_scroller.RoomChanged -= OnRoomChanged;
 	}
 
-	private void OnRoomChanged(Vector2I room) => QueueFree();
+	private void OnRoomChanged(Vector2I room) {
+		if (IsInstanceValid(_bomb)) _bomb.QueueFree();
+		QueueFree();
+	}
+
+	private void SyncBomb() {
+		if (_bomb != null) _bomb.GlobalPosition = GlobalPosition + _sprite.Position;
+	}
 
 	public override void _PhysicsProcess(double delta)
 	{
+		if (_bomb != null)
+		{
+			if (!IsInstanceValid(_bomb)) { QueueFree(); return; }   // it exploded in flight
+			_sprite.Texture = _bomb.CurrentTexture;                 // keeps the flash frames
+		}
+		
 		if (_phase == Phase.Thrown)
 		{
 			UpdateThrown();
@@ -130,6 +159,7 @@ public partial class CarriedObject : CharacterBody2D
 		// From now on walls stop it, but Link himself never does.
 		CollisionMask = _player.CollisionMask;
 		AddCollisionExceptionWith(_player);
+		_bomb?.OnThrown();
 	}
 
 	private void UpdateThrown()
@@ -149,6 +179,11 @@ public partial class CarriedObject : CharacterBody2D
 
 	private void Break()
 	{
+		if (_bomb != null) {
+			_bomb.OnLanded(GlobalPosition);
+			QueueFree();
+			return;
+		}
 		// The effect starts at the top-left corner of the 16x16 object, wherever it is drawn now.
 		Vector2 topLeft = GlobalPosition + _sprite.Position - new Vector2(8, 8);
 		InteractiveTiles.Instance?.SpawnEffect(_tile.BreakEffect, topLeft.Round());
