@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Text.Json;
 using Godot;
 
-public enum Interaction { Slash, Lift, Push, Bomb, Powder, Fire }
+public enum Interaction { Slash, Lift, Push, Bomb, Powder, Fire, Shovel }
 
 // What the player is now holding after lifting a tile: enough to draw it and to break it later.
 public readonly record struct LiftedTile(int TileId, Vector2I Cell, Texture2D Art, string BreakEffect, string Spawns);
@@ -344,11 +344,12 @@ public partial class InteractiveTiles : Node
 
 				// An identical copy of the baked art, so nothing looks different yet.
 				_current[cell] = id;
-				Objects.SetCell(cell, AtlasSourceId, AtlasCoords(id));
+				if (!(AnimatedTiles.Instance?.IsAnimatedId(id) ?? false))
+					Objects.SetCell(cell, AtlasSourceId, AtlasCoords(id));
 
 				// Interactive objects (bushes, rocks, signs...) block movement until they react,
 				// whether or not the collision mask happened to mark them solid.
-				if (!_noCollision.Contains(id))
+				if (BlocksMovement(id))
 					SetCollision(cell, true);
 			}
 		}
@@ -360,12 +361,25 @@ public partial class InteractiveTiles : Node
 			if (_current.ContainsKey(change.Key))
 				ApplyResult(change.Key, change.Value);
 	}
+	
+	// Tiles whose ONLY reaction is Shovel are plain ground: you can walk on them.
+	private bool BlocksMovement(int id) {
+		if (_noCollision.Contains(id))
+			return false;
+		if (!_behaviors.TryGetValue(id, out TileBehavior b))
+			return false;
+		foreach (Interaction kind in b.Reactions.Keys)
+			if (kind != Interaction.Shovel)
+				return true;   // something that can be cut, lifted, bombed...
+		return false;
+	}
 
 	private void ApplyResult(Vector2I cell, int result)
 	{
-		if (result >= 0)
+		AnimatedTiles.Instance?.EraseCell(cell);
+		if (result >= 0) {
 			Objects.SetCell(cell, AtlasSourceId, AtlasCoords(result));
-
+		}
 		// The result may itself be interactive (e.g. a cracked wall); otherwise it's inert.
 		bool stillInteractive = result >= 0 && _behaviors.ContainsKey(result);
 		_current[cell] = stillInteractive ? result : -1;

@@ -16,6 +16,14 @@ public partial class AnimatedTiles : Node
 	private readonly HashSet<Vector2I> _placed = new();
 
 	private Vector2I CellsPerRoom => new(Loader.RoomSize.X / CellSize, Loader.RoomSize.Y / CellSize);
+	
+	public static AnimatedTiles Instance { get; private set; }
+	public override void _EnterTree() => Instance = this;
+
+	public bool IsAnimatedId(int id) => _table.ContainsKey(id);
+
+	// Called when something replaces the tile (a dug hole, a cut bush...).
+	public void EraseCell(Vector2I cell) => _layer?.EraseCell(cell);
 
 	public override void _Ready() { 
 		Loader.RoomLoaded += OnRoomLoaded;

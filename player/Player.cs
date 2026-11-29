@@ -51,6 +51,20 @@ public partial class Player : CharacterBody2D
 	private Vector2 _spriteBase, _swordBase;
 	public bool InAir { get; private set; }
 	public float Height => _z / 16f;
+
+	// --- Shovel ---
+	private int _shovelTicks;
+	private int _shovelTotal;
+	private System.Action<int> _onShovelTick;
+	public bool IsShoveling => _shovelTicks > 0;
+
+	public void BeginShovelPose(int ticks, System.Action<int> onTick = null)
+	{
+		_shovelTotal = _shovelTicks = ticks;
+		_onShovelTick = onTick;
+		Velocity = Vector2.Zero;
+		EndSwordHold();
+	}
 	
 	// buttons; input handling
 	private static readonly ItemButton[] Buttons = { ItemButton.B, ItemButton.A };
@@ -85,21 +99,14 @@ public partial class Player : CharacterBody2D
 		_swordBase = _sword.Offset;
 	}
 	
-	public void Jump(AudioStream sound = null) {
+	public void StartAir(int vz) {
 		if (InAir)
 			return;
 			
 		InAir = true;
 		_z = 0;
-		_vz = JumpVelocity;
+		_vz = vz;
 		_airTicks = 0;
-		
-		if (sound != null) {
-			AudioStreamPlayer p = new AudioStreamPlayer { Stream = sound };
-			p.Finished += p.QueueFree;
-			AddChild(p);
-			p.Play();
-		}
 	}
 	
 	private void UpdateAir() {
@@ -160,6 +167,23 @@ public partial class Player : CharacterBody2D
 		}
 	}
 
+	private void UpdateShovel()
+	{
+		_shovelTicks--;
+
+		if (_shovelTicks > 0)
+		{
+			int frame = ((_shovelTotal - _shovelTicks) >> 4) & 1;
+			_sprite.Animation = "shovel-" + FacingDirection();
+			_sprite.Frame = frame;
+			_sprite.Pause();
+			_sprite.FlipH = _facing.X < 0; 
+		}
+
+		_onShovelTick?.Invoke(_shovelTicks);
+		if (_shovelTicks == 0) _onShovelTick = null;
+	}
+
 	public override void _PhysicsProcess(double delta)
 	{
 		IsShielding = false;
@@ -167,21 +191,18 @@ public partial class Player : CharacterBody2D
 		UpdateButtonEdges();
 		UpdateAir();
 		
-		// 0. Spin attack in progress: movement fully blocked, only the spin runs
 		if (_spinCounter > 0) { UpdateSpin(); return; }
-		// 1. Swing in progress: movement fully blocked, only the swing runs
 		if (_swingFrame >= 0) { UpdateSwing(); return; }
-
+		if (IsShoveling) { UpdateShovel(); if (IsShoveling) return; }
 		if (IsUsingItem) { UpdateItemPose(); return; }
 		if (UpdateBracelet()) { return; }
 
-		// 2. Use item if item button pressed, as long as nothing is being carried.
 		if (!IsCarrying)
 		{
 			foreach (ItemButton button in Buttons) {
 				if (!Input.IsActionJustPressed(ActionFor(button))) { continue; }
 				Inventory.Instance.GetEquipped(button)?.OnPress(this, button);
-				if (_swingFrame >= 0 || IsUsingItem) { return; }
+				if (_swingFrame >= 0 || IsUsingItem || IsShoveling) { return; }
 			}
 		}
 

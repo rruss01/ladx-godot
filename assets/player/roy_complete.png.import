@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ddfc3mghqa30b"
-path="res://.godot/imported/roy_sheet2.png-58005a07ed1fd42b27e6ed61f77e782b.ctex"
+uid="uid://bd6cou85ghvyq"
+path="res://.godot/imported/roy_complete.png-379ea0e85a853544b34c1a6a5f1c24d6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/player/roy_sheet2.png"
-dest_files=["res://.godot/imported/roy_sheet2.png-58005a07ed1fd42b27e6ed61f77e782b.ctex"]
+source_file="res://assets/player/roy_complete.png"
+dest_files=["res://.godot/imported/roy_complete.png-379ea0e85a853544b34c1a6a5f1c24d6.ctex"]
 
 [params]
 
