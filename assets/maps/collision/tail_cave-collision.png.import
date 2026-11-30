@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cn8png1vmtrmg"
-path="res://.godot/imported/bottle_grotto_collision.png-e97fe510a8ff425f593a80432a8f5b87.ctex"
+uid="uid://khgcdym0tdtm"
+path="res://.godot/imported/tail_cave-collision.png-1d03a37da5df6b3b49417e72c1fdf4f9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/maps/collision/bottle_grotto_collision.png"
-dest_files=["res://.godot/imported/bottle_grotto_collision.png-e97fe510a8ff425f593a80432a8f5b87.ctex"]
+source_file="res://assets/maps/collision/tail_cave-collision.png"
+dest_files=["res://.godot/imported/tail_cave-collision.png-1d03a37da5df6b3b49417e72c1fdf4f9.ctex"]
 
 [params]
 

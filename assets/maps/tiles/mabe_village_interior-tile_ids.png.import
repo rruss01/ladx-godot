@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://khgcdym0tdtm"
-path="res://.godot/imported/tail_cave_collision.png-62a401d90d5d188dbff38673732ad3aa.ctex"
+uid="uid://bunkxgbxptc5a"
+path="res://.godot/imported/mabe_village_interior-tile_ids.png-bf55e732cf94e77b2243f0c90c20b269.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/maps/collision/tail_cave_collision.png"
-dest_files=["res://.godot/imported/tail_cave_collision.png-62a401d90d5d188dbff38673732ad3aa.ctex"]
+source_file="res://assets/maps/tiles/mabe_village_interior-tile_ids.png"
+dest_files=["res://.godot/imported/mabe_village_interior-tile_ids.png-bf55e732cf94e77b2243f0c90c20b269.ctex"]
 
 [params]
 

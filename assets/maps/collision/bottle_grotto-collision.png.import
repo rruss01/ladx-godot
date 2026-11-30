@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://binhs4oourp4r"
-path="res://.godot/imported/overworld_collision.png-fdae8fbb573364328d1e30ee8ec188d3.ctex"
+uid="uid://cn8png1vmtrmg"
+path="res://.godot/imported/bottle_grotto-collision.png-53d623c9c9f7d05e08797564b0621327.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/maps/collision/overworld_collision.png"
-dest_files=["res://.godot/imported/overworld_collision.png-fdae8fbb573364328d1e30ee8ec188d3.ctex"]
+source_file="res://assets/maps/collision/bottle_grotto-collision.png"
+dest_files=["res://.godot/imported/bottle_grotto-collision.png-53d623c9c9f7d05e08797564b0621327.ctex"]
 
 [params]
 

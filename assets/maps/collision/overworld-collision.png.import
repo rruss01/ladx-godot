@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://scukvlex45rp"
-path="res://.godot/imported/anglers_tunnel_collision.png-b7071e7bef0e14e694f656f80a249328.ctex"
+uid="uid://binhs4oourp4r"
+path="res://.godot/imported/overworld-collision.png-082ba5fac21c258834c58fe4214cfc9c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/maps/collision/anglers_tunnel_collision.png"
-dest_files=["res://.godot/imported/anglers_tunnel_collision.png-b7071e7bef0e14e694f656f80a249328.ctex"]
+source_file="res://assets/maps/collision/overworld-collision.png"
+dest_files=["res://.godot/imported/overworld-collision.png-082ba5fac21c258834c58fe4214cfc9c.ctex"]
 
 [params]
 

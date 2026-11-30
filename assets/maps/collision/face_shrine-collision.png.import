@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ddmvdlrlt5wya"
-path="res://.godot/imported/catfish_maw_collision.png-b889aa7e968420d8c771f5ab1534ff51.ctex"
+uid="uid://dhhbj8cbfwope"
+path="res://.godot/imported/face_shrine-collision.png-2d686762dcff59a95291a08f62ef0538.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/maps/collision/catfish_maw_collision.png"
-dest_files=["res://.godot/imported/catfish_maw_collision.png-b889aa7e968420d8c771f5ab1534ff51.ctex"]
+source_file="res://assets/maps/collision/face_shrine-collision.png"
+dest_files=["res://.godot/imported/face_shrine-collision.png-2d686762dcff59a95291a08f62ef0538.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dcynacnnakyil"
-path="res://.godot/imported/moblin_cave_collision.png-94641ad43f7d8365a302fedc0807c89a.ctex"
+uid="uid://dcsmao5gm0m55"
+path="res://.godot/imported/mabe_village_interior-atlas.png-67031d699b8a13d1f0acb6618d80c6da.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/maps/collision/moblin_cave_collision.png"
-dest_files=["res://.godot/imported/moblin_cave_collision.png-94641ad43f7d8365a302fedc0807c89a.ctex"]
+source_file="res://assets/maps/tiles/mabe_village_interior-atlas.png"
+dest_files=["res://.godot/imported/mabe_village_interior-atlas.png-67031d699b8a13d1f0acb6618d80c6da.ctex"]
 
 [params]
 
