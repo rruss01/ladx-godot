@@ -26,14 +26,21 @@ public partial class MapManager : Node
 	[Export] public Vector2I StartRoom { get; set; } = Vector2I.Zero;
 	[Export] public Vector2I StartScreenPosition { get; set; } = new Vector2I(80, 64);
 
-	// Fade between maps, in physics ticks (60 per second). Placeholder numbers: measure the
-	// ROM's door transition the way we did for the menu, then set them to match.
+	// Fade between maps, in physics ticks (60 per second). These defaults are the SAME numbers
+	// as InventoryMenu's "Fade to white" group, so a warp and the pause menu feel identical.
+	// If you ever change one, change the other (or share the values, see the notes).
 	[ExportGroup("Transition")]
-	[Export] public Color FadeColor { get; set; } = Colors.Black;
-	[Export] public int FadeOutFrames { get; set; } = 12;
-	[Export] public int HoldFrames { get; set; } = 4;
-	[Export] public int FadeInFrames { get; set; } = 12;
-	[Export] public int FadeSteps { get; set; } = 4; // 0 = smooth
+	[Export] public Color FadeColor { get; set; } = Colors.White;
+	[Export] public int FadeOutFrames { get; set; } = 16;
+	[Export] public int HoldFrames { get; set; } = 12;
+	[Export] public int FadeInFrames { get; set; } = 16;
+	[Export] public int FadeSteps { get; set; } = 6; // 0 = smooth
+
+	// Played when a warp starts, unless that warp sets its own Sound (or is Silent).
+	// Setting it once here means the ~100 doorways don't each need a sound assigned.
+	[ExportGroup("Sound")]
+	[Export] public AudioStream DefaultWarpSound { get; set; }
+	[Export] public StringName SoundBus { get; set; } = "Master";
 
 	// After arriving, warp triggers are ignored this long, so landing on a trigger
 	// (stairs, a door right next to the arrival point) can't bounce you straight back.
@@ -85,10 +92,17 @@ public partial class MapManager : Node
 
 	// Fades out, swaps to the destination, warps the player, fades back in.
 	// An empty 'mapScene' (or the current map's path) means "same map": just warp within it.
-	public void GoTo(string mapScene, Vector2I room, Vector2I screenPosition)
+	//
+	// 'sound' is this warp's own sound; null means "use DefaultWarpSound". 'silent' plays nothing
+	// at all. The sound is played AFTER the checks below, so a trigger that is ignored (mid-fade,
+	// or during the arrival cooldown) stays quiet too.
+	public void GoTo(string mapScene, Vector2I room, Vector2I screenPosition, AudioStream sound = null, bool silent = false)
 	{
 		if (_phase != Phase.None || _cooldown > 0)
 			return;
+
+		if (!silent)
+			PlaySound(sound ?? DefaultWarpSound);
 
 		_pendingMap = mapScene;
 		_pendingRoom = room;
@@ -173,15 +187,10 @@ public partial class MapManager : Node
 			Animated?.SetMap(_current);
 			Warps?.SetMap(_current);
 
-			// Music: a region map picks by room, any other map has one song. Play() ignores a
-			// song that is already playing, so e.g. two caves in a row don't restart it.
-			if (MusicManager.Instance != null)
-			{
-				if (_current.RegionMusic)
-					MusicManager.Instance.EnterOverworld(room);
-				else
-					MusicManager.Instance.EnterMap(_current.Music);
-			}
+			// Music: the map decides. A map with a MusicRegions table picks by room, any other map
+			// has one song. Play() ignores a song that is already playing, so e.g. two caves in a
+			// row don't restart it.
+			MusicManager.Instance?.EnterMap(_current, room);
 		}
 
 		// Moves the player, snaps the camera, and (through RoomChanged) loads the room's
@@ -199,6 +208,20 @@ public partial class MapManager : Node
 		return rising
 			? Mathf.Ceil(p * FadeSteps) / FadeSteps
 			: 1f - Mathf.Floor(p * FadeSteps) / FadeSteps;
+	}
+
+	// Fire and forget, like InventoryMenu.PlaySound. The player is a child of this node, which
+	// runs while the tree is paused (see _Ready), so the sound keeps playing through the
+	// transition instead of freezing with everything else.
+	private void PlaySound(AudioStream stream)
+	{
+		if (stream == null)
+			return;
+
+		AudioStreamPlayer player = new AudioStreamPlayer { Stream = stream, Bus = SoundBus };
+		player.Finished += player.QueueFree;
+		AddChild(player);
+		player.Play();
 	}
 
 	private void SetFade(float alpha)

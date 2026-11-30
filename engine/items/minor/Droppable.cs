@@ -6,14 +6,14 @@ public enum DropKind { Heart, Rupee }
 //
 //   HeartDrop   (Area2D, this script, Kind = Heart, Amount = 2)
 //   |- CollisionShape2D   (small, about 8x8)
-//   |- Sprite             (Sprite2D named "Sprite": your art, centred on the node)
+//   |- Sprite             (Sprite2D named "Sprite")
 //
 // The Area2D's collision MASK must include the layer Link is on (layer/monitoring as in ItemPickup).
 public partial class Droppable : Area2D
 {
 	[Export] public DropKind Kind { get; set; } = DropKind.Heart;
 
-	// Heart: in HALF-hearts. The original gives 8 of the 8 units a heart is made of = 1 heart = 2.
+	// Heart: in HALF-hearts. 1 heart = 2.
 	// Rupee: 1.
 	[Export] public int Amount { get; set; } = 2;
 

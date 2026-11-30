@@ -2,9 +2,7 @@ using Godot;
 
 // Base class for short effects made of hand-placed sprite poses, the way the original game
 // does them ("sprite rect" data): a few poses of a few pieces each, every pose shown for a
-// fixed number of game frames. Each piece offset is the piece's TOP-LEFT corner relative to
-// this node's origin, which callers place at the top-left of the 16x16 object that broke.
-// Counted in physics ticks (60 per second); positions are always whole pixels.
+// fixed number of frames.
 public abstract partial class FxBurst : Node2D
 {
 	public Texture2D PieceTexture { get; set; }   // null = the subclass's placeholder
@@ -15,7 +13,7 @@ public abstract partial class FxBurst : Node2D
 
 	protected abstract Piece[][] Poses { get; }
 
-	// Which pose to show on a given tick. Subclasses can change the order.
+	// Which pose to show on a given frame. Subclasses can change the order.
 	protected virtual int PoseAt(int tick) => Mathf.Min(tick / TicksPerFrame, Poses.Length - 1);
 
 	private Sprite2D[] _pieces;

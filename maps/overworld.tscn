@@ -5,16 +5,115 @@
 [ext_resource type="Texture2D" uid="uid://binhs4oourp4r" path="res://assets/maps/collision/overworld-collision.png" id="2_tmk0e"]
 [ext_resource type="Texture2D" uid="uid://8lr8cyxkhm24" path="res://assets/maps/tiles/overworld-tile_ids.png" id="3_meoah"]
 [ext_resource type="Texture2D" uid="uid://dhibwovyuaco" path="res://assets/maps/tiles/overworld-atlas.png" id="3_tmk0e"]
+[ext_resource type="Resource" uid="uid://cghldo00uiuuu" path="res://engine/music/overworld_music.tres" id="4_bpull"]
 [ext_resource type="Script" uid="uid://xmkhe5u77mt4" path="res://engine/WarpData.cs" id="4_meoah"]
 [ext_resource type="Texture2D" uid="uid://bjifdv8esevtr" path="res://assets/maps/tiles/overworld-animated.png" id="6_v48ge"]
 
-[sub_resource type="Resource" id="Resource_8s3fr"]
+[sub_resource type="Resource" id="Resource_3xc5r"]
 script = ExtResource("4_meoah")
-Room = Vector2i(4, 2)
-Area = Rect2i(48, 16, 16, 8)
-DestinationMap = "uid://l283ft8lf15v"
-DestinationRoom = Vector2i(3, 5)
-DestinationScreenPosition = Vector2i(80, 88)
+Room = Vector2i(2, 8)
+Area = Rect2i(80, 64, 16, 16)
+DestinationMap = "uid://cm4ytmvqjyast"
+DestinationRoom = Vector2i(2, 1)
+DestinationScreenPosition = Vector2i(80, 124)
+metadata/_custom_type_script = "uid://xmkhe5u77mt4"
+
+[sub_resource type="Resource" id="Resource_ypriw"]
+script = ExtResource("4_meoah")
+Room = Vector2i(2, 8)
+Area = Rect2i(112, 64, 16, 16)
+DestinationMap = "uid://cm4ytmvqjyast"
+DestinationRoom = Vector2i(3, 1)
+DestinationScreenPosition = Vector2i(80, 124)
+metadata/_custom_type_script = "uid://xmkhe5u77mt4"
+
+[sub_resource type="Resource" id="Resource_lwhmq"]
+script = ExtResource("4_meoah")
+Room = Vector2i(3, 8)
+Area = Rect2i(32, 48, 16, 16)
+DestinationMap = "uid://cm4ytmvqjyast"
+DestinationRoom = Vector2i(3, 2)
+DestinationScreenPosition = Vector2i(80, 124)
+metadata/_custom_type_script = "uid://xmkhe5u77mt4"
+
+[sub_resource type="Resource" id="Resource_xo06o"]
+script = ExtResource("4_meoah")
+Room = Vector2i(3, 9)
+Area = Rect2i(64, 80, 16, 16)
+DestinationMap = "uid://cm4ytmvqjyast"
+DestinationRoom = Vector2i(0, 2)
+DestinationScreenPosition = Vector2i(80, 124)
+metadata/_custom_type_script = "uid://xmkhe5u77mt4"
+
+[sub_resource type="Resource" id="Resource_fc2pj"]
+script = ExtResource("4_meoah")
+Room = Vector2i(0, 10)
+Area = Rect2i(80, 80, 16, 16)
+DestinationMap = "uid://cm4ytmvqjyast"
+DestinationRoom = Vector2i(0, 3)
+DestinationScreenPosition = Vector2i(80, 124)
+metadata/_custom_type_script = "uid://xmkhe5u77mt4"
+
+[sub_resource type="Resource" id="Resource_7b7bo"]
+script = ExtResource("4_meoah")
+Room = Vector2i(1, 10)
+Area = Rect2i(48, 48, 16, 16)
+DestinationMap = "uid://cm4ytmvqjyast"
+DestinationRoom = Vector2i(1, 0)
+DestinationScreenPosition = Vector2i(80, 124)
+metadata/_custom_type_script = "uid://xmkhe5u77mt4"
+
+[sub_resource type="Resource" id="Resource_yll28"]
+script = ExtResource("4_meoah")
+Room = Vector2i(1, 10)
+Area = Rect2i(80, 48, 16, 16)
+DestinationMap = "uid://cm4ytmvqjyast"
+DestinationRoom = Vector2i(2, 0)
+DestinationScreenPosition = Vector2i(80, 124)
+metadata/_custom_type_script = "uid://xmkhe5u77mt4"
+
+[sub_resource type="Resource" id="Resource_wgs7m"]
+script = ExtResource("4_meoah")
+Room = Vector2i(2, 10)
+Area = Rect2i(80, 64, 16, 16)
+DestinationMap = "uid://cm4ytmvqjyast"
+DestinationScreenPosition = Vector2i(80, 124)
+metadata/_custom_type_script = "uid://xmkhe5u77mt4"
+
+[sub_resource type="Resource" id="Resource_wucfq"]
+script = ExtResource("4_meoah")
+Room = Vector2i(4, 10)
+Area = Rect2i(48, 48, 16, 16)
+DestinationMap = "uid://cm4ytmvqjyast"
+DestinationRoom = Vector2i(0, 1)
+DestinationScreenPosition = Vector2i(80, 124)
+metadata/_custom_type_script = "uid://xmkhe5u77mt4"
+
+[sub_resource type="Resource" id="Resource_74vlm"]
+script = ExtResource("4_meoah")
+Room = Vector2i(0, 11)
+Area = Rect2i(64, 80, 16, 16)
+DestinationMap = "uid://cm4ytmvqjyast"
+DestinationRoom = Vector2i(3, 0)
+DestinationScreenPosition = Vector2i(80, 124)
+metadata/_custom_type_script = "uid://xmkhe5u77mt4"
+
+[sub_resource type="Resource" id="Resource_fsv4i"]
+script = ExtResource("4_meoah")
+Room = Vector2i(2, 11)
+Area = Rect2i(80, 64, 16, 16)
+DestinationMap = "uid://cm4ytmvqjyast"
+DestinationRoom = Vector2i(1, 1)
+DestinationScreenPosition = Vector2i(80, 124)
+metadata/_custom_type_script = "uid://xmkhe5u77mt4"
+
+[sub_resource type="Resource" id="Resource_pye46"]
+script = ExtResource("4_meoah")
+Room = Vector2i(3, 11)
+Area = Rect2i(80, 64, 16, 16)
+DestinationMap = "uid://cm4ytmvqjyast"
+DestinationRoom = Vector2i(1, 2)
+DestinationScreenPosition = Vector2i(80, 124)
 metadata/_custom_type_script = "uid://xmkhe5u77mt4"
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_meoah"]
@@ -1203,14 +1302,14 @@ sources/0 = SubResource("TileSetAtlasSource_v48ge")
 script = ExtResource("1_2yvwq")
 MapId = "overworld"
 Animated = NodePath("Animated")
-AnimatedTilesTable = "res://maps/overworld_animated.json"
+AnimatedTilesTable = "res://maps/overworld-animated.json"
 MaxRoom = Vector2i(15, 15)
 CollisionMask = ExtResource("2_tmk0e")
 TileIds = ExtResource("3_meoah")
-TileLabels = "res://engine/interactive_tiles.json"
+TileLabels = "res://maps/overworld-interactive_tiles.json"
 Objects = NodePath("Objects")
-RegionMusic = true
-Warps = Array[ExtResource("4_meoah")]([SubResource("Resource_8s3fr")])
+MusicRegions = ExtResource("4_bpull")
+Warps = Array[ExtResource("4_meoah")]([SubResource("Resource_3xc5r"), SubResource("Resource_ypriw"), SubResource("Resource_lwhmq"), SubResource("Resource_xo06o"), SubResource("Resource_fc2pj"), SubResource("Resource_7b7bo"), SubResource("Resource_yll28"), SubResource("Resource_wgs7m"), SubResource("Resource_wucfq"), SubResource("Resource_74vlm"), SubResource("Resource_fsv4i"), SubResource("Resource_pye46")])
 
 [node name="Background" type="TileMapLayer" parent="." unique_id=920117589]
 z_index = -4

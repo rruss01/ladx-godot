@@ -25,8 +25,9 @@ public partial class MapInfo : Node2D
 	[Export] public TileMapLayer Objects { get; set; }     // 16x16 layer inside this scene
 
 	[ExportGroup("Music")]
-	// On: the song depends on the room (OverworldMusic's grid). Off: 'Music' plays everywhere.
-	[Export] public bool RegionMusic { get; set; } = false;
+	// Set to give each room its own song (any map, not just the overworld). Leave empty
+	// to play 'Music' everywhere on this map.
+	[Export] public MusicRegions MusicRegions { get; set; }
 	[Export] public MusicTrack Music { get; set; } = MusicTrack.None;
 
 	// Every doorway, staircase and cave mouth in this map. WarpManager spawns the ones

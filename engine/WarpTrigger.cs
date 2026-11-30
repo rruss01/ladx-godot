@@ -12,14 +12,19 @@ public partial class WarpTrigger : Area2D
 	[Export] public Vector2I DestinationRoom { get; set; } = Vector2I.Zero;
 	[Export] public Vector2I DestinationScreenPosition { get; set; } = new Vector2I(80, 64);
 
+	// Optional. Empty = MapManager.DefaultWarpSound; Silent = no sound at all.
+	[Export] public AudioStream Sound { get; set; }
+	[Export] public bool Silent { get; set; } = false;
+
 	public override void _Ready()
 	{
+		Visible = false;
 		BodyEntered += OnBodyEntered;
 	}
 
 	private void OnBodyEntered(Node2D body)
 	{
 		if (body is Player)
-			MapManager.Instance.GoTo(DestinationMap, DestinationRoom, DestinationScreenPosition);
+			MapManager.Instance.GoTo(DestinationMap, DestinationRoom, DestinationScreenPosition, Sound, Silent);
 	}
 }

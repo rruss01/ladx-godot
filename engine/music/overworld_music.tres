@@ -1,0 +1,56 @@
+[gd_resource type="Resource" script_class="MusicRegions" format=3 uid="uid://cghldo00uiuuu"]
+
+[ext_resource type="Script" uid="uid://i35eoecuq4p4" path="res://engine/music/MusicRegions.cs" id="1_regions"]
+[ext_resource type="Script" uid="uid://b02tqobym0hxl" path="res://engine/music/MusicRegionEntry.cs" id="2_entry"]
+
+[sub_resource type="Resource" id="Resource_T"]
+script = ExtResource("2_entry")
+Letter = "T"
+Track = 4
+
+[sub_resource type="Resource" id="Resource_O"]
+script = ExtResource("2_entry")
+Letter = "O"
+Track = 2
+
+[sub_resource type="Resource" id="Resource_F"]
+script = ExtResource("2_entry")
+Letter = "F"
+Track = 5
+
+[sub_resource type="Resource" id="Resource_R"]
+script = ExtResource("2_entry")
+Letter = "R"
+Track = 6
+
+[sub_resource type="Resource" id="Resource_M"]
+script = ExtResource("2_entry")
+Letter = "M"
+Track = 1
+
+[sub_resource type="Resource" id="Resource_A"]
+script = ExtResource("2_entry")
+Letter = "A"
+Track = 7
+
+[resource]
+script = ExtResource("1_regions")
+Default = 2
+SwordlessTrack = 3
+Grid = "TTTTTTTTTTTTTTTT
+TTTTTTTTTTTTTTTT
+OOOOOOOOOOOOOOOO
+OOOOOOOOOOOOOOOO
+FFFFOOOOOOOORRRR
+FFFFOOOOOOOORRRR
+FFFFOOOOOOOORRRR
+FFFFOOOOOOOORRRR
+FMMMOOOOOOOOOOOO
+MMMMOOOOOOOOOOOO
+MMMMOOOOOOOOOOOO
+MMMMOOOOOOOOOOOO
+OOOOOOOOOOOOAAOO
+OOOOOOOOOOOOAAOO
+OOOOOOOOOOOOOOOO
+OOOOOOOOOOOOOOOO"
+Legend = Array[ExtResource("2_entry")]([SubResource("Resource_T"), SubResource("Resource_O"), SubResource("Resource_F"), SubResource("Resource_R"), SubResource("Resource_M"), SubResource("Resource_A")])

@@ -5,9 +5,11 @@ using System.Collections.Generic;
 // this node only changes the song when it is a different one, so crossing from one
 // room into another room of the same region never restarts the music.
 //
-// Setup: add as a child of the Game root, fill in Tracks and (optionally) Scroller.
-//   * Overworld:  call EnterOverworld(room) once, and it follows Scroller.RoomChanged
-//   * Anywhere else (dungeon, house, cave): call EnterMap(MusicTrack.TailCave)
+// Setup: add as a child of the Game root, fill in Tracks and Scroller.
+//   * MapManager calls EnterMap(map, room) every time a map scene loads. The map decides:
+//       - MapInfo.MusicRegions set  -> the song follows the room (any map, not just the overworld)
+//       - otherwise                 -> MapInfo.Music plays everywhere on that map
+//   * Code that just wants one fixed song can still call EnterMap(MusicTrack.Cave).
 //
 // Loops: tick "Loop" on each music file's Import tab (ogg/mp3/wav), or let the
 // code below set it for streams that support it.
@@ -19,6 +21,7 @@ public partial class MusicManager : Node
 	[Export] public ScreenScroller Scroller { get; set; }
 
 	// Original: until Link finds the sword the whole overworld plays one song.
+	// Only affects maps whose MusicRegions has a SwordlessTrack.
 	[Export] public bool UseSwordlessSong { get; set; } = false;
 
 	[Export] public float FadeSeconds { get; set; } = 0.4f;
@@ -28,7 +31,12 @@ public partial class MusicManager : Node
 	private readonly Dictionary<MusicTrack, AudioStream> _streams = new();
 	private AudioStreamPlayer _player;
 	private Tween _fade;
-	private bool _overworld;
+
+	// The loaded map's region table (null = this map has a single song) and the room the
+	// table's picture starts at. These replace the old "_overworld" bool: instead of
+	// remembering "are we on THE overworld", we remember "which table is active".
+	private MusicRegions _regions;
+	private Vector2I _origin;
 
 	public override void _Ready()
 	{
@@ -54,29 +62,35 @@ public partial class MusicManager : Node
 			Scroller.RoomChanged -= OnRoomChanged;
 	}
 
-	// Call when the player is on the overworld (game start, leaving a dungeon, ...).
-	// 'room' is the room the player is ARRIVING in (the scroller hasn't moved there yet).
-	public void EnterOverworld(Vector2I room)
+	// Call when a map loads. 'room' is the room the player is ARRIVING in (the scroller
+	// hasn't moved there yet).
+	public void EnterMap(MapInfo map, Vector2I room)
 	{
-		_overworld = true;
-		Play(TrackFor(room));
+		_regions = map.MusicRegions;
+		_origin = map.MinRoom;
+		Play(_regions != null ? TrackFor(room) : map.Music);
 	}
 
-	// Call for any map that has one song for the whole thing.
+	// For code that wants one fixed song and no regions.
 	public void EnterMap(MusicTrack track)
 	{
-		_overworld = false;
+		_regions = null;
 		Play(track);
 	}
 
 	private void OnRoomChanged(Vector2I room)
 	{
-		if (_overworld)
+		if (_regions != null)
 			Play(TrackFor(room));
 	}
 
 	private MusicTrack TrackFor(Vector2I room)
-		=> UseSwordlessSong ? MusicTrack.OverworldSwordless : OverworldMusic.ForRoom(room);
+	{
+		if (UseSwordlessSong && _regions.SwordlessTrack != MusicTrack.None)
+			return _regions.SwordlessTrack;
+
+		return _regions.ForRoom(room, _origin);
+	}
 
 	// Does nothing if this song is already the one playing.
 	public void Play(MusicTrack track)

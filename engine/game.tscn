@@ -28,6 +28,7 @@
 [ext_resource type="Texture2D" uid="uid://now2ie3kqonn" path="res://assets/hud/digits/digit_1.tres" id="16_v0ycv"]
 [ext_resource type="Texture2D" uid="uid://c4yxmclw4s37v" path="res://assets/hud/digits/digit_2.tres" id="17_v2ahj"]
 [ext_resource type="Texture2D" uid="uid://cl6gidvm823bk" path="res://assets/hud/digits/digit_3.tres" id="18_l5u62"]
+[ext_resource type="AudioStream" uid="uid://bb2awtprfrwo6" path="res://audio/sfx/player/events/stairs.wav" id="19_n780a"]
 [ext_resource type="Texture2D" uid="uid://dlge7ng5pjmpo" path="res://assets/hud/digits/digit_4.tres" id="19_vw3e5"]
 [ext_resource type="Texture2D" uid="uid://c87mspg6myvw2" path="res://assets/hud/digits/digit_5.tres" id="20_ouy2d"]
 [ext_resource type="Texture2D" uid="uid://b4phcu7hkkj4" path="res://assets/hud/digits/digit_6.tres" id="21_8s3fr"]
@@ -48,6 +49,11 @@
 [ext_resource type="AudioStream" uid="uid://bu5ouyplp0k7" path="res://audio/music/dungeon/bottle_grotto.ogg" id="41_8s3fr"]
 [ext_resource type="AudioStream" uid="uid://bwq8gpp54753y" path="res://audio/music/dungeon/key_cavern.ogg" id="42_vkxd7"]
 [ext_resource type="AudioStream" uid="uid://dum5m2rytg4r0" path="res://audio/music/dungeon/anglers_tunnel.ogg" id="43_rud78"]
+[ext_resource type="AudioStream" uid="uid://dremdrmu6urhm" path="res://audio/music/overworld/cave.ogg" id="49_dqp1d"]
+[ext_resource type="AudioStream" uid="uid://bjwym67ntscu7" path="res://audio/music/overworld/inside_house.ogg" id="50_n780a"]
+[ext_resource type="AudioStream" uid="uid://72j3vdythu77" path="res://audio/music/overworld/trendy_game.ogg" id="51_4mqbi"]
+[ext_resource type="AudioStream" uid="uid://n85jkd3bsrbb" path="res://audio/music/overworld/dream_shrine_entrance.ogg" id="52_kyirt"]
+[ext_resource type="AudioStream" uid="uid://dkamwycu4f0ee" path="res://audio/music/overworld/shop.ogg" id="53_176cm"]
 
 [sub_resource type="Resource" id="Resource_7530g"]
 script = ExtResource("32_vae2l")
@@ -93,26 +99,56 @@ metadata/_custom_type_script = "uid://dsnadbfx2gjk4"
 
 [sub_resource type="Resource" id="Resource_l5u62"]
 script = ExtResource("32_vae2l")
-Track = 11
+Track = 13
 Stream = ExtResource("40_ouy2d")
 metadata/_custom_type_script = "uid://dsnadbfx2gjk4"
 
 [sub_resource type="Resource" id="Resource_vw3e5"]
 script = ExtResource("32_vae2l")
-Track = 12
+Track = 14
 Stream = ExtResource("41_8s3fr")
 metadata/_custom_type_script = "uid://dsnadbfx2gjk4"
 
 [sub_resource type="Resource" id="Resource_ouy2d"]
 script = ExtResource("32_vae2l")
-Track = 13
+Track = 15
 Stream = ExtResource("42_vkxd7")
 metadata/_custom_type_script = "uid://dsnadbfx2gjk4"
 
 [sub_resource type="Resource" id="Resource_8s3fr"]
 script = ExtResource("32_vae2l")
-Track = 14
+Track = 16
 Stream = ExtResource("43_rud78")
+metadata/_custom_type_script = "uid://dsnadbfx2gjk4"
+
+[sub_resource type="Resource" id="Resource_2g2ts"]
+script = ExtResource("32_vae2l")
+Track = 8
+Stream = ExtResource("49_dqp1d")
+metadata/_custom_type_script = "uid://dsnadbfx2gjk4"
+
+[sub_resource type="Resource" id="Resource_q13ld"]
+script = ExtResource("32_vae2l")
+Track = 9
+Stream = ExtResource("50_n780a")
+metadata/_custom_type_script = "uid://dsnadbfx2gjk4"
+
+[sub_resource type="Resource" id="Resource_jn4kc"]
+script = ExtResource("32_vae2l")
+Track = 11
+Stream = ExtResource("51_4mqbi")
+metadata/_custom_type_script = "uid://dsnadbfx2gjk4"
+
+[sub_resource type="Resource" id="Resource_geb6c"]
+script = ExtResource("32_vae2l")
+Track = 12
+Stream = ExtResource("52_kyirt")
+metadata/_custom_type_script = "uid://dsnadbfx2gjk4"
+
+[sub_resource type="Resource" id="Resource_h7c73"]
+script = ExtResource("32_vae2l")
+Track = 10
+Stream = ExtResource("53_176cm")
 metadata/_custom_type_script = "uid://dsnadbfx2gjk4"
 
 [node name="Game" type="Node2D" unique_id=1010168778]
@@ -173,8 +209,9 @@ Tiles = NodePath("../InteractiveTiles")
 Animated = NodePath("../AnimatedTiles")
 Warps = NodePath("../WarpManager")
 StartMap = "uid://ffsh41po7lb3"
-StartRoom = Vector2i(2, 2)
-StartScreenPosition = Vector2i(80, 80)
+StartRoom = Vector2i(2, 10)
+StartScreenPosition = Vector2i(80, 92)
+DefaultWarpSound = ExtResource("19_n780a")
 
 [node name="InventoryMenu" parent="." unique_id=376511760 node_paths=PackedStringArray("BottomBar") instance=ExtResource("9_lkvhd")]
 BottomBar = NodePath("../HUD")
@@ -189,5 +226,5 @@ RupeeSound = ExtResource("34_35au3")
 
 [node name="MusicManager" type="Node" parent="." unique_id=681281925 node_paths=PackedStringArray("Scroller")]
 script = ExtResource("31_hpu6b")
-Tracks = Array[ExtResource("32_vae2l")]([SubResource("Resource_7530g"), SubResource("Resource_rjwnk"), SubResource("Resource_wsdf4"), SubResource("Resource_4akcr"), SubResource("Resource_h10dc"), SubResource("Resource_vae2l"), SubResource("Resource_v2ahj"), SubResource("Resource_l5u62"), SubResource("Resource_vw3e5"), SubResource("Resource_ouy2d"), SubResource("Resource_8s3fr")])
+Tracks = Array[ExtResource("32_vae2l")]([SubResource("Resource_7530g"), SubResource("Resource_rjwnk"), SubResource("Resource_wsdf4"), SubResource("Resource_4akcr"), SubResource("Resource_h10dc"), SubResource("Resource_vae2l"), SubResource("Resource_v2ahj"), SubResource("Resource_l5u62"), SubResource("Resource_vw3e5"), SubResource("Resource_ouy2d"), SubResource("Resource_8s3fr"), SubResource("Resource_2g2ts"), SubResource("Resource_q13ld"), SubResource("Resource_jn4kc"), SubResource("Resource_geb6c"), SubResource("Resource_h7c73")])
 Scroller = NodePath("../ScreenScroller")

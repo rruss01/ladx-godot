@@ -15,6 +15,8 @@ public enum MusicTrack
 	Cave,
 	InsideBuilding,
 	Shop,
+	TrendyGame,
+	DreamShrine,
 	TailCave,
 	BottleGrotto,
 	KeyCavern,

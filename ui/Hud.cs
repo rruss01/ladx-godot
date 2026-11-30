@@ -21,7 +21,6 @@ public partial class Hud : CanvasLayer
 	[Export] public AudioStream RupeeSound { get; set; }
 	private AudioStreamPlayer _rupeePlayer;
 
-	// Called when the node enters the scene tree for the first time.
 	public override void _Ready() {
 		_bIcon = GetNode<TextureRect>("BottomBar/IconB");
 		_aIcon = GetNode<TextureRect>("BottomBar/IconA");

@@ -87,6 +87,8 @@ public partial class WarpManager : Node
 				DestinationMap = warp.DestinationMap,
 				DestinationRoom = warp.DestinationRoom,
 				DestinationScreenPosition = warp.DestinationScreenPosition,
+				Sound = warp.Sound,
+				Silent = warp.Silent,
 				CollisionLayer = 0,        // nothing needs to collide WITH a trigger
 				CollisionMask = mask,
 				Monitorable = false,
