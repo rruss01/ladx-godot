@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bf4k6u8ngg4a6"
-path="res://.godot/imported/candles.png-414f6483ebbaa427ac056d9cd038da03.ctex"
+uid="uid://dv3xeb52ir471"
+path="res://.godot/imported/tail_cave-animated.png-7bb5ca23f0b38010c70e27dfd8d09d8f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/maps/tiles/candles.png"
-dest_files=["res://.godot/imported/candles.png-414f6483ebbaa427ac056d9cd038da03.ctex"]
+source_file="res://assets/maps/tiles/tail_cave-animated.png"
+dest_files=["res://.godot/imported/tail_cave-animated.png-7bb5ca23f0b38010c70e27dfd8d09d8f.ctex"]
 
 [params]
 

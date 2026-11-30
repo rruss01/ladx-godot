@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bgrb66ug1q6pr"
-path="res://.godot/imported/key_cavern.png-f1ab826846753187f97115eeba4934b1.ctex"
+uid="uid://dhibwovyuaco"
+path="res://.godot/imported/overworld-atlas.png-1e40e73a609cca362c82b99b949f163b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/maps/tiles/key_cavern.png"
-dest_files=["res://.godot/imported/key_cavern.png-f1ab826846753187f97115eeba4934b1.ctex"]
+source_file="res://assets/maps/tiles/overworld-atlas.png"
+dest_files=["res://.godot/imported/overworld-atlas.png-1e40e73a609cca362c82b99b949f163b.ctex"]
 
 [params]
 

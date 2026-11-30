@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://8lr8cyxkhm24"
-path="res://.godot/imported/tile_ids.png-317dc21ac6536078a0ec66141aa2ce49.ctex"
+uid="uid://bgrb66ug1q6pr"
+path="res://.godot/imported/key_cavern.png-7a21dd9b15030570eec8cebda7829ee0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/maps/tiles/tile_ids.png"
-dest_files=["res://.godot/imported/tile_ids.png-317dc21ac6536078a0ec66141aa2ce49.ctex"]
+source_file="res://assets/maps/key_cavern.png"
+dest_files=["res://.godot/imported/key_cavern.png-7a21dd9b15030570eec8cebda7829ee0.ctex"]
 
 [params]
 

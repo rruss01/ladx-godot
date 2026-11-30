@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b600cls0ralc3"
-path="res://.godot/imported/overworld_tiles.png-114c5530095ece37d265cd09faecedae.ctex"
+uid="uid://c0ys67mgfala8"
+path="res://.godot/imported/tail_cave-tile_ids.png-a41676d0212f3dc3433cf2e45d863b2c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/maps/tiles/overworld_tiles.png"
-dest_files=["res://.godot/imported/overworld_tiles.png-114c5530095ece37d265cd09faecedae.ctex"]
+source_file="res://assets/maps/tiles/tail_cave-tile_ids.png"
+dest_files=["res://.godot/imported/tail_cave-tile_ids.png-a41676d0212f3dc3433cf2e45d863b2c.ctex"]
 
 [params]
 
