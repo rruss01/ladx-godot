@@ -384,7 +384,7 @@ public partial class InteractiveTiles : Node
 		bool stillInteractive = result >= 0 && _behaviors.ContainsKey(result);
 		_current[cell] = stillInteractive ? result : -1;
 
-		SetCollision(cell, stillInteractive);
+		SetCollision(cell, result >= 0 && BlocksMovement(result));
 	}
 
 	// A 16x16 cell covers 2x2 of the 8x8 collision cells.

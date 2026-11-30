@@ -1,13 +1,14 @@
 [gd_resource type="Resource" script_class="ItemShovel" format=3 uid="uid://2wvu8yojnh7h"]
 
 [ext_resource type="Texture2D" uid="uid://dwmd67kq3v4ws" path="res://assets/hud/icons/icon_shovel.tres" id="1_1wpxi"]
+[ext_resource type="AudioStream" uid="uid://dh0ltk7prq6ub" path="res://audio/sfx/player/items/sword/sword_tap.wav" id="1_cwd27"]
 [ext_resource type="AudioStream" uid="uid://b5ocfnamjbcyw" path="res://audio/sfx/player/items/shovel_dig.wav" id="2_50xub"]
 [ext_resource type="Script" uid="uid://ck1t55k3chhlj" path="res://items/data/src/ItemShovel.cs" id="3_cwd27"]
 
 [resource]
 script = ExtResource("3_cwd27")
 ShovelSound = ExtResource("2_50xub")
-ShovelHoleSound = ExtResource("2_50xub")
+ClinkSound = ExtResource("1_cwd27")
 DisplayName = "shovel"
 Icon = ExtResource("1_1wpxi")
 metadata/_custom_type_script = "uid://77rcrk7c21yd"

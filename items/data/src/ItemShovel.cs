@@ -4,6 +4,7 @@ using Godot;
 public partial class ItemShovel : ItemData
 {
 	[Export] public AudioStream ShovelSound { get; set; }
+	[Export] public AudioStream ClinkSound { get; set; }
 
 	private const int TotalTicks = 24;
 	private const int DigAtTicksLeft = 8;
@@ -23,6 +24,10 @@ public partial class ItemShovel : ItemData
 		if (player.InAir) return;
 
 		player.FaceDpad();
+		bool canDig = InteractiveTiles.Instance != null 
+			&& InteractiveTiles.Instance.CanInteract(
+					player.GlobalPosition + ProbeOffset(player.Facing), Interaction.Shovel);
+		player.PlayOneShot(canDig ? ShovelSound : ClinkSound);
 		player.BeginShovelPose(TotalTicks, ticksLeft =>
 		{
 			if (ticksLeft != DigAtTicksLeft) return;
@@ -30,7 +35,5 @@ public partial class ItemShovel : ItemData
 			InteractiveTiles.Instance?.TryInteract(
 				player.GlobalPosition + ProbeOffset(player.Facing), Interaction.Shovel);
 		});
-
-		player.PlayOneShot(ShovelSound);
 	}
 }
