@@ -1,0 +1,140 @@
+[gd_scene format=3 uid="uid://dnedw0dimux1f"]
+
+[ext_resource type="Script" uid="uid://csx03j8hjp546" path="res://maps/MapInfo.cs" id="1_map"]
+[ext_resource type="Texture2D" uid="uid://cs62ianeutloo" path="res://assets/maps/mysterious_woods_interiors.png" id="2_map"]
+[ext_resource type="Texture2D" uid="uid://giq178aay1on" path="res://assets/maps/collision/mysterious_woods_interiors_collision.png" id="3_col"]
+[ext_resource type="Texture2D" uid="uid://jdroxshvt5id" path="res://assets/maps/tiles/mysterious_woods_tile_ids.png" id="4_ids"]
+[ext_resource type="Texture2D" uid="uid://ogoqx5l7fhwy" path="res://assets/maps/tiles/mysterious_woods_tiles16_atlas.png" id="5_atlas"]
+[ext_resource type="Script" path="res://engine/WarpData.cs" id="warpdata_script"]
+
+[sub_resource type="TileSetAtlasSource" id="Src_map"]
+texture = ExtResource("2_map")
+texture_region_size = Vector2i(160, 128)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(-8, -8)
+1:0/0 = 0
+1:0/0/texture_origin = Vector2i(-8, -8)
+2:0/0 = 0
+2:0/0/texture_origin = Vector2i(-8, -8)
+
+[sub_resource type="TileSet" id="TileSet_map"]
+sources/0 = SubResource("Src_map")
+
+[sub_resource type="TileSetAtlasSource" id="Src_atlas"]
+texture = ExtResource("5_atlas")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+6:0/0 = 0
+7:0/0 = 0
+8:0/0 = 0
+9:0/0 = 0
+10:0/0 = 0
+11:0/0 = 0
+12:0/0 = 0
+13:0/0 = 0
+14:0/0 = 0
+15:0/0 = 0
+16:0/0 = 0
+17:0/0 = 0
+18:0/0 = 0
+19:0/0 = 0
+20:0/0 = 0
+21:0/0 = 0
+22:0/0 = 0
+23:0/0 = 0
+24:0/0 = 0
+25:0/0 = 0
+26:0/0 = 0
+27:0/0 = 0
+28:0/0 = 0
+29:0/0 = 0
+30:0/0 = 0
+31:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+4:1/0 = 0
+5:1/0 = 0
+6:1/0 = 0
+7:1/0 = 0
+8:1/0 = 0
+9:1/0 = 0
+10:1/0 = 0
+11:1/0 = 0
+12:1/0 = 0
+13:1/0 = 0
+14:1/0 = 0
+15:1/0 = 0
+16:1/0 = 0
+17:1/0 = 0
+18:1/0 = 0
+19:1/0 = 0
+20:1/0 = 0
+21:1/0 = 0
+22:1/0 = 0
+23:1/0 = 0
+24:1/0 = 0
+25:1/0 = 0
+26:1/0 = 0
+27:1/0 = 0
+28:1/0 = 0
+29:1/0 = 0
+30:1/0 = 0
+31:1/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_atlas"]
+sources/0 = SubResource("Src_atlas")
+
+[sub_resource type="Resource" id="Exit_cave_c_b3_0"]
+script = ExtResource("warpdata_script")
+Room = Vector2i(0, 0)
+Area = Rect2i(64, 112, 32, 16)
+DestinationMap = "res://maps/overworld.tscn"
+DestinationRoom = Vector2i(2, 4)
+DestinationScreenPosition = Vector2i(56, 66)
+metadata/_custom_type_script = "uid://xmkhe5u77mt4"
+
+[sub_resource type="Resource" id="Exit_cave_water_e1_1"]
+script = ExtResource("warpdata_script")
+Room = Vector2i(1, 0)
+Area = Rect2i(128, 64, 16, 16)
+DestinationMap = "res://maps/overworld.tscn"
+DestinationRoom = Vector2i(2, 5)
+DestinationScreenPosition = Vector2i(104, 48)
+metadata/_custom_type_script = "uid://xmkhe5u77mt4"
+
+[sub_resource type="Resource" id="Exit_cave_b_bd_2"]
+script = ExtResource("warpdata_script")
+Room = Vector2i(2, 0)
+Area = Rect2i(64, 112, 32, 16)
+DestinationMap = "res://maps/overworld.tscn"
+DestinationRoom = Vector2i(2, 6)
+DestinationScreenPosition = Vector2i(120, 66)
+metadata/_custom_type_script = "uid://xmkhe5u77mt4"
+
+[node name="MysteriousWoods" type="Node2D" unique_id=687058831 node_paths=PackedStringArray("Objects")]
+script = ExtResource("1_map")
+MapId = "mysterious_woods_interiors"
+MaxRoom = Vector2i(3, 0)
+CollisionMask = ExtResource("3_col")
+TileIds = ExtResource("4_ids")
+TileLabels = "res://assets/maps/tiles/mysterious_woods_interactive_tiles.json"
+Objects = NodePath("Objects")
+Music = 9
+Warps = Array[ExtResource("warpdata_script")]([SubResource("Exit_cave_c_b3_0"), SubResource("Exit_cave_water_e1_1"), SubResource("Exit_cave_b_bd_2")])
+
+[node name="Background" type="TileMapLayer" parent="." unique_id=1508916086]
+z_index = -4
+tile_map_data = PackedByteArray(0, 0, 4, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 14, 0, 3, 0, 0, 0, 1, 0, 0, 0, 0, 0, 24, 0, 3, 0, 0, 0, 2, 0, 0, 0, 0, 0)
+tile_set = SubResource("TileSet_map")
+
+[node name="Animated" type="TileMapLayer" parent="." unique_id=1319649360]
+
+[node name="Objects" type="TileMapLayer" parent="." unique_id=1368473771]
+z_index = -2
+tile_set = SubResource("TileSet_atlas")

@@ -14,7 +14,6 @@ script = ExtResource("4_meoah")
 Room = Vector2i(3, 0)
 Area = Rect2i(64, 64, 16, 16)
 DestinationMap = "res://maps/tal_tal_mountain_range_interiors.tscn"
-DestinationRoom = Vector2i(0, 0)
 DestinationScreenPosition = Vector2i(24, 64)
 metadata/_custom_type_script = "uid://xmkhe5u77mt4"
 
@@ -221,7 +220,6 @@ script = ExtResource("4_meoah")
 Room = Vector2i(0, 2)
 Area = Rect2i(128, 32, 16, 16)
 DestinationMap = "res://maps/goponga_swamp_interiors.tscn"
-DestinationRoom = Vector2i(0, 0)
 DestinationScreenPosition = Vector2i(80, 124)
 metadata/_custom_type_script = "uid://xmkhe5u77mt4"
 
@@ -302,7 +300,6 @@ script = ExtResource("4_meoah")
 Room = Vector2i(2, 4)
 Area = Rect2i(48, 48, 16, 16)
 DestinationMap = "res://maps/mysterious_woods_interiors.tscn"
-DestinationRoom = Vector2i(0, 0)
 DestinationScreenPosition = Vector2i(80, 124)
 metadata/_custom_type_script = "uid://xmkhe5u77mt4"
 
@@ -311,7 +308,6 @@ script = ExtResource("4_meoah")
 Room = Vector2i(5, 4)
 Area = Rect2i(128, 48, 16, 16)
 DestinationMap = "res://maps/ukuku_prairie_interiors.tscn"
-DestinationRoom = Vector2i(0, 0)
 DestinationScreenPosition = Vector2i(80, 124)
 metadata/_custom_type_script = "uid://xmkhe5u77mt4"
 
@@ -320,7 +316,6 @@ script = ExtResource("4_meoah")
 Room = Vector2i(11, 4)
 Area = Rect2i(64, 16, 16, 16)
 DestinationMap = "res://maps/kanalet_castle_interiors.tscn"
-DestinationRoom = Vector2i(0, 0)
 DestinationScreenPosition = Vector2i(80, 124)
 metadata/_custom_type_script = "uid://xmkhe5u77mt4"
 
@@ -446,7 +441,6 @@ script = ExtResource("4_meoah")
 Room = Vector2i(13, 8)
 Area = Rect2i(48, 16, 16, 16)
 DestinationMap = "res://maps/tabahl_wasteland_interiors.tscn"
-DestinationRoom = Vector2i(0, 0)
 DestinationScreenPosition = Vector2i(80, 124)
 metadata/_custom_type_script = "uid://xmkhe5u77mt4"
 
@@ -464,7 +458,6 @@ script = ExtResource("4_meoah")
 Room = Vector2i(2, 9)
 Area = Rect2i(80, 64, 16, 16)
 DestinationMap = "res://maps/mabe_village_extras_interiors.tscn"
-DestinationRoom = Vector2i(0, 0)
 DestinationScreenPosition = Vector2i(88, 112)
 metadata/_custom_type_script = "uid://xmkhe5u77mt4"
 
@@ -527,7 +520,6 @@ script = ExtResource("4_meoah")
 Room = Vector2i(2, 10)
 Area = Rect2i(80, 64, 16, 16)
 DestinationMap = "res://maps/mabe_village_interiors.tscn"
-DestinationRoom = Vector2i(0, 0)
 DestinationScreenPosition = Vector2i(80, 124)
 metadata/_custom_type_script = "uid://xmkhe5u77mt4"
 
@@ -626,7 +618,6 @@ script = ExtResource("4_meoah")
 Room = Vector2i(6, 12)
 Area = Rect2i(48, 64, 16, 16)
 DestinationMap = "res://maps/south_of_the_village_interiors.tscn"
-DestinationRoom = Vector2i(0, 0)
 DestinationScreenPosition = Vector2i(128, 124)
 metadata/_custom_type_script = "uid://xmkhe5u77mt4"
 
@@ -635,7 +626,6 @@ script = ExtResource("4_meoah")
 Room = Vector2i(8, 12)
 Area = Rect2i(32, 64, 16, 16)
 DestinationMap = "res://maps/marthas_bay_interiors.tscn"
-DestinationRoom = Vector2i(0, 0)
 DestinationScreenPosition = Vector2i(48, 124)
 metadata/_custom_type_script = "uid://xmkhe5u77mt4"
 
@@ -644,7 +634,6 @@ script = ExtResource("4_meoah")
 Room = Vector2i(12, 12)
 Area = Rect2i(32, 64, 16, 16)
 DestinationMap = "res://maps/animal_village_interiors.tscn"
-DestinationRoom = Vector2i(0, 0)
 DestinationScreenPosition = Vector2i(80, 124)
 metadata/_custom_type_script = "uid://xmkhe5u77mt4"
 
@@ -689,7 +678,6 @@ script = ExtResource("4_meoah")
 Room = Vector2i(15, 12)
 Area = Rect2i(80, 0, 16, 16)
 DestinationMap = "res://maps/yarna_desert_interiors.tscn"
-DestinationRoom = Vector2i(0, 0)
 DestinationScreenPosition = Vector2i(120, 96)
 metadata/_custom_type_script = "uid://xmkhe5u77mt4"
 
@@ -707,7 +695,7 @@ script = ExtResource("4_meoah")
 Room = Vector2i(6, 13)
 Area = Rect2i(64, 64, 16, 16)
 DestinationMap = "res://maps/south_of_the_village_interiors.tscn"
-DestinationRoom = Vector2i(2, 0)
+DestinationRoom = Vector2i(1, 1)
 DestinationScreenPosition = Vector2i(80, 124)
 metadata/_custom_type_script = "uid://xmkhe5u77mt4"
 
