@@ -54,6 +54,7 @@
 [ext_resource type="AudioStream" uid="uid://72j3vdythu77" path="res://audio/music/overworld/trendy_game.ogg" id="51_4mqbi"]
 [ext_resource type="AudioStream" uid="uid://n85jkd3bsrbb" path="res://audio/music/overworld/dream_shrine_entrance.ogg" id="52_kyirt"]
 [ext_resource type="AudioStream" uid="uid://dkamwycu4f0ee" path="res://audio/music/overworld/shop.ogg" id="53_176cm"]
+[ext_resource type="AudioStream" uid="uid://dqyjeg0muctpy" path="res://audio/music/overworld/richards_villa.ogg" id="55_4mqbi"]
 
 [sub_resource type="Resource" id="Resource_7530g"]
 script = ExtResource("32_vae2l")
@@ -151,6 +152,12 @@ Track = 10
 Stream = ExtResource("53_176cm")
 metadata/_custom_type_script = "uid://dsnadbfx2gjk4"
 
+[sub_resource type="Resource" id="Resource_dib8j"]
+script = ExtResource("32_vae2l")
+Track = 19
+Stream = ExtResource("55_4mqbi")
+metadata/_custom_type_script = "uid://dsnadbfx2gjk4"
+
 [node name="Game" type="Node2D" unique_id=1010168778]
 script = ExtResource("1_wc71s")
 
@@ -165,9 +172,10 @@ collision_visibility_mode = 2
 position = Vector2(90, 91)
 motion_mode = 1
 
-[node name="ScreenScroller" type="Camera2D" parent="." unique_id=1437178914 node_paths=PackedStringArray("Target")]
+[node name="ScreenScroller" type="Camera2D" parent="." unique_id=1437178914 node_paths=PackedStringArray("Target", "Warps")]
 script = ExtResource("4_e35ml")
 Target = NodePath("../Player")
+Warps = NodePath("../WarpManager")
 
 [node name="CollisionLoader" type="Node" parent="." unique_id=730752753 node_paths=PackedStringArray("Scroller", "Collision")]
 script = ExtResource("5_kefuq")
@@ -210,7 +218,7 @@ Animated = NodePath("../AnimatedTiles")
 Warps = NodePath("../WarpManager")
 StartMap = "uid://ffsh41po7lb3"
 StartRoom = Vector2i(2, 10)
-StartScreenPosition = Vector2i(80, 92)
+StartScreenPosition = Vector2i(88, 92)
 DefaultWarpSound = ExtResource("19_n780a")
 
 [node name="InventoryMenu" parent="." unique_id=376511760 node_paths=PackedStringArray("BottomBar") instance=ExtResource("9_lkvhd")]
@@ -226,5 +234,5 @@ RupeeSound = ExtResource("34_35au3")
 
 [node name="MusicManager" type="Node" parent="." unique_id=681281925 node_paths=PackedStringArray("Scroller")]
 script = ExtResource("31_hpu6b")
-Tracks = Array[ExtResource("32_vae2l")]([SubResource("Resource_7530g"), SubResource("Resource_rjwnk"), SubResource("Resource_wsdf4"), SubResource("Resource_4akcr"), SubResource("Resource_h10dc"), SubResource("Resource_vae2l"), SubResource("Resource_v2ahj"), SubResource("Resource_l5u62"), SubResource("Resource_vw3e5"), SubResource("Resource_ouy2d"), SubResource("Resource_8s3fr"), SubResource("Resource_2g2ts"), SubResource("Resource_q13ld"), SubResource("Resource_jn4kc"), SubResource("Resource_geb6c"), SubResource("Resource_h7c73")])
+Tracks = Array[ExtResource("32_vae2l")]([SubResource("Resource_7530g"), SubResource("Resource_rjwnk"), SubResource("Resource_wsdf4"), SubResource("Resource_4akcr"), SubResource("Resource_h10dc"), SubResource("Resource_vae2l"), SubResource("Resource_v2ahj"), SubResource("Resource_l5u62"), SubResource("Resource_vw3e5"), SubResource("Resource_ouy2d"), SubResource("Resource_8s3fr"), SubResource("Resource_2g2ts"), SubResource("Resource_q13ld"), SubResource("Resource_jn4kc"), SubResource("Resource_geb6c"), SubResource("Resource_h7c73"), SubResource("Resource_dib8j")])
 Scroller = NodePath("../ScreenScroller")

@@ -7,7 +7,7 @@
 [ext_resource type="Script" uid="uid://b02tqobym0hxl" path="res://engine/music/MusicRegionEntry.cs" id="4_2g2ts"]
 [ext_resource type="Script" uid="uid://i35eoecuq4p4" path="res://engine/music/MusicRegions.cs" id="5_q13ld"]
 [ext_resource type="Script" uid="uid://xmkhe5u77mt4" path="res://engine/WarpData.cs" id="6_q13ld"]
-[ext_resource type="Texture2D" uid="uid://bf4k6u8ngg4a6" path="res://assets/maps/tiles/candles.png" id="8_dgdpr"]
+[ext_resource type="TileSet" uid="uid://c0o8ao4fyy724" path="res://maps/candles.tres" id="8_dgdpr"]
 [ext_resource type="Texture2D" uid="uid://dcsmao5gm0m55" path="res://assets/maps/tiles/mabe_village_interior-atlas.png" id="8_ed4p2"]
 
 [sub_resource type="Resource" id="Resource_c4lax"]
@@ -127,7 +127,7 @@ Room = Vector2i(0, 2)
 Area = Rect2i(64, 112, 32, 16)
 DestinationMap = "uid://ffsh41po7lb3"
 DestinationRoom = Vector2i(3, 9)
-DestinationScreenPosition = Vector2i(88, 82)
+DestinationScreenPosition = Vector2i(72, 96)
 metadata/_custom_type_script = "uid://xmkhe5u77mt4"
 
 [sub_resource type="Resource" id="Resource_txdfy"]
@@ -1452,42 +1452,6 @@ texture = ExtResource("1_6vurw")
 [sub_resource type="TileSet" id="TileSet_vgjww"]
 sources/0 = SubResource("TileSetAtlasSource_02r3k")
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_c15fh"]
-texture = ExtResource("8_dgdpr")
-0:0/animation_frame_0/duration = 0.267
-0:0/animation_frame_1/duration = 0.267
-0:0/animation_frame_2/duration = 0.267
-0:0/animation_frame_3/duration = 0.267
-0:0/0 = 0
-0:1/animation_frame_0/duration = 0.267
-0:1/animation_frame_1/duration = 0.267
-0:1/animation_frame_2/duration = 0.267
-0:1/animation_frame_3/duration = 0.267
-0:1/0 = 0
-0:2/animation_frame_0/duration = 0.267
-0:2/animation_frame_1/duration = 0.267
-0:2/animation_frame_2/duration = 0.267
-0:2/animation_frame_3/duration = 0.267
-0:2/0 = 0
-0:3/animation_frame_0/duration = 0.267
-0:3/animation_frame_1/duration = 0.267
-0:3/animation_frame_2/duration = 0.267
-0:3/animation_frame_3/duration = 0.267
-0:3/0 = 0
-0:4/animation_frame_0/duration = 0.267
-0:4/animation_frame_1/duration = 0.267
-0:4/animation_frame_2/duration = 0.267
-0:4/animation_frame_3/duration = 0.267
-0:4/0 = 0
-0:5/animation_frame_0/duration = 0.267
-0:5/animation_frame_1/duration = 0.267
-0:5/animation_frame_2/duration = 0.267
-0:5/animation_frame_3/duration = 0.267
-0:5/0 = 0
-
-[sub_resource type="TileSet" id="TileSet_b1hm8"]
-sources/0 = SubResource("TileSetAtlasSource_c15fh")
-
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_dgdpr"]
 texture = ExtResource("8_ed4p2")
 1:0/0 = 0
@@ -1629,7 +1593,7 @@ tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAAAAAEAAAAAAAEAAAAAAAIAAAAAAAI
 tile_set = SubResource("TileSet_vgjww")
 
 [node name="Animated" type="TileMapLayer" parent="." unique_id=6898414]
-tile_set = SubResource("TileSet_b1hm8")
+tile_set = ExtResource("8_dgdpr")
 
 [node name="Objects" type="TileMapLayer" parent="." unique_id=421353104]
 tile_set = SubResource("TileSet_yp8ue")

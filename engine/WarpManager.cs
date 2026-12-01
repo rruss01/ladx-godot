@@ -120,4 +120,30 @@ public partial class WarpManager : Node
 		if (DebugLog)
 			GD.Print("[WarpManager] " + message);
 	}
+	
+	// True if the box centred on `center` overlaps any warp rectangle of the room the
+	// scroller is currently in. Uses the warp data rather than the live triggers, so
+	// it is correct on the very first tick after arriving (triggers are rebuilt
+	// deferred and need a physics step before they report anything).
+	public bool IsInWarp(Vector2 center, Vector2 halfSize)
+	{
+		Vector2I room = Scroller.CurrentRoom;
+		if (!_byRoom.TryGetValue(room, out List<WarpData> warps))
+			return false;
+
+		Vector2 origin = new Vector2(room.X * _roomSize.X, room.Y * _roomSize.Y);
+		Rect2 body = new Rect2(center - halfSize, halfSize * 2f);
+
+		foreach (WarpData warp in warps)
+		{
+			if (warp == null)
+				continue;
+
+			Rect2 area = new Rect2(origin + (Vector2)warp.Area.Position, (Vector2)warp.Area.Size);
+			if (body.Intersects(area))
+				return true;
+		}
+
+		return false;
+	}
 }

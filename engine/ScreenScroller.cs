@@ -13,7 +13,8 @@ public partial class ScreenScroller : Camera2D
 	[Signal] public delegate void ScrollStartedEventHandler(Vector2I nextRoom); 
 
 	[Export] public Node2D Target { get; set; }
- 
+	[Export] public WarpManager Warps { get; set; }
+
 	// Visible play area per room (the HUD covers the rest of the 160x144 screen).
 	[Export] public Vector2I RoomSize { get; set; } = new Vector2I(160, 128);
  
@@ -111,6 +112,12 @@ public partial class ScreenScroller : Camera2D
 			StepScroll();
 			return;
 		}
+
+		if (Warps != null && Warps.IsInWarp(Target.GlobalPosition, TargetHalfSize))
+		{
+			HoldInsideRoom();
+			return;
+		}
  
 		Vector2I dir = CrossedDirection(Target.GlobalPosition);
  
@@ -121,6 +128,16 @@ public partial class ScreenScroller : Camera2D
  
 		if (dir != Vector2I.Zero && InBounds(_room + dir))
 			StartScroll(dir);
+	}
+	
+	private void HoldInsideRoom() {
+		Vector2 origin = RoomOrigin(_room);
+		Vector2 p = Target.GlobalPosition;
+		
+		p.X = Mathf.Clamp(p.X, origin.X + TargetHalfSize.X, origin.X + RoomSize.X - TargetHalfSize.X);
+		p.Y = Mathf.Clamp(p.Y, origin.Y + TargetHalfSize.Y, origin.Y + RoomSize.Y - TargetHalfSize.Y);
+		
+		Target.GlobalPosition = p;
 	}
  
 	// Which way has the target's body poked past the current room's edge?

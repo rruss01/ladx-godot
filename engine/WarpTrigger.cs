@@ -16,15 +16,25 @@ public partial class WarpTrigger : Area2D
 	[Export] public AudioStream Sound { get; set; }
 	[Export] public bool Silent { get; set; } = false;
 
+	public bool PlayerInside { get; private set; }
+
 	public override void _Ready()
 	{
 		Visible = false;
 		BodyEntered += OnBodyEntered;
+		BodyExited += OnBodyExited;
 	}
 
 	private void OnBodyEntered(Node2D body)
 	{
-		if (body is Player)
+		if (body is Player) {
+			PlayerInside = true;
 			MapManager.Instance.GoTo(DestinationMap, DestinationRoom, DestinationScreenPosition, Sound, Silent);
+		}
+	}
+	
+	private void OnBodyExited(Node2D body) {
+		if (body is Player)
+			PlayerInside = false;
 	}
 }

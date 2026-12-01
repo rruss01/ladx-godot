@@ -1,0 +1,39 @@
+[gd_resource type="TileSet" format=3 uid="uid://c0o8ao4fyy724"]
+
+[ext_resource type="Texture2D" uid="uid://bf4k6u8ngg4a6" path="res://assets/maps/tiles/candles.png" id="1_3n35f"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_c15fh"]
+texture = ExtResource("1_3n35f")
+0:0/animation_frame_0/duration = 0.267
+0:0/animation_frame_1/duration = 0.267
+0:0/animation_frame_2/duration = 0.267
+0:0/animation_frame_3/duration = 0.267
+0:0/0 = 0
+0:1/animation_frame_0/duration = 0.267
+0:1/animation_frame_1/duration = 0.267
+0:1/animation_frame_2/duration = 0.267
+0:1/animation_frame_3/duration = 0.267
+0:1/0 = 0
+0:2/animation_frame_0/duration = 0.267
+0:2/animation_frame_1/duration = 0.267
+0:2/animation_frame_2/duration = 0.267
+0:2/animation_frame_3/duration = 0.267
+0:2/0 = 0
+0:3/animation_frame_0/duration = 0.267
+0:3/animation_frame_1/duration = 0.267
+0:3/animation_frame_2/duration = 0.267
+0:3/animation_frame_3/duration = 0.267
+0:3/0 = 0
+0:4/animation_frame_0/duration = 0.267
+0:4/animation_frame_1/duration = 0.267
+0:4/animation_frame_2/duration = 0.267
+0:4/animation_frame_3/duration = 0.267
+0:4/0 = 0
+0:5/animation_frame_0/duration = 0.267
+0:5/animation_frame_1/duration = 0.267
+0:5/animation_frame_2/duration = 0.267
+0:5/animation_frame_3/duration = 0.267
+0:5/0 = 0
+
+[resource]
+sources/0 = SubResource("TileSetAtlasSource_c15fh")

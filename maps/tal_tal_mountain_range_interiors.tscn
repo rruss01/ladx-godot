@@ -1,11 +1,29 @@
-[gd_scene format=4]
+[gd_scene format=3 uid="uid://c6j75qh18jj8o"]
 
-[ext_resource type="Script" path="res://maps/MapInfo.cs" id="1_map"]
-[ext_resource type="Texture2D" path="res://assets/maps/tal_tal_mountain_range_interiors.png" id="2_map"]
-[ext_resource type="Texture2D" path="res://assets/maps/collision/tal_tal_mountain_range_interiors_collision.png" id="3_col"]
-[ext_resource type="Texture2D" path="res://assets/maps/tiles/tal_tal_mountain_range_tile_ids.png" id="4_ids"]
-[ext_resource type="Texture2D" path="res://assets/maps/tiles/tal_tal_mountain_range_tiles16_atlas.png" id="5_atlas"]
-[ext_resource type="Script" path="res://engine/WarpData.cs" id="warpdata_script"]
+[ext_resource type="Script" uid="uid://csx03j8hjp546" path="res://maps/MapInfo.cs" id="1_map"]
+[ext_resource type="Texture2D" uid="uid://c6onhr3pm6hco" path="res://assets/maps/tal_tal_mountain_range_interiors.png" id="2_map"]
+[ext_resource type="Texture2D" uid="uid://b40dcedrw7btt" path="res://assets/maps/collision/tal_tal_mountain_range_interiors_collision.png" id="3_col"]
+[ext_resource type="Texture2D" uid="uid://bjcabbteatxai" path="res://assets/maps/tiles/tal_tal_mountain_range_tile_ids.png" id="4_ids"]
+[ext_resource type="Texture2D" uid="uid://cwlpm7d81q833" path="res://assets/maps/tiles/tal_tal_mountain_range_tiles16_atlas.png" id="5_atlas"]
+[ext_resource type="TileSet" uid="uid://c0o8ao4fyy724" path="res://maps/candles.tres" id="6_2l542"]
+[ext_resource type="Script" uid="uid://xmkhe5u77mt4" path="res://engine/WarpData.cs" id="warpdata_script"]
+
+[sub_resource type="Resource" id="Exit_house_9f_0"]
+script = ExtResource("warpdata_script")
+Area = Rect2i(64, 112, 32, 16)
+DestinationMap = "res://maps/overworld.tscn"
+DestinationRoom = Vector2i(10, 0)
+DestinationScreenPosition = Vector2i(72, 34)
+metadata/_custom_type_script = "uid://xmkhe5u77mt4"
+
+[sub_resource type="Resource" id="Exit_house_99_1"]
+script = ExtResource("warpdata_script")
+Room = Vector2i(1, 0)
+Area = Rect2i(64, 112, 32, 16)
+DestinationMap = "res://maps/overworld.tscn"
+DestinationRoom = Vector2i(1, 1)
+DestinationScreenPosition = Vector2i(104, 50)
+metadata/_custom_type_script = "uid://xmkhe5u77mt4"
 
 [sub_resource type="TileSetAtlasSource" id="Src_map"]
 texture = ExtResource("2_map")
@@ -56,25 +74,7 @@ texture = ExtResource("5_atlas")
 [sub_resource type="TileSet" id="TileSet_atlas"]
 sources/0 = SubResource("Src_atlas")
 
-[sub_resource type="Resource" id="Exit_house_9f_0"]
-script = ExtResource("warpdata_script")
-Room = Vector2i(0, 0)
-Area = Rect2i(64, 112, 32, 16)
-DestinationMap = "res://maps/overworld.tscn"
-DestinationRoom = Vector2i(10, 0)
-DestinationScreenPosition = Vector2i(72, 34)
-metadata/_custom_type_script = "uid://xmkhe5u77mt4"
-
-[sub_resource type="Resource" id="Exit_house_99_1"]
-script = ExtResource("warpdata_script")
-Room = Vector2i(1, 0)
-Area = Rect2i(64, 112, 32, 16)
-DestinationMap = "res://maps/overworld.tscn"
-DestinationRoom = Vector2i(1, 1)
-DestinationScreenPosition = Vector2i(104, 50)
-metadata/_custom_type_script = "uid://xmkhe5u77mt4"
-
-[node name="TalTalMountainRange" type="Node2D" node_paths=PackedStringArray("Objects")]
+[node name="TalTalMountainRange" type="Node2D" unique_id=1093036069 node_paths=PackedStringArray("Objects")]
 script = ExtResource("1_map")
 MapId = "tal_tal_mountain_range_interiors"
 MaxRoom = Vector2i(3, 0)
@@ -85,13 +85,14 @@ Objects = NodePath("Objects")
 Music = 9
 Warps = Array[ExtResource("warpdata_script")]([SubResource("Exit_house_9f_0"), SubResource("Exit_house_99_1")])
 
-[node name="Background" type="TileMapLayer" parent="."]
+[node name="Background" type="TileMapLayer" parent="." unique_id=230445207]
 z_index = -4
-tile_map_data = PackedByteArray("AAAEAAMAAAAAAAAAAAAOAAMAAAABAAAAAAA=")
+tile_map_data = PackedByteArray(0, 0, 4, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 14, 0, 3, 0, 0, 0, 1, 0, 0, 0, 0, 0)
 tile_set = SubResource("TileSet_map")
 
-[node name="Animated" type="TileMapLayer" parent="."]
+[node name="Animated" type="TileMapLayer" parent="." unique_id=1692862169]
+tile_set = ExtResource("6_2l542")
 
-[node name="Objects" type="TileMapLayer" parent="."]
+[node name="Objects" type="TileMapLayer" parent="." unique_id=1373953006]
 z_index = -2
 tile_set = SubResource("TileSet_atlas")
