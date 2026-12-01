@@ -1,10 +1,10 @@
-[gd_scene format=3 uid="uid://do1vbuttxcdy2"]
+[gd_scene format=4]
 
-[ext_resource type="Script" uid="uid://csx03j8hjp546" path="res://maps/MapInfo.cs" id="1_map"]
-[ext_resource type="Texture2D" uid="uid://dekkpwi2m2yo3" path="res://assets/maps/marthas_bay_interiors.png" id="2_map"]
-[ext_resource type="Texture2D" uid="uid://b5yemupvvuc86" path="res://assets/maps/collision/marthas_bay_interiors_collision.png" id="3_col"]
-[ext_resource type="Texture2D" uid="uid://b7ifamhglbp1e" path="res://assets/maps/tiles/marthas_bay_tile_ids.png" id="4_ids"]
-[ext_resource type="Texture2D" uid="uid://dyjqy1bpax3kl" path="res://assets/maps/tiles/marthas_bay_tiles16_atlas.png" id="5_atlas"]
+[ext_resource type="Script" path="res://maps/MapInfo.cs" id="1_map"]
+[ext_resource type="Texture2D" path="res://assets/maps/marthas_bay_interiors.png" id="2_map"]
+[ext_resource type="Texture2D" path="res://assets/maps/collision/marthas_bay_interiors_collision.png" id="3_col"]
+[ext_resource type="Texture2D" path="res://assets/maps/tiles/marthas_bay_tile_ids.png" id="4_ids"]
+[ext_resource type="Texture2D" path="res://assets/maps/tiles/marthas_bay_tiles16_atlas.png" id="5_atlas"]
 
 [sub_resource type="TileSetAtlasSource" id="Src_map"]
 texture = ExtResource("2_map")
@@ -53,7 +53,7 @@ texture = ExtResource("5_atlas")
 [sub_resource type="TileSet" id="TileSet_atlas"]
 sources/0 = SubResource("Src_atlas")
 
-[node name="MarthasBay" type="Node2D" unique_id=1290871807 node_paths=PackedStringArray("Objects")]
+[node name="MarthasBay" type="Node2D" node_paths=PackedStringArray("Objects")]
 script = ExtResource("1_map")
 MapId = "marthas_bay_interiors"
 MaxRoom = Vector2i(3, 0)
@@ -63,13 +63,13 @@ TileLabels = "res://assets/maps/tiles/marthas_bay_interactive_tiles.json"
 Objects = NodePath("Objects")
 Music = 9
 
-[node name="Background" type="TileMapLayer" parent="." unique_id=303779499]
+[node name="Background" type="TileMapLayer" parent="."]
 z_index = -4
-tile_map_data = PackedByteArray(0, 0, 4, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+tile_map_data = PackedByteArray("AAAEAAMAAAAAAAAAAAA=")
 tile_set = SubResource("TileSet_map")
 
-[node name="Animated" type="TileMapLayer" parent="." unique_id=1032049525]
+[node name="Animated" type="TileMapLayer" parent="."]
 
-[node name="Objects" type="TileMapLayer" parent="." unique_id=1435250662]
+[node name="Objects" type="TileMapLayer" parent="."]
 z_index = -2
 tile_set = SubResource("TileSet_atlas")

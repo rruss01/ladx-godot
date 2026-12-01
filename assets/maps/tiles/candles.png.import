@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ogoqx5l7fhwy"
-path="res://.godot/imported/mysterious_woods_tiles16_atlas.png-7571d25fe20bbc0543ad50e121f4c45d.ctex"
+uid="uid://bf4k6u8ngg4a6"
+path="res://.godot/imported/candles.png-414f6483ebbaa427ac056d9cd038da03.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/maps/tiles/mysterious_woods_tiles16_atlas.png"
-dest_files=["res://.godot/imported/mysterious_woods_tiles16_atlas.png-7571d25fe20bbc0543ad50e121f4c45d.ctex"]
+source_file="res://assets/maps/tiles/candles.png"
+dest_files=["res://.godot/imported/candles.png-414f6483ebbaa427ac056d9cd038da03.ctex"]
 
 [params]
 

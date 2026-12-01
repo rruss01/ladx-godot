@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b4pi36h17d2d1"
-path="res://.godot/imported/tabahl_wasteland_interiors_collision.png-31c5975c8bd993dc3fb5d7ca7649a206.ctex"
+uid="uid://dga1jvs3homyc"
+path="res://.godot/imported/overworld.png-18faab73aa2f92233cd80e3b9965fcec.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/maps/collision/tabahl_wasteland_interiors_collision.png"
-dest_files=["res://.godot/imported/tabahl_wasteland_interiors_collision.png-31c5975c8bd993dc3fb5d7ca7649a206.ctex"]
+source_file="res://assets/maps/overworld.png"
+dest_files=["res://.godot/imported/overworld.png-18faab73aa2f92233cd80e3b9965fcec.ctex"]
 
 [params]
 

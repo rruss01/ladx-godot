@@ -1,10 +1,10 @@
-[gd_scene format=3 uid="uid://buyi07oeawyqk"]
+[gd_scene format=4]
 
-[ext_resource type="Script" uid="uid://csx03j8hjp546" path="res://maps/MapInfo.cs" id="1_map"]
-[ext_resource type="Texture2D" uid="uid://dvvbhbstfnpu3" path="res://assets/maps/goponga_swamp_interiors.png" id="2_map"]
-[ext_resource type="Texture2D" uid="uid://b47wpf1o67txm" path="res://assets/maps/collision/goponga_swamp_interiors_collision.png" id="3_col"]
-[ext_resource type="Texture2D" uid="uid://d1db7wso80ein" path="res://assets/maps/tiles/goponga_swamp_tile_ids.png" id="4_ids"]
-[ext_resource type="Texture2D" uid="uid://jr631eci1l2" path="res://assets/maps/tiles/goponga_swamp_tiles16_atlas.png" id="5_atlas"]
+[ext_resource type="Script" path="res://maps/MapInfo.cs" id="1_map"]
+[ext_resource type="Texture2D" path="res://assets/maps/goponga_swamp_interiors.png" id="2_map"]
+[ext_resource type="Texture2D" path="res://assets/maps/collision/goponga_swamp_interiors_collision.png" id="3_col"]
+[ext_resource type="Texture2D" path="res://assets/maps/tiles/goponga_swamp_tile_ids.png" id="4_ids"]
+[ext_resource type="Texture2D" path="res://assets/maps/tiles/goponga_swamp_tiles16_atlas.png" id="5_atlas"]
 [ext_resource type="Script" path="res://engine/WarpData.cs" id="warpdata_script"]
 
 [sub_resource type="TileSetAtlasSource" id="Src_map"]
@@ -74,7 +74,7 @@ DestinationRoom = Vector2i(1, 3)
 DestinationScreenPosition = Vector2i(104, 82)
 metadata/_custom_type_script = "uid://xmkhe5u77mt4"
 
-[node name="GopongaSwamp" type="Node2D" unique_id=1357514267 node_paths=PackedStringArray("Objects")]
+[node name="GopongaSwamp" type="Node2D" node_paths=PackedStringArray("Objects")]
 script = ExtResource("1_map")
 MapId = "goponga_swamp_interiors"
 MaxRoom = Vector2i(3, 0)
@@ -85,13 +85,13 @@ Objects = NodePath("Objects")
 Music = 9
 Warps = Array[ExtResource("warpdata_script")]([SubResource("Exit_house_a8_0"), SubResource("Exit_house_9b_1")])
 
-[node name="Background" type="TileMapLayer" parent="." unique_id=1736840229]
+[node name="Background" type="TileMapLayer" parent="."]
 z_index = -4
-tile_map_data = PackedByteArray(0, 0, 4, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 14, 0, 3, 0, 0, 0, 1, 0, 0, 0, 0, 0)
+tile_map_data = PackedByteArray("AAAEAAMAAAAAAAAAAAAOAAMAAAABAAAAAAA=")
 tile_set = SubResource("TileSet_map")
 
-[node name="Animated" type="TileMapLayer" parent="." unique_id=1240789984]
+[node name="Animated" type="TileMapLayer" parent="."]
 
-[node name="Objects" type="TileMapLayer" parent="." unique_id=1976914105]
+[node name="Objects" type="TileMapLayer" parent="."]
 z_index = -2
 tile_set = SubResource("TileSet_atlas")

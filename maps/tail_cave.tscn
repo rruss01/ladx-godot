@@ -215,9 +215,10 @@ texture = ExtResource("5_0joyu")
 [sub_resource type="TileSet" id="TileSet_y7yfm"]
 sources/0 = SubResource("TileSetAtlasSource_71nrd")
 
-[node name="TailCave" type="Node2D" unique_id=1774674637 node_paths=PackedStringArray("Objects")]
+[node name="TailCave" type="Node2D" unique_id=1774674637 node_paths=PackedStringArray("Animated", "Objects")]
 script = ExtResource("1_71cdn")
 MapId = "tail_cave"
+Animated = NodePath("Animated")
 MaxRoom = Vector2i(6, 5)
 CollisionMask = ExtResource("2_tjsqr")
 TileIds = ExtResource("3_tjsqr")

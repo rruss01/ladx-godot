@@ -1,10 +1,10 @@
-[gd_scene format=4 uid="uid://biap5rcldnpep"]
+[gd_scene format=4]
 
-[ext_resource type="Script" uid="uid://csx03j8hjp546" path="res://maps/MapInfo.cs" id="1_map"]
-[ext_resource type="Texture2D" uid="uid://dci2j3a610yg0" path="res://assets/maps/animal_village_interiors.png" id="2_map"]
-[ext_resource type="Texture2D" uid="uid://bsthoyoui7l0i" path="res://assets/maps/collision/animal_village_interiors_collision.png" id="3_col"]
-[ext_resource type="Texture2D" uid="uid://drhoewwpk5qnj" path="res://assets/maps/tiles/animal_village_tile_ids.png" id="4_ids"]
-[ext_resource type="Texture2D" uid="uid://4hdnmfypv4sl" path="res://assets/maps/tiles/animal_village_tiles16_atlas.png" id="5_atlas"]
+[ext_resource type="Script" path="res://maps/MapInfo.cs" id="1_map"]
+[ext_resource type="Texture2D" path="res://assets/maps/animal_village_interiors.png" id="2_map"]
+[ext_resource type="Texture2D" path="res://assets/maps/collision/animal_village_interiors_collision.png" id="3_col"]
+[ext_resource type="Texture2D" path="res://assets/maps/tiles/animal_village_tile_ids.png" id="4_ids"]
+[ext_resource type="Texture2D" path="res://assets/maps/tiles/animal_village_tiles16_atlas.png" id="5_atlas"]
 [ext_resource type="Script" path="res://engine/WarpData.cs" id="warpdata_script"]
 
 [sub_resource type="TileSetAtlasSource" id="Src_map"]
@@ -150,7 +150,7 @@ DestinationRoom = Vector2i(13, 13)
 DestinationScreenPosition = Vector2i(88, 66)
 metadata/_custom_type_script = "uid://xmkhe5u77mt4"
 
-[node name="AnimalVillage" type="Node2D" unique_id=318937766 node_paths=PackedStringArray("Objects")]
+[node name="AnimalVillage" type="Node2D" node_paths=PackedStringArray("Objects")]
 script = ExtResource("1_map")
 MapId = "animal_village_interiors"
 MaxRoom = Vector2i(3, 1)
@@ -161,13 +161,13 @@ Objects = NodePath("Objects")
 Music = 9
 Warps = Array[ExtResource("warpdata_script")]([SubResource("Exit_house_db_0"), SubResource("Exit_house_dd_1"), SubResource("Exit_house_d9_2"), SubResource("Exit_house_da_3"), SubResource("Exit_house_e3_4"), SubResource("Exit_house_d7_5")])
 
-[node name="Background" type="TileMapLayer" parent="." unique_id=1444151818]
+[node name="Background" type="TileMapLayer" parent="."]
 z_index = -4
 tile_map_data = PackedByteArray("AAAEAAMAAAAAAAAAAAAOAAMAAAABAAAAAAAYAAMAAAACAAAAAAAiAAMAAAADAAAAAAAEAAsAAAAAAAEAAAAOAAsAAAABAAEAAAA=")
 tile_set = SubResource("TileSet_map")
 
-[node name="Animated" type="TileMapLayer" parent="." unique_id=2123149500]
+[node name="Animated" type="TileMapLayer" parent="."]
 
-[node name="Objects" type="TileMapLayer" parent="." unique_id=1087497719]
+[node name="Objects" type="TileMapLayer" parent="."]
 z_index = -2
 tile_set = SubResource("TileSet_atlas")
