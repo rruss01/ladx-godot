@@ -22,4 +22,5 @@ public enum MusicTrack
 	CatfishsMaw,
 	FaceShrine,
 	RichardsVilla,
+	TelephoneBooth,
 }

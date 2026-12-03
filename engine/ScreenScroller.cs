@@ -70,6 +70,7 @@ public partial class ScreenScroller : Camera2D
 	// Call this after warps, stairs, or respawns.
 	public void SnapToTarget()
 	{
+		(Target as Player)?.ResetBoots();
 		_room = RoomOf(Target.GlobalPosition);
 		GlobalPosition = RoomOrigin(_room);
 		EmitSignal(SignalName.RoomChanged, _room);
@@ -162,6 +163,7 @@ public partial class ScreenScroller : Camera2D
  
 	private void StartScroll(Vector2I dir)
 	{
+		(Target as Player)?.ResetBoots();
 		_nextRoom = _room + dir;
 		_camFrom = GlobalPosition;
 		_camTo = RoomOrigin(_nextRoom);

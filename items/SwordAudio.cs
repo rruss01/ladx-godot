@@ -11,6 +11,8 @@ public partial class SwordAudio : Node
 	[Export] public AudioStream[] SwingSounds { get; set; } = new AudioStream[0];
 	[Export] public AudioStream ChargedSound { get; set; }
 	[Export] public AudioStream SpinAttackSound { get; set; }
+	[Export] public AudioStream ClinkSound { get; set; }
+	public void PlayClink() => Play(ClinkSound);
 
 	// The audio bus to play on. Change it if you have an SFX bus.
 	[Export] public StringName Bus { get; set; } = "Master";

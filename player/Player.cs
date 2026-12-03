@@ -2,29 +2,23 @@ using Godot;
 
 public partial class Player : CharacterBody2D
 {
-	// --- Movement (values from LADX disassembly) ---
+	// --- Movement ---
 	private const int StraightSpeed = 16; // $10
 	private const int DiagonalSpeed = 12; // $0C
 	private Vector2I _facing = Vector2I.Down;
-	// Y starts at 8 so the axes don't pause on the same frame (fixes diagonal jitter).
+	// Y starts at 8 to fix diagonal jitter
 	private Vector2I _subpixel = new Vector2I(0, 8);
 	public Vector2I Facing => _facing;
 	private bool _canMove = true;
 	public void LockMovement() => _canMove = false;
-
 	private AnimatedSprite2D _sprite;
-	private int _itemPoseTicks;
-	public bool IsUsingItem => _itemPoseTicks > 0;
-	private System.Action<int> _onPoseTick;
-	private WandSprite _wand;
-	private bool _usesWand;
 
 	// --- Sword ---
 	private static readonly int[] SwordSwingSteps = [3, 3, 8]; // draw, swing start, swing middle
 	private const int SwordSwingFrames = 14; // sum of SwordSwingSteps
 	private const int SwordReach = 12;
 	private int _swingFrame = -1; // -1 = not swinging
-	private int _spinCounter = 0; // 0 = not spinning. Counts down from 32, from LADX's wIsUsingSpinAttack
+	private int _spinCounter = 0; // 0 = not spinning. Counts down from 32
 	private SwordSprite _sword;
 	private SwordAudio _swordAudio;
 	public bool IsSpinning => _spinCounter > 0;
@@ -33,9 +27,22 @@ public partial class Player : CharacterBody2D
 	public bool ShowSwordHitbox { get; set; } = false;
 	public Vector2 SpriteTopLeftOffset { get; set; } = new Vector2(-8, -8);
 	public bool SwordOut { get; private set; }
+	private const int PokeInterval = 16;
+	private int _pokeTicks;
+	private bool IsSwordEquipped() =>
+		Inventory.Instance.GetEquipped(ItemButton.A) is Swingable ||
+		Inventory.Instance.GetEquipped(ItemButton.B) is Swingable;
+
+	// --- Shield ---
+	public bool IsShielding { get; private set; }
+	public void RaiseShield() => IsShielding = true;
+	public bool Blocks(Vector2I projectileDir) => IsShielding && Facing == -projectileDir;
+	private bool IsShieldEquipped() => 
+		Inventory.Instance.GetEquipped(ItemButton.A) is ItemShield ||
+		Inventory.Instance.GetEquipped(ItemButton.B) is ItemShield;
 
 	// --- Power bracelet ---
-	private CarriedObject _carried;            // what Link is lifting or carrying; null = empty-handed
+	private CarriedObject _carried;
 	private ItemButton _carryButton;
 	private AudioStream _throwSound;
 	public bool IsCarrying => _carried != null && IsInstanceValid(_carried);
@@ -58,24 +65,29 @@ public partial class Player : CharacterBody2D
 	private int _shovelTotal;
 	private System.Action<int> _onShovelTick;
 	public bool IsShoveling => _shovelTicks > 0;
-
-	public void BeginShovelPose(int ticks, System.Action<int> onTick = null)
-	{
-		_shovelTotal = _shovelTicks = ticks;
-		_onShovelTick = onTick;
-		Velocity = Vector2.Zero;
-		EndSwordHold();
-	}
+	
+	// --- Pegasus Boots ---
+	private const int MaxBootsCharge = 32;
+	private const int DashSpeed = 32;
+	public int BootsCharge { get; private set; }
+	public bool IsDashing { get; private set; }
+	private bool _bootsHeld;
+	[Export] public AudioStream BootsSound { get; set; }
+	public bool SwordForward => SwordOut || (IsDashing && IsSwordEquipped());
+	public void StartDash() => IsDashing = true;
+	
+	// --- Items ---
+	private int _itemPoseTicks;
+	public bool IsUsingItem => _itemPoseTicks > 0;
+	private System.Action<int> _onPoseTick;
+	private WandSprite _wand;
+	private bool _usesWand;
 	
 	// buttons; input handling
 	private static readonly ItemButton[] Buttons = { ItemButton.B, ItemButton.A };
 	private static string ActionFor(ItemButton b) => b == ItemButton.B ? "button_b" : "button_a";
 	public ItemButton SwordButton { get; private set; }
 	private readonly bool[] _wasHeld = new bool[2];
-
-	public bool IsShielding { get; private set; }
-	public void RaiseShield() => IsShielding = true;
-	public bool Blocks(Vector2I projectileDir) => IsShielding && Facing == -projectileDir;
 
 	// dpad struct to handle movement
 	private readonly record struct DPad(bool Right, bool Left, bool Up, bool Down)
@@ -88,6 +100,34 @@ public partial class Player : CharacterBody2D
 		private static int B(bool value) => value ? 1 : 0;
 	}
 	public void FaceDpad() => UpdateFacing(ReadDpad());
+	
+	private void UpdateSwordPoke(DPad dpad) {
+		if (!SwordForward) { _pokeTicks = 0; return; }
+		
+		Vector2 probe = SwordHitbox.TileProbePoint(_facing, GlobalPosition + SpriteTopLeftOffset);
+		
+		if (IsDashing && SwordForward) {
+			InteractiveTiles.Instance?.TryInteract(probe, Interaction.Slash);
+			return;
+		}
+		
+		bool pushingForward = _facing.X != 0 ? dpad.X == _facing.X : dpad.Y == _facing.Y;
+		if (!pushingForward) { _pokeTicks = 0; return; }
+		
+		if (++_pokeTicks < PokeInterval) return;
+		_pokeTicks = 0;
+		
+		if (InteractiveTiles.Instance?.TryInteract(probe, Interaction.Slash) == true)
+			return;
+		if (IsSolidAt(probe))
+			Clink(probe);
+	}
+	
+	private void Clink(Vector2 probe) {
+		_swordAudio.PlayClink();
+		// new FxBurst or Area2D
+		// InteractiveTiles.Instance?.SpawnEffect("spark", probe - new Vector2(4, 4));
+	}
 
 	public override void _Ready()
 	{
@@ -98,6 +138,51 @@ public partial class Player : CharacterBody2D
 		_swordAudio = GetNode<SwordAudio>("SwordAudio");
 		_spriteBase = _sprite.Offset;
 		_swordBase = _sword.Offset;
+	}
+	
+	private bool IsSolidAt(Vector2 point) {
+		var query = new PhysicsPointQueryParameters2D {
+			Position = point,
+			CollisionMask = CollisionMask,
+			CollideWithBodies = true,
+			CollideWithAreas = false,
+			Exclude = new Godot.Collections.Array<Rid> { GetRid() }
+		};
+		return GetWorld2D().DirectSpaceState.IntersectPoint(query, 1).Count > 0;
+	}
+	
+	public void BeginShovelPose(int ticks, System.Action<int> onTick = null)
+	{
+		_shovelTotal = _shovelTicks = ticks;
+		_onShovelTick = onTick;
+		Velocity = Vector2.Zero;
+		EndSwordHold();
+	}
+	
+	public void ChargeBoots() {
+		_bootsHeld = true;
+		if (IsDashing || InAir) return;
+		if (++BootsCharge < MaxBootsCharge) return;
+		IsDashing = true;
+		EndSwordHold();
+	}
+	
+	public void ResetBoots() { 
+		if (!IsDashing && BootsCharge == 0) return;
+		IsDashing = false;
+		if (!SwordOut) _sword.HideSword();
+		BootsCharge = 0;
+		_sprite.SpeedScale = 1f;
+	}
+	
+	private void UpdateBoots() {
+		if (!_bootsHeld) ResetBoots();
+		_bootsHeld = false;
+		
+		if ((BootsCharge > 0 || IsDashing) && !InAir && (Engine.GetPhysicsFrames() & 7) == 0) {
+			PlayOneShot(BootsSound);
+			// TODO: Dust fx
+		}
 	}
 	
 	public void StartAir(int vz) {
@@ -133,7 +218,6 @@ public partial class Player : CharacterBody2D
 			bool held = Input.IsActionPressed(ActionFor(button));
 			if (_wasHeld[(int)button] && !held) {
 				Inventory.Instance.GetEquipped(button)?.OnRelease(this, button);
-				
 				if (button == SwordButton && SwordOut)
 					EndSwordHold();
 			}
@@ -190,6 +274,7 @@ public partial class Player : CharacterBody2D
 		IsShielding = false;
 		_canMove = true;
 		UpdateButtonEdges();
+		UpdateBoots();
 		UpdateAir();
 		
 		if (_spinCounter > 0) { UpdateSpin(); return; }
@@ -238,7 +323,7 @@ public partial class Player : CharacterBody2D
 	// Facing only changes when exactly one direction is held (otherwise it's kept)
 	private void UpdateFacing(DPad dpad)
 	{
-		if (dpad.Count == 1 && !SwordOut)
+		if (dpad.Count == 1 && !SwordOut && !IsDashing)
 			_facing = new Vector2I(dpad.X, dpad.Y);
 	}
 
@@ -268,10 +353,14 @@ public partial class Player : CharacterBody2D
 	private void UpdateMovement()
 	{
 		DPad dpad = ReadDpad();
+		bool bootsActive = BootsCharge > 0 || IsDashing;
 
 		// Speed in 1/16 px for this tick (opposing keys cancel everything)
 		Vector2I speed = Vector2I.Zero;
-		if (!dpad.Opposing)
+		if (IsDashing) {
+			speed = _facing * DashSpeed;
+		}
+		else if (!dpad.Opposing)
 		{
 			int s = (dpad.X != 0 && dpad.Y != 0) ? DiagonalSpeed : StraightSpeed;
 			speed = new Vector2I(dpad.X * s, dpad.Y * s);
@@ -289,8 +378,9 @@ public partial class Player : CharacterBody2D
 			MoveAndCollide(new Vector2(0, whole.Y));
 
 		UpdateFacing(dpad);
+		UpdateSwordPoke(dpad);
 
-		if (SwordOut) {
+		if (SwordForward) {
 			bool glow = Charged && (Engine.GetPhysicsFrames() & 4) != 0;
 			_sword.ShowPose(_facing, glow ? _sword.GlowPose : _sword.HoldPose);
 			switch (FacingDirection()) {
@@ -310,18 +400,16 @@ public partial class Player : CharacterBody2D
 			return;
 
 		// Walking animation = any d-pad direction held, even if blocked or cancelled
-		string state = dpad.Count > 0 ? "walk" : "idle";
+		string state = (dpad.Count > 0 || bootsActive) ? "walk" : "idle";
 		if (IsCarrying)
-			state = $"carry-{state}"; // both hands are busy, so no shield
+			state = $"carry-{state}";
 		else if (IsShieldEquipped())
 			state = (IsShielding ? "block" : "shield") + state;
 		_sprite.Play($"{state}-{FacingDirection()}");
 		_sprite.FlipH = _facing.X < 0;
+		
+		_sprite.SpeedScale = !bootsActive ? 1f : (!IsDashing && dpad.Count > 0) ? 3f : 2f;
 	}
-
-	private bool IsShieldEquipped() => 
-		Inventory.Instance.GetEquipped(ItemButton.A) is ItemShield ||
-		Inventory.Instance.GetEquipped(ItemButton.B) is ItemShield;
 
 	public void StartSwing(bool chargeable, ItemButton button)
 	{
@@ -364,7 +452,7 @@ public partial class Player : CharacterBody2D
 			if (_swingFrame < SwordSwingSteps[0] + SwordSwingSteps[1]) return SwordHitbox.StateSwingStart;
 			return SwordHitbox.StateSwingMiddle;
 		}
-		return SwordOut ? SwordHitbox.StateHolding : SwordHitbox.StateNone;
+		return SwordForward ? SwordHitbox.StateHolding : SwordHitbox.StateNone;
 	}
 
 	public bool TryGetSwordHitbox(out Rect2 hitbox)

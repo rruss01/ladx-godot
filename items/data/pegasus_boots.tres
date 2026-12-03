@@ -1,10 +1,10 @@
-[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://cep3bcvu5qiuj"]
+[gd_resource type="Resource" format=3 uid="uid://cep3bcvu5qiuj"]
 
 [ext_resource type="Texture2D" uid="uid://ccb3viisiqyuv" path="res://assets/hud/icons/icon_pegasus_boots.tres" id="1_bhrqs"]
-[ext_resource type="Script" uid="uid://77rcrk7c21yd" path="res://items/data/src/ItemData.cs" id="2_ipyym"]
+[ext_resource type="Script" uid="uid://cps8553pt87tv" path="res://items/data/src/ItemPegasusBoots.cs" id="2_bp2e7"]
 
 [resource]
-script = ExtResource("2_ipyym")
+script = ExtResource("2_bp2e7")
 DisplayName = "pegasus_boots"
 Icon = ExtResource("1_bhrqs")
 metadata/_custom_type_script = "uid://77rcrk7c21yd"

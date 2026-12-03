@@ -1,0 +1,25 @@
+[remap]
+
+importer="font_data_image"
+type="FontFile"
+uid="uid://dhowd27og0vog"
+path="res://.godot/imported/text_engine.png-294b1504f12921e5529247c6f67abd93.fontdata"
+
+[deps]
+
+source_file="res://assets/engine/text_engine.png"
+dest_files=["res://.godot/imported/text_engine.png-294b1504f12921e5529247c6f67abd93.fontdata"]
+
+[params]
+
+character_ranges=PackedStringArray("\'A\'-\'Z\'", "\'a\'-\'z\'", "\'0\'-\'9\'", "46", "44", "0x201C-0x201D", "39", "63", "33", "35", "38", "40-41", "45", "47", "58-59", "0xAB", "0xBB", "0xC0-0xC2", "0xC4", "0xC7-0xCF", "0xD2-0xD4", "0xD6", "0xD9-0xDC", "0xDF", "0xE0-0xE2", "0xE4", "0xE7-0xEF", "0xF2-0xF4", "0xF6", "0xF9-0xFC", "0x2190-0x2193", "0x2605", "32")
+kerning_pairs=PackedStringArray()
+columns=13
+rows=11
+image_margin=Rect2i(0, 0, 0, 0)
+character_margin=Rect2i(0, 0, 0, 0)
+ascent=0
+descent=0
+fallbacks=[]
+compress=true
+scaling_mode=1
