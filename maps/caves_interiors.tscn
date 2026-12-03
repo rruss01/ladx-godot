@@ -3,10 +3,41 @@
 [ext_resource type="Script" uid="uid://csx03j8hjp546" path="res://maps/MapInfo.cs" id="1_map"]
 [ext_resource type="Texture2D" uid="uid://by2jvwi0xh2a2" path="res://assets/maps/caves_interiors.png" id="2_map"]
 [ext_resource type="Texture2D" uid="uid://cf71ousgjjl1t" path="res://assets/maps/collision/caves_interiors_collision.png" id="3_col"]
+[ext_resource type="Script" uid="uid://b02tqobym0hxl" path="res://engine/music/MusicRegionEntry.cs" id="4_bc3bw"]
 [ext_resource type="Texture2D" uid="uid://rvx617glgyi8" path="res://assets/maps/tiles/caves_tile_ids.png" id="4_ids"]
+[ext_resource type="Script" uid="uid://i35eoecuq4p4" path="res://engine/music/MusicRegions.cs" id="5_014u1"]
 [ext_resource type="Texture2D" uid="uid://b30007ocs47n3" path="res://assets/maps/tiles/caves_tiles16_atlas.png" id="5_atlas"]
 [ext_resource type="TileSet" uid="uid://c0o8ao4fyy724" path="res://maps/candles.tres" id="6_b1hm8"]
 [ext_resource type="Script" uid="uid://xmkhe5u77mt4" path="res://engine/WarpData.cs" id="warpdata_script"]
+
+[sub_resource type="Resource" id="Resource_qkgmc"]
+script = ExtResource("4_bc3bw")
+Letter = "C"
+Track = 8
+metadata/_custom_type_script = "uid://b02tqobym0hxl"
+
+[sub_resource type="Resource" id="Resource_ko3c3"]
+script = ExtResource("4_bc3bw")
+Letter = "F"
+Track = 21
+metadata/_custom_type_script = "uid://b02tqobym0hxl"
+
+[sub_resource type="Resource" id="Resource_ao5y2"]
+script = ExtResource("5_014u1")
+Default = 8
+Grid = "CCCCCCCCC
+CCCCCCCCC
+CCCCCCCCC
+CCCCCCCCC
+CCCCCCCCC
+CCCCCCCCC
+CCCCCCFCC
+CCCCCCCCC
+CCCCCCCCC
+CCCCCCCCC
+CCCFCCCFC"
+Legend = Array[ExtResource("4_bc3bw")]([SubResource("Resource_qkgmc"), SubResource("Resource_ko3c3")])
+metadata/_custom_type_script = "uid://i35eoecuq4p4"
 
 [sub_resource type="Resource" id="Exit_cave_b_b6_0"]
 script = ExtResource("warpdata_script")
@@ -1151,6 +1182,7 @@ CollisionMask = ExtResource("3_col")
 TileIds = ExtResource("4_ids")
 TileLabels = "res://assets/maps/tiles/caves_interactive_tiles.json"
 Objects = NodePath("Objects")
+MusicRegions = SubResource("Resource_ao5y2")
 Music = 8
 Warps = Array[ExtResource("warpdata_script")]([SubResource("Exit_cave_b_b6_0"), SubResource("Exit_cave_b_b7_to_B8_1"), SubResource("Exit_cave_b_b8_to_B7_2"), SubResource("Exit_cave_b_b9_to_BA_3"), SubResource("Exit_cave_b_85_to_84_4"), SubResource("Exit_cave_b_f3_to_F1_6"), SubResource("Exit_cave_b_ed_to_EC_7"), SubResource("Exit_cave_b_ee_8"), SubResource("Exit_cave_b_ea_9"), SubResource("Exit_cave_b_ec_to_ED_10"), SubResource("Exit_cave_b_87_11"), SubResource("Exit_cave_b_f1_to_F3_12"), SubResource("Exit_cave_b_f2_13"), SubResource("Exit_cave_c_f4_14"), SubResource("Exit_cave_b_fe_15"), SubResource("Exit_cave_b_ba_to_B9_16"), SubResource("Exit_cave_b_bb_17"), SubResource("Exit_cave_b_bc_18"), SubResource("Exit_cave_b_8d_to_9A_19"), SubResource("Exit_cave_b_f9_20"), SubResource("Exit_cave_b_fa_21"), SubResource("Exit_cave_b_80_22"), SubResource("Exit_cave_b_82_23"), SubResource("Exit_cave_b_83_24"), SubResource("Exit_cave_b_84_to_85_25"), SubResource("Exit_cave_b_8c_26"), SubResource("Exit_cave_b_88_to_8A_27"), SubResource("Exit_cave_b_8a_to_88_28"), SubResource("Exit_cave_water_f4_29"), SubResource("Exit_cave_b_90_to_96_30"), SubResource("Exit_cave_b_92_31"), SubResource("Exit_cave_water_e0_32"), SubResource("Exit_cave_b_8e_33"), SubResource("Exit_cave_b_9a_to_8D_34"), SubResource("Exit_cave_b_89_35"), SubResource("Exit_cave_b_8b_36"), SubResource("Exit_cave_water_e7_37"), SubResource("Exit_cave_b_93_38"), SubResource("Exit_cave_b_95_39"), SubResource("Exit_cave_b_96_to_90_40"), SubResource("Exit_cave_water_e1_41"), SubResource("Exit_cave_b_ab_42"), SubResource("Exit_cave_water_f7_43"), SubResource("Exit_cave_b_98_44"), SubResource("Exit_cave_water_e2_45"), SubResource("Exit_cave_water_ac_46"), SubResource("Exit_cave_b_bd_47"), SubResource("Exit_cave_water_ee_48"), SubResource("Exit_cave_c_b3_49"), SubResource("Exit_cave_b_7e_50"), SubResource("Exit_cave_b_f7_51"), SubResource("Exit_cave_b_de_52"), SubResource("Exit_cave_b_df_53"), SubResource("Exit_cave_water_fe_54"), SubResource("Exit_cave_c_ae_55"), SubResource("Exit_cave_c_af_56"), SubResource("Exit_cave_c_c8_to_CA_57"), SubResource("Exit_cave_c_c9_58"), SubResource("Exit_cave_c_ca_to_C8_59"), SubResource("Exit_cave_c_cd_60"), SubResource("Exit_cave_water_fd_61"), SubResource("Exit_cave_water_e5_62"), SubResource("Exit_cave_c_fb_63"), SubResource("Exit_cave_c_fc_64"), SubResource("Exit_cave_c_d8_to_C7_65"), SubResource("Exit_cave_c_d0_66"), SubResource("Exit_cave_c_d1_67"), SubResource("Exit_cave_water_f9_68"), SubResource("Exit_cave_water_f5_69"), SubResource("Exit_cave_water_f6_70"), SubResource("Exit_cave_water_f0_71"), SubResource("Exit_cave_water_f1_72"), SubResource("Exit_cave_water_f2_73"), SubResource("Exit_cave_water_f3_74"), SubResource("Exit_cave_water_e9_75"), SubResource("Exit_cave_water_ea_76"), SubResource("Exit_cave_water_fb_77")])
 

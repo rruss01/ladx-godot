@@ -23,4 +23,10 @@ public enum MusicTrack
 	FaceShrine,
 	RichardsVilla,
 	TelephoneBooth,
+	FairyFountain,
+	GameOver,
+	EaglesTower,
+	EvilEagleBattle,
+	TurtleRock,
+	FileSelect
 }

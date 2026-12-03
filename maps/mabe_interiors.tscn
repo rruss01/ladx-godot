@@ -49,7 +49,7 @@ metadata/_custom_type_script = "uid://b02tqobym0hxl"
 [sub_resource type="Resource" id="Resource_ebarq"]
 script = ExtResource("5_q13ld")
 Default = 9
-Grid = "HHHH
+Grid = "HHHT
 TTHH
 SGHD
 CHHH"
