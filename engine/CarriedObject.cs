@@ -30,6 +30,13 @@ public partial class CarriedObject : CharacterBody2D
 	private int _z16;                   // thrown: height in 1/16 px
 	private int _vz;                    // thrown: vertical speed in 1/16 px per tick
 
+	private const int ThrowSpeed16 = 48;     // $30
+	private const int MinBounceVz = 7;       // ground bounce stops below this
+	private Vector2I _speed16;               // thrown: horizontal speed in 1/16 px per tick
+	private Vector2I _sub16;                 // thrown: leftover fraction, 0..15 per axis
+
+	private bool Bounces => _bomb != null;
+
 	private Sprite2D _sprite;
 	private ScreenScroller _scroller;
 	
@@ -153,6 +160,8 @@ public partial class CarriedObject : CharacterBody2D
 	{
 		_phase = Phase.Thrown;
 		_step = new Vector2(facing.X, facing.Y) * ThrowSpeed;
+		_speed16 = facing * ThrowSpeed16;
+		_sub16 = Vector2I.Zero;
 		_z16 = Mathf.RoundToInt(-_sprite.Position.Y * 16f);
 		_vz = ThrowSpeedZ;
 
@@ -164,6 +173,7 @@ public partial class CarriedObject : CharacterBody2D
 
 	private void UpdateThrown()
 	{
+		if (Bounces) { UpdateBouncing(); return; }
 		// 1. Fly sideways. A wall in the way stops it.
 		KinematicCollision2D hit = MoveAndCollide(_step);
 
@@ -175,6 +185,47 @@ public partial class CarriedObject : CharacterBody2D
 		// 3. It breaks when it hits a wall or the ground (the original checks both).
 		if (hit != null || _z16 <= 0)
 			Break();
+	}
+
+	private void UpdateBouncing() {
+		// 1. Move one axis at a time so we know WHICH wall we hit. This also gives wall-slide.
+		//    Fractions carry over in _sub16; (x & 15) is the leftover for negatives too.
+		_sub16 += _speed16;
+		Vector2I whole = new Vector2I(_sub16.X >> 4, _sub16.Y >> 4);
+		_sub16 = new Vector2I(_sub16.X & 15, _sub16.Y & 15);
+		bool hitX = whole.X != 0 && MoveAndCollide(new Vector2(whole.X, 0)) != null;
+		bool hitY = whole.Y != 0 && MoveAndCollide(new Vector2(0, whole.Y)) != null;
+		
+		// 2. Z: add speed, then gravity. (Same order as the rest of this class.)
+		_z16 += _vz;
+		_vz -= Gravity;		
+		// 3. Ground contact. The original runs this BEFORE the wall bounce.
+		if (_z16 < 0) {
+		    _z16 = 0;
+		    int up = ~(_vz >> 1);
+		    if (up >= MinBounceVz)
+		    {
+		        _vz = up;
+		        _speed16 = new Vector2I(Halve(_speed16.X), Halve(_speed16.Y));
+		        _bomb?.OnBounced();
+		    }
+		    else
+		    {
+		        Break();
+		        return;
+		    }
+		}		
+		// 4. Wall bounce: reverse the axis that hit and drop it to an eighth.
+		if (hitX) _speed16.X = (-_speed16.X) >> 3;
+		if (hitY) _speed16.Y = (-_speed16.Y) >> 3;		
+		SetHeight(_z16 >> 4);
+}
+
+	// The original's `sra` halving, with its quirk: -1 is forced to 0 (an arithmetic shift would
+	// leave -1 stuck at -1 forever, so a slow object moving left would never stop).
+	private static int Halve(int v){
+		v >>= 1;
+		return v == -1 ? 0 : v;
 	}
 
 	private void Break()

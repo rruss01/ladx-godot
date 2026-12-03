@@ -5,6 +5,7 @@ public partial class Bomb : CharacterBody2D
 {
 	[Export] public AudioStream BombSound { get; set; }
 	[Export] public PackedScene ExplosionScene { get; set; }
+	[Export] public AudioStream BounceSound { get; set; }   // JINGLE_BUMP
 	
 	public const int FuseTicks = 136;
 	public const int PreExplosionFrames = 10;
@@ -36,6 +37,14 @@ public partial class Bomb : CharacterBody2D
 	public void OnLanded(Vector2 position) {
 		GlobalPosition = position;
 		Visible = true;
+	}
+
+	public void OnBounced()
+	{
+		AudioStreamPlayer sound = new AudioStreamPlayer { Stream = BounceSound };
+		sound.Finished += sound.QueueFree;
+		GetParent().AddChild(sound);
+		sound.Play();
 	}
 	
 	private AnimatedSprite2D _sprite;

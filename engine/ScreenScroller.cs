@@ -45,6 +45,25 @@ public partial class ScreenScroller : Camera2D
 	private int _totalTicks;
 	private Vector2 _camFrom, _camTo;
 	private Vector2 _targetFrom, _targetTo;
+
+	private static readonly int[] ShakeOffsets = { 0, 2, 0, -2 };
+	private int _shakeTicks;
+	private bool _shakeVertical;
+
+	public void Shake(int ticks, bool vertical)
+	{
+    	_shakeTicks = ticks;
+    	_shakeVertical = vertical;
+	}
+
+	private void UpdateShake()
+	{
+		// The original decrements first, then indexes. For 32 ticks that gives -2, 0, +2, 0, ...
+		if (_shakeTicks <= 0 || _scrolling) { Offset = Vector2.Zero; return; }
+		_shakeTicks--;
+		int o = ShakeOffsets[_shakeTicks & 3];
+		Offset = _shakeVertical ? new Vector2(0, o) : new Vector2(o, 0);
+	}
  
 	public override void _Ready()
 	{
@@ -77,9 +96,6 @@ public partial class ScreenScroller : Camera2D
 	}
  
 	// Instantly moves the target to another room, with no scroll.
-	// roomX / roomY: room grid coordinates.
-	// screenX / screenY: pixel position inside that room (0, 0 = top-left of the screen).
-	// Either one left out keeps the target's current on-screen coordinate on that axis.
 	public void Warp(int roomX, int roomY, int? screenX = null, int? screenY = null)
 	{
 		if (_scrolling)
@@ -108,13 +124,16 @@ public partial class ScreenScroller : Camera2D
  
 	public override void _PhysicsProcess(double delta)
 	{
+		UpdateShake();
+
 		if (_scrolling)
 		{
 			StepScroll();
 			return;
 		}
-
-		if (Warps != null && Warps.IsInWarp(Target.GlobalPosition, TargetHalfSize))
+		
+		bool bouncing = Target is Player p && p.IsBouncing;
+		if (bouncing || (Warps != null && Warps.IsInWarp(Target.GlobalPosition, TargetHalfSize)))
 		{
 			HoldInsideRoom();
 			return;

@@ -1,12 +1,16 @@
-[gd_resource type="Resource" format=3 uid="uid://c66lsps70847l"]
+[gd_resource type="Resource" script_class="ItemBombs" format=3 uid="uid://c66lsps70847l"]
 
 [ext_resource type="PackedScene" uid="uid://b7lkcew1qdsuf" path="res://items/objects/bomb.tscn" id="1_8os4v"]
 [ext_resource type="Texture2D" uid="uid://bt5b7vx7ufj5j" path="res://assets/hud/icons/icon_bombs.tres" id="1_eu8mm"]
+[ext_resource type="AudioStream" uid="uid://gc4p882q5d7y" path="res://audio/sfx/player/player_pickup.wav" id="3_f0a83"]
 [ext_resource type="Script" uid="uid://h4m42e3eg2qg" path="res://items/data/src/ItemBombs.cs" id="3_k1h6w"]
+[ext_resource type="AudioStream" uid="uid://baxp36rpe8vwq" path="res://audio/sfx/player/player_throw.wav" id="4_0gfbe"]
 
 [resource]
 script = ExtResource("3_k1h6w")
 BombScene = ExtResource("1_8os4v")
+LiftSound = ExtResource("3_f0a83")
+ThrowSound = ExtResource("4_0gfbe")
 DisplayName = "bombs"
 Icon = ExtResource("1_eu8mm")
 metadata/_custom_type_script = "uid://77rcrk7c21yd"

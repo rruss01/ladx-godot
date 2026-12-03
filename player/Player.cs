@@ -1,4 +1,5 @@
 using Godot;
+using Microsoft.VisualBasic;
 
 public partial class Player : CharacterBody2D
 {
@@ -27,11 +28,17 @@ public partial class Player : CharacterBody2D
 	public bool ShowSwordHitbox { get; set; } = false;
 	public Vector2 SpriteTopLeftOffset { get; set; } = new Vector2(-8, -8);
 	public bool SwordOut { get; private set; }
-	private const int PokeInterval = 16;
-	private int _pokeTicks;
 	private bool IsSwordEquipped() =>
 		Inventory.Instance.GetEquipped(ItemButton.A) is Swingable ||
 		Inventory.Instance.GetEquipped(ItemButton.B) is Swingable;
+
+	// -- Sword Poke --
+	private const int PokeBlockedTicks = 12; // $0C
+	private const int PokeDuration = 12;
+	private int _blockedTicks;
+	private int _pokeTicks;
+	private int _pokeFrames;
+	private bool IsPoking => _pokeFrames > 0;
 
 	// --- Shield ---
 	public bool IsShielding { get; private set; }
@@ -75,6 +82,18 @@ public partial class Player : CharacterBody2D
 	[Export] public AudioStream BootsSound { get; set; }
 	public bool SwordForward => SwordOut || (IsDashing && IsSwordEquipped());
 	public void StartDash() => IsDashing = true;
+
+	// -- Pegasus Boots bounce --
+	private const int BounceVelocity = 24;
+	private const int BounceSpeed = DashSpeed / 4;
+	private const int BounceScreenShakeFrames = 32;
+	public bool IsBouncing { get; private set; }
+	private Vector2I _bounceSpeed;
+	[Export] public AudioStream BootsBumpSound { get; set; }
+
+	[Signal] public delegate void BootsBumpedEventHandler(Vector2 point, bool vertical);
+	private static readonly Vector2 BodyCenter = new Vector2(0, 5);
+	private static readonly Vector2 BodyHalf = new Vector2(4.5f, 2.5f);
 	
 	// --- Items ---
 	private int _itemPoseTicks;
@@ -101,26 +120,36 @@ public partial class Player : CharacterBody2D
 	}
 	public void FaceDpad() => UpdateFacing(ReadDpad());
 	
-	private void UpdateSwordPoke(DPad dpad) {
-		if (!SwordForward) { _pokeTicks = 0; return; }
+	private void UpdateSwordPoke(DPad dpad, bool blocked) {
+		if (IsDashing && SwordForward) return;
 		
-		Vector2 probe = SwordHitbox.TileProbePoint(_facing, GlobalPosition + SpriteTopLeftOffset);
-		
-		if (IsDashing && SwordForward) {
-			InteractiveTiles.Instance?.TryInteract(probe, Interaction.Slash);
+		if (IsPoking)
+		{
+			Vector2 probe = SwordHitbox.TileProbePoint(_facing, GlobalPosition + SpriteTopLeftOffset);
+			if (_pokeFrames == PokeDuration)
+			{
+				Charge = 0; Charged = false;
+				if (InteractiveTiles.Instance?.TryInteract(probe, Interaction.Slash) != true && IsSolidAt(probe))
+					Clink(probe);
+			}
+			LockMovement();
+			_pokeFrames--;
 			return;
 		}
-		
+
 		bool pushingForward = _facing.X != 0 ? dpad.X == _facing.X : dpad.Y == _facing.Y;
-		if (!pushingForward) { _pokeTicks = 0; return; }
-		
-		if (++_pokeTicks < PokeInterval) return;
-		_pokeTicks = 0;
-		
-		if (InteractiveTiles.Instance?.TryInteract(probe, Interaction.Slash) == true)
-			return;
-		if (IsSolidAt(probe))
-			Clink(probe);
+		Vector2 p = SwordHitbox.TileProbePoint(_facing, GlobalPosition + SpriteTopLeftOffset);
+
+		if (SwordOut && !IsDashing && pushingForward && blocked && IsSolidAt(p))
+			_blockedTicks++;
+		else
+			_blockedTicks = 0;
+
+		if (_blockedTicks >= PokeBlockedTicks)
+		{
+			_blockedTicks = 0;
+			_pokeFrames = PokeDuration;
+		}
 	}
 	
 	private void Clink(Vector2 probe) {
@@ -184,6 +213,40 @@ public partial class Player : CharacterBody2D
 			// TODO: Dust fx
 		}
 	}
+
+	private bool HitWallHeadOn()
+	{
+		Vector2 f = new Vector2(_facing.X, _facing.Y);
+		Vector2 c = GlobalPosition + BodyCenter;
+
+		Vector2 lead = c + new Vector2(f.X * (BodyHalf.X + 1), f.Y * (BodyHalf.Y + 1));
+		// slide along the leading edge, staying 1px inside each corner
+		Vector2 spread = new Vector2(Mathf.Abs(f.Y) * (BodyHalf.X - 1),
+									 Mathf.Abs(f.X) * (BodyHalf.Y - 1));
+
+		return IsSolidAt(lead + spread) && IsSolidAt(lead - spread);
+	}
+
+	private void StartBounce()
+	{
+		ResetBoots();
+
+		_bounceSpeed = new Vector2I(-_facing.X * BounceSpeed, -_facing.Y * BounceSpeed);
+		_subpixel = Vector2I.Zero;
+		IsBouncing = true;
+
+		InAir = true;
+		_z = 0;
+		_vz = BounceVelocity;
+		_airTicks = 0;
+
+		PlayOneShot(BootsBumpSound);
+		bool vertical = _facing.Y != 0;
+		Vector2 hit = GlobalPosition + new Vector2(_facing.X * 16, _facing.Y * 16);
+		EmitSignal(SignalName.BootsBumped, hit, vertical);
+		if (GetViewport().GetCamera2D() is ScreenScroller cam)
+			cam.Shake(BounceScreenShakeFrames, vertical);
+	}
 	
 	public void StartAir(int vz) {
 		if (InAir)
@@ -205,6 +268,7 @@ public partial class Player : CharacterBody2D
 		if (_z <= 0) {
 			_z = 0;
 			InAir = false;
+			IsBouncing = false;
 		}
 		
 		Vector2 lift = new Vector2(0, -Mathf.Round(_z / 16f));
@@ -323,7 +387,7 @@ public partial class Player : CharacterBody2D
 	// Facing only changes when exactly one direction is held (otherwise it's kept)
 	private void UpdateFacing(DPad dpad)
 	{
-		if (dpad.Count == 1 && !SwordOut && !IsDashing)
+		if (dpad.Count == 1 && !SwordOut && !IsDashing && !IsBouncing)
 			_facing = new Vector2I(dpad.X, dpad.Y);
 	}
 
@@ -357,7 +421,11 @@ public partial class Player : CharacterBody2D
 
 		// Speed in 1/16 px for this tick (opposing keys cancel everything)
 		Vector2I speed = Vector2I.Zero;
-		if (IsDashing) {
+		if (IsBouncing)
+		{
+			speed = _bounceSpeed;
+		}
+		else if (IsDashing) {
 			speed = _facing * DashSpeed;
 		}
 		else if (!dpad.Opposing)
@@ -372,13 +440,28 @@ public partial class Player : CharacterBody2D
 		_subpixel = new Vector2I(_subpixel.X & 15, _subpixel.Y & 15);
 
 		// mimics LADX wall slide
-		if (whole.X != 0)
-			MoveAndCollide(new Vector2(whole.X, 0));
-		if (whole.Y != 0)
-			MoveAndCollide(new Vector2(0, whole.Y));
+		bool blocked = false;
+		if (whole.X != 0) {
+			var hit = MoveAndCollide(new Vector2(whole.X, 0));
+			if (hit != null && hit.GetNormal().Dot(_facing) < 0) blocked = true;
+		}
+		if (whole.Y != 0) {
+			var hit = MoveAndCollide(new Vector2(0, whole.Y));
+			if (hit != null && hit.GetNormal().Dot(_facing) < 0) blocked = true;
+		}
+
+		bool slashed = false;
+		if (IsDashing && SwordForward)
+		{
+			Vector2 probe = SwordHitbox.TileProbePoint(_facing, GlobalPosition + SpriteTopLeftOffset);
+			slashed = InteractiveTiles.Instance?.TryInteract(probe, Interaction.Slash) == true;
+		}
+
+		if (!slashed && IsDashing && blocked && HitWallHeadOn())
+			StartBounce();
 
 		UpdateFacing(dpad);
-		UpdateSwordPoke(dpad);
+		UpdateSwordPoke(dpad, blocked);
 
 		if (SwordForward) {
 			bool glow = Charged && (Engine.GetPhysicsFrames() & 4) != 0;
@@ -407,6 +490,14 @@ public partial class Player : CharacterBody2D
 			state = (IsShielding ? "block" : "shield") + state;
 		_sprite.Play($"{state}-{FacingDirection()}");
 		_sprite.FlipH = _facing.X < 0;
+
+		if (IsPoking) {
+			_sprite.Animation = "attack-" + FacingDirection();
+			_sprite.Frame = 2;
+			_sprite.Pause();
+			_sprite.FlipH = _facing.X < 0;
+			_sword.ShowPose(_facing, 2);
+		}
 		
 		_sprite.SpeedScale = !bootsActive ? 1f : (!IsDashing && dpad.Count > 0) ? 3f : 2f;
 	}
@@ -447,6 +538,8 @@ public partial class Player : CharacterBody2D
 	}
 	
 	private int SwordState() {
+		if (IsPoking) return SwordHitbox.StateSwingMiddle;
+
 		if (_swingFrame >= 0) {
 			if (_swingFrame < SwordSwingSteps[0]) return SwordHitbox.StateDraw;
 			if (_swingFrame < SwordSwingSteps[0] + SwordSwingSteps[1]) return SwordHitbox.StateSwingStart;
