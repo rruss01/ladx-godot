@@ -1,5 +1,4 @@
 using Godot;
-using Microsoft.VisualBasic;
 
 public partial class Player : CharacterBody2D
 {
@@ -90,7 +89,6 @@ public partial class Player : CharacterBody2D
 	public bool IsBouncing { get; private set; }
 	private Vector2I _bounceSpeed;
 	[Export] public AudioStream BootsBumpSound { get; set; }
-
 	[Signal] public delegate void BootsBumpedEventHandler(Vector2 point, bool vertical);
 	private static readonly Vector2 BodyCenter = new Vector2(0, 5);
 	private static readonly Vector2 BodyHalf = new Vector2(4.5f, 2.5f);
@@ -118,45 +116,8 @@ public partial class Player : CharacterBody2D
 
 		private static int B(bool value) => value ? 1 : 0;
 	}
+
 	public void FaceDpad() => UpdateFacing(ReadDpad());
-	
-	private void UpdateSwordPoke(DPad dpad, bool blocked) {
-		if (IsDashing && SwordForward) return;
-		
-		if (IsPoking)
-		{
-			Vector2 probe = SwordHitbox.TileProbePoint(_facing, GlobalPosition + SpriteTopLeftOffset);
-			if (_pokeFrames == PokeDuration)
-			{
-				Charge = 0; Charged = false;
-				if (InteractiveTiles.Instance?.TryInteract(probe, Interaction.Slash) != true && IsSolidAt(probe))
-					Clink(probe);
-			}
-			LockMovement();
-			_pokeFrames--;
-			return;
-		}
-
-		bool pushingForward = _facing.X != 0 ? dpad.X == _facing.X : dpad.Y == _facing.Y;
-		Vector2 p = SwordHitbox.TileProbePoint(_facing, GlobalPosition + SpriteTopLeftOffset);
-
-		if (SwordOut && !IsDashing && pushingForward && blocked && IsSolidAt(p))
-			_blockedTicks++;
-		else
-			_blockedTicks = 0;
-
-		if (_blockedTicks >= PokeBlockedTicks)
-		{
-			_blockedTicks = 0;
-			_pokeFrames = PokeDuration;
-		}
-	}
-	
-	private void Clink(Vector2 probe) {
-		_swordAudio.PlayClink();
-		// new FxBurst or Area2D
-		// InteractiveTiles.Instance?.SpawnEffect("spark", probe - new Vector2(4, 4));
-	}
 
 	public override void _Ready()
 	{
@@ -167,6 +128,124 @@ public partial class Player : CharacterBody2D
 		_swordAudio = GetNode<SwordAudio>("SwordAudio");
 		_spriteBase = _sprite.Offset;
 		_swordBase = _sword.Offset;
+	}
+
+	private void UpdateMovement()
+	{
+		DPad dpad = ReadDpad();
+		bool bootsActive = BootsCharge > 0 || IsDashing;
+
+		// Speed in 1/16 px for this tick (opposing keys cancel everything)
+		Vector2I speed = Vector2I.Zero;
+		if (IsBouncing)
+		{
+			speed = _bounceSpeed;
+		}
+		else if (IsDashing) {
+			speed = _facing * DashSpeed;
+		}
+		else if (!dpad.Opposing)
+		{
+			int s = (dpad.X != 0 && dpad.Y != 0) ? DiagonalSpeed : StraightSpeed;
+			speed = new Vector2I(dpad.X * s, dpad.Y * s);
+		}
+
+		// accumulate, then split into whole pixels + leftover fraction
+		_subpixel += speed;
+		Vector2I whole = new Vector2I(_subpixel.X >> 4, _subpixel.Y >> 4);
+		_subpixel = new Vector2I(_subpixel.X & 15, _subpixel.Y & 15);
+
+		// mimics LADX wall slide
+		bool blocked = false;
+		if (whole.X != 0) {
+			var hit = MoveAndCollide(new Vector2(whole.X, 0));
+			if (hit != null && hit.GetNormal().Dot(_facing) < 0) blocked = true;
+		}
+		if (whole.Y != 0) {
+			var hit = MoveAndCollide(new Vector2(0, whole.Y));
+			if (hit != null && hit.GetNormal().Dot(_facing) < 0) blocked = true;
+		}
+
+		bool slashed = false;
+		if (IsDashing && SwordForward)
+		{
+			Vector2 probe = SwordHitbox.TileProbePoint(_facing, GlobalPosition + SpriteTopLeftOffset);
+			slashed = InteractiveTiles.Instance?.TryInteract(probe, Interaction.Slash) == true;
+		}
+
+		if (!slashed && IsDashing && blocked && HitWallHeadOn())
+			StartBounce();
+
+		UpdateFacing(dpad);
+		UpdateSwordPoke(dpad, blocked);
+
+		if (SwordForward) {
+			bool glow = Charged && (Engine.GetPhysicsFrames() & 4) != 0;
+			_sword.ShowPose(_facing, glow ? _sword.GlowPose : _sword.HoldPose);
+			switch (FacingDirection()) {
+				case "up":
+					_sword.Position += new Vector2(0, 3);
+					break;
+				case "down":
+					_sword.Position -= new Vector2(0, 3);
+					break;
+				case "right":
+					_sword.Position += new Vector2(_facing.X < 0 ? 3 : -3, 0);
+					break;
+			}
+		}
+		
+		if (InAir && ShowJumpPose())
+			return;
+
+		// Walking animation = any d-pad direction held, even if blocked or cancelled
+		string state = (dpad.Count > 0 || bootsActive) ? "walk" : "idle";
+		if (IsCarrying)
+			state = $"carry-{state}";
+		else if (IsShieldEquipped())
+			state = (IsShielding ? "block" : "shield") + state;
+		_sprite.Play($"{state}-{FacingDirection()}");
+		_sprite.FlipH = _facing.X < 0;
+
+		if (IsPoking) {
+			_sprite.Animation = "attack-" + FacingDirection();
+			_sprite.Frame = 2;
+			_sprite.Pause();
+			_sprite.FlipH = _facing.X < 0;
+			_sword.ShowPose(_facing, 2);
+		}
+		
+		_sprite.SpeedScale = !bootsActive ? 1f : (!IsDashing && dpad.Count > 0) ? 3f : 2f;
+	}
+
+	// Facing only changes when exactly one direction is held (otherwise it's kept)
+	private void UpdateFacing(DPad dpad)
+	{
+		if (dpad.Count == 1 && !SwordOut && !IsDashing && !IsBouncing)
+			_facing = new Vector2I(dpad.X, dpad.Y);
+	}
+
+	private string FacingDirection()
+	{
+		if (_facing.X != 0)
+			return "right";
+		return _facing.Y < 0 ? "up" : "down";
+	}
+	
+	private bool ShowJumpPose() {
+		string animation = "jump-" + FacingDirection();
+		if (SwordOut) // i think this is how the game does it
+			return false;
+
+		// The original steps to the next jump frame every 8 ticks and holds the last one.
+		int frame = Mathf.Min(_airTicks / 8, 2);
+		frame = Mathf.Min(frame, _sprite.SpriteFrames.GetFrameCount(animation) - 1);
+
+		_sprite.Animation = animation;
+		_sprite.Frame = frame;
+		_sprite.Pause();
+		_sprite.FlipH = _facing.X < 0;
+		return true;
 	}
 	
 	private bool IsSolidAt(Vector2 point) {
@@ -364,6 +443,44 @@ public partial class Player : CharacterBody2D
 		UpdateMovement();
 	}
 
+	private void UpdateSwordPoke(DPad dpad, bool blocked) {
+		if (IsDashing && SwordForward) return;
+		
+		if (IsPoking)
+		{
+			Vector2 probe = SwordHitbox.TileProbePoint(_facing, GlobalPosition + SpriteTopLeftOffset);
+			if (_pokeFrames == PokeDuration)
+			{
+				Charge = 0; Charged = false;
+				if (InteractiveTiles.Instance?.TryInteract(probe, Interaction.Slash) != true && IsSolidAt(probe))
+					Clink(probe);
+			}
+			LockMovement();
+			_pokeFrames--;
+			return;
+		}
+
+		bool pushingForward = _facing.X != 0 ? dpad.X == _facing.X : dpad.Y == _facing.Y;
+		Vector2 p = SwordHitbox.TileProbePoint(_facing, GlobalPosition + SpriteTopLeftOffset);
+
+		if (SwordOut && !IsDashing && pushingForward && blocked && IsSolidAt(p))
+			_blockedTicks++;
+		else
+			_blockedTicks = 0;
+
+		if (_blockedTicks >= PokeBlockedTicks)
+		{
+			_blockedTicks = 0;
+			_pokeFrames = PokeDuration;
+		}
+	}
+	
+	private void Clink(Vector2 probe) {
+		_swordAudio.PlayClink();
+		// new FxBurst or Area2D
+		// InteractiveTiles.Instance?.SpawnEffect("spark", probe - new Vector2(4, 4));
+	}
+
 	public void EndSwordHold()
 	{
 		Charge = 0;
@@ -382,124 +499,6 @@ public partial class Player : CharacterBody2D
 			Up: Input.IsActionPressed("ui_up"),
 			Down: Input.IsActionPressed("ui_down")
 		);
-	}
-
-	// Facing only changes when exactly one direction is held (otherwise it's kept)
-	private void UpdateFacing(DPad dpad)
-	{
-		if (dpad.Count == 1 && !SwordOut && !IsDashing && !IsBouncing)
-			_facing = new Vector2I(dpad.X, dpad.Y);
-	}
-
-	private string FacingDirection()
-	{
-		if (_facing.X != 0)
-			return "right";
-		return _facing.Y < 0 ? "up" : "down";
-	}
-	
-	private bool ShowJumpPose() {
-		string animation = "jump-" + FacingDirection();
-		if (SwordOut) // i think this is how the game does it
-			return false;
-
-		// The original steps to the next jump frame every 8 ticks and holds the last one.
-		int frame = Mathf.Min(_airTicks / 8, 2);
-		frame = Mathf.Min(frame, _sprite.SpriteFrames.GetFrameCount(animation) - 1);
-
-		_sprite.Animation = animation;
-		_sprite.Frame = frame;
-		_sprite.Pause();
-		_sprite.FlipH = _facing.X < 0;
-		return true;
-	}
-
-	private void UpdateMovement()
-	{
-		DPad dpad = ReadDpad();
-		bool bootsActive = BootsCharge > 0 || IsDashing;
-
-		// Speed in 1/16 px for this tick (opposing keys cancel everything)
-		Vector2I speed = Vector2I.Zero;
-		if (IsBouncing)
-		{
-			speed = _bounceSpeed;
-		}
-		else if (IsDashing) {
-			speed = _facing * DashSpeed;
-		}
-		else if (!dpad.Opposing)
-		{
-			int s = (dpad.X != 0 && dpad.Y != 0) ? DiagonalSpeed : StraightSpeed;
-			speed = new Vector2I(dpad.X * s, dpad.Y * s);
-		}
-
-		// accumulate, then split into whole pixels + leftover fraction
-		_subpixel += speed;
-		Vector2I whole = new Vector2I(_subpixel.X >> 4, _subpixel.Y >> 4);
-		_subpixel = new Vector2I(_subpixel.X & 15, _subpixel.Y & 15);
-
-		// mimics LADX wall slide
-		bool blocked = false;
-		if (whole.X != 0) {
-			var hit = MoveAndCollide(new Vector2(whole.X, 0));
-			if (hit != null && hit.GetNormal().Dot(_facing) < 0) blocked = true;
-		}
-		if (whole.Y != 0) {
-			var hit = MoveAndCollide(new Vector2(0, whole.Y));
-			if (hit != null && hit.GetNormal().Dot(_facing) < 0) blocked = true;
-		}
-
-		bool slashed = false;
-		if (IsDashing && SwordForward)
-		{
-			Vector2 probe = SwordHitbox.TileProbePoint(_facing, GlobalPosition + SpriteTopLeftOffset);
-			slashed = InteractiveTiles.Instance?.TryInteract(probe, Interaction.Slash) == true;
-		}
-
-		if (!slashed && IsDashing && blocked && HitWallHeadOn())
-			StartBounce();
-
-		UpdateFacing(dpad);
-		UpdateSwordPoke(dpad, blocked);
-
-		if (SwordForward) {
-			bool glow = Charged && (Engine.GetPhysicsFrames() & 4) != 0;
-			_sword.ShowPose(_facing, glow ? _sword.GlowPose : _sword.HoldPose);
-			switch (FacingDirection()) {
-				case "up":
-					_sword.Position += new Vector2(0, 3);
-					break;
-				case "down":
-					_sword.Position -= new Vector2(0, 3);
-					break;
-				case "right":
-					_sword.Position += new Vector2(_facing.X < 0 ? 3 : -3, 0);
-					break;
-			}
-		}
-		
-		if (InAir && ShowJumpPose())
-			return;
-
-		// Walking animation = any d-pad direction held, even if blocked or cancelled
-		string state = (dpad.Count > 0 || bootsActive) ? "walk" : "idle";
-		if (IsCarrying)
-			state = $"carry-{state}";
-		else if (IsShieldEquipped())
-			state = (IsShielding ? "block" : "shield") + state;
-		_sprite.Play($"{state}-{FacingDirection()}");
-		_sprite.FlipH = _facing.X < 0;
-
-		if (IsPoking) {
-			_sprite.Animation = "attack-" + FacingDirection();
-			_sprite.Frame = 2;
-			_sprite.Pause();
-			_sprite.FlipH = _facing.X < 0;
-			_sword.ShowPose(_facing, 2);
-		}
-		
-		_sprite.SpeedScale = !bootsActive ? 1f : (!IsDashing && dpad.Count > 0) ? 3f : 2f;
 	}
 
 	public void StartSwing(bool chargeable, ItemButton button)
@@ -595,8 +594,7 @@ public partial class Player : CharacterBody2D
 		Vector2 probe = GlobalPosition + SpriteTopLeftOffset + SpinAttack.TileProbe[swordDirection];
 		InteractiveTiles.Instance?.TryInteract(probe, Interaction.Slash);
 
-		// The extra drop. The original uses its free-running frame counter (hFrameCounter & 3);
-		// Godot's physics frame count is the same idea, a counter that never resets.
+		// The extra frames drop.
 		if ((Engine.GetPhysicsFrames() & 3) == 0)
 			_spinCounter--;
 
@@ -607,7 +605,6 @@ public partial class Player : CharacterBody2D
 		}
 	}
 
-	// ---- Power bracelet ----
 	private bool UpdateBracelet()
 	{
 		// --- Already holding something ---
@@ -622,11 +619,9 @@ public partial class Player : CharacterBody2D
 			_carried = null;
 			return true;
 		}
-
 		return false;
 	}
 
-	// need to change: bombs can do the same thing
 	public void BeginCarrying(CarriedObject carried, ItemButton button, AudioStream throwSound)
 	{
 		_carried = carried;
@@ -635,12 +630,8 @@ public partial class Player : CharacterBody2D
 		GetParent().AddChild(carried);
 	}
 
-	// Throw on a fresh press of the bracelet's button. If the bracelet has been
-	// unequipped in the meantime, either button throws.
 	private bool ThrowPressed() => Input.IsActionJustPressed(ActionFor(_carryButton));
 
-	// Shows "name-direction" (e.g. grab-right) if the sprite sheet has it, otherwise the fallback
-	// animation, so the code works before every pose has been drawn.
 	public void ShowPose(string name, int frame, string fallback)
 	{
 		string animation = $"{name}-{FacingDirection()}";
