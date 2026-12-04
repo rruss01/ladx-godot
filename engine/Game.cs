@@ -14,5 +14,7 @@ public partial class Game : Node2D
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Process(double delta)
 	{
+		if (Input.IsActionJustPressed("select"))
+			TextBox.Instance.Open("Why don't you   pee in your     pants then suck the pee out of  the fabric?");
 	}
 }

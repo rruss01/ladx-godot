@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://dw6uj4h7wna7p" path="res://assets/hud/weapons_items_hud.png" id="3_g1dw6"]
 [ext_resource type="Shader" uid="uid://bepauv4h7vvhn" path="res://items/swingable.gdshader" id="3_qjkh3"]
 [ext_resource type="Script" uid="uid://cmrtsktia7c2s" path="res://items/objects/src/SwordSprite.cs" id="4_yw30f"]
+[ext_resource type="Texture2D" uid="uid://ialuhj7f3cg0" path="res://assets/player/roy_ocarina.png" id="5_tqiix"]
 [ext_resource type="Script" uid="uid://honpn3bhrqj4" path="res://items/objects/src/WandSprite.cs" id="6_g6k8r"]
 [ext_resource type="Script" uid="uid://bwkt506kx88bi" path="res://items/SwordAudio.cs" id="7_yllr7"]
 [ext_resource type="AudioStream" uid="uid://bt4274cidynqw" path="res://audio/sfx/player/items/sword/sword_slash1.wav" id="8_kb6p2"]
@@ -208,6 +209,14 @@ region = Rect2(80, 128, 16, 16)
 [sub_resource type="AtlasTexture" id="AtlasTexture_s3g0c"]
 atlas = ExtResource("2_yllr7")
 region = Rect2(96, 128, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7xdiq"]
+atlas = ExtResource("5_tqiix")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d0gtc"]
+atlas = ExtResource("5_tqiix")
+region = Rect2(0, 16, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_35wys"]
 atlas = ExtResource("2_yllr7")
@@ -664,6 +673,17 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_7xdiq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d0gtc")
+}],
+"loop": 1,
+"name": &"ocarina",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_35wys")
 }, {
 "duration": 1.0,
@@ -1089,7 +1109,7 @@ BootsBumpSound = ExtResource("3_32hag")
 
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1967307610]
 sprite_frames = SubResource("SpriteFrames_i3pqv")
-animation = &"blockwalk-up"
+animation = &"ocarina"
 
 [node name="Sword" type="AnimatedSprite2D" parent="." unique_id=1581256795]
 z_index = -1

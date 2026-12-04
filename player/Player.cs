@@ -643,6 +643,13 @@ public partial class Player : CharacterBody2D
 		_sprite.Pause();
 		_sprite.FlipH = _facing.X < 0;
 	}
+	
+	public void ShowFrame(string animation, int frame) {
+		_sprite.Animation = animation;
+		_sprite.Frame = frame;
+		_sprite.Pause();
+		_sprite.FlipH = false;
+	}
 
 	public void PlayOneShot(AudioStream sound)
 	{

@@ -1,10 +1,12 @@
-[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://bwhpnv684wbm0"]
+[gd_resource type="Resource" script_class="ItemOcarina" format=3 uid="uid://bwhpnv684wbm0"]
 
 [ext_resource type="Texture2D" uid="uid://dxfogn1jjsnr5" path="res://assets/hud/icons/icon_ocarina.tres" id="1_u4u8d"]
-[ext_resource type="Script" uid="uid://77rcrk7c21yd" path="res://items/data/src/ItemData.cs" id="2_5c57f"]
+[ext_resource type="AudioStream" uid="uid://bln08kp1nwh1k" path="res://audio/sfx/player/items/ocarina/ocarina_weezer.wav" id="2_j1wnd"]
+[ext_resource type="Script" uid="uid://berkt8kyjxfup" path="res://items/data/src/ItemOcarina.cs" id="3_vgm85"]
 
 [resource]
-script = ExtResource("2_5c57f")
+script = ExtResource("3_vgm85")
+NoSongSound = ExtResource("2_j1wnd")
 DisplayName = "ocarina"
 Icon = ExtResource("1_u4u8d")
 metadata/_custom_type_script = "uid://77rcrk7c21yd"
