@@ -85,7 +85,7 @@ public partial class Inventory : Node
 	public int CurrentDungeon { get; set; } = -1;
 
 	// --- Sub-Menu in Inventory when pressing Select ---
-	public enum TunicType { Green, Red, Blue }
+	public enum TunicType { Red, Gold, Blue }
 	public TunicType Tunic { get; private set; } = TunicType.Red;
 	public int Photos { get; private set; }
 	public void SetTunic(TunicType t) => Tunic = t;
