@@ -10,6 +10,9 @@
 [ext_resource type="AudioStream" uid="uid://b0s4qchngvc0s" path="res://audio/sfx/engine/menu_cursor.wav" id="4_icpjr"]
 [ext_resource type="AudioStream" uid="uid://b2ebrpw24jnfa" path="res://audio/sfx/engine/menu_select.wav" id="5_abxa4"]
 [ext_resource type="PackedScene" uid="uid://c7t2c3b8khbsa" path="res://ui/ammo_digits.tscn" id="8_8278m"]
+[ext_resource type="Script" uid="uid://c8t7c7rn13yh6" path="res://ui/CollectiblesPanel.cs" id="9_icpjr"]
+[ext_resource type="Script" uid="uid://ben7owv6nxktq" path="res://ui/StatusWindow.cs" id="10_abxa4"]
+[ext_resource type="Script" uid="uid://ub7x34gpcfdv" path="res://ui/PushSelectPrompt.cs" id="12_yutep"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_st1da"]
 texture = ExtResource("2_o13uu")
@@ -102,11 +105,14 @@ sources/0 = SubResource("TileSetAtlasSource_st1da")
 shader = ExtResource("3_xink8")
 shader_parameter/tolerance = 0.01
 
-[node name="InventoryMenu" type="CanvasLayer" unique_id=376511760 node_paths=PackedStringArray("Grid", "Cursor")]
+[node name="InventoryMenu" type="CanvasLayer" unique_id=376511760 node_paths=PackedStringArray("Grid", "Cursor", "Collectibles", "Status", "PushSelect")]
 script = ExtResource("1_vaigm")
 Grid = NodePath("Panel/Grid")
 Cursor = NodePath("Panel/Cursor")
 EmptySlotTexture = ExtResource("2_cmdnq")
+Collectibles = NodePath("Panel/Collectibles")
+Status = NodePath("StatusWindow")
+PushSelect = NodePath("PushSelect")
 MenuOpen = ExtResource("2_dn0fd")
 MenuClose = ExtResource("3_8278m")
 CursorMove = ExtResource("4_icpjr")
@@ -336,6 +342,12 @@ offset_bottom = 0.0
 grow_horizontal = 0
 grow_vertical = 0
 
+[node name="Collectibles" type="Control" parent="Panel" unique_id=1340839928]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("9_icpjr")
+
 [node name="Cursor" type="Control" parent="Panel" unique_id=828864353]
 custom_minimum_size = Vector2(28, 16)
 anchors_preset = 0
@@ -353,3 +365,17 @@ offset_left = -2.0
 offset_right = 26.0
 offset_bottom = 16.0
 texture = ExtResource("4_cmdnq")
+
+[node name="PushSelect" type="Control" parent="." unique_id=863999418]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("12_yutep")
+
+[node name="StatusWindow" type="Control" parent="." unique_id=1352823953]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("10_abxa4")

@@ -8,6 +8,9 @@ public partial class InventoryMenu : CanvasLayer
 	[Export] public Vector2 CursorOffset { get; set; } = Vector2.Zero;
 	[Export] public Hud BottomBar { get; set; }
 	[Export] public Texture2D EmptySlotTexture { get; set; }
+	[Export] public CollectiblesPanel Collectibles;
+	[Export] public StatusWindow Status { get; set; }
+	[Export] public PushSelectPrompt PushSelect { get; set; }
 
 	[ExportGroup("Sound Effects")]
 	[Export] public AudioStream MenuOpen { get; set; }
@@ -47,13 +50,9 @@ public partial class InventoryMenu : CanvasLayer
 				_digits.Add(icon.GetNodeOrNull<AmmoDigits>("AmmoDigits"));
 			}
 				
-
-		// Only DIRECT children of Grid that are TextureRects count as slots.
 		if (_icons.Count < Inventory.ItemSlots)
 			GD.PushWarning($"InventoryMenu: found {_icons.Count} TextureRect slots under Grid, expected {Inventory.ItemSlots}.");
 
-		// White overlay on its own high layer so it covers the HUD and the menu.
-		// Added to parent, because hiding this node must not hide it.
 		_fade = new ColorRect
 		{
 			Color = new Color(1, 1, 1, 0),
@@ -91,8 +90,14 @@ public partial class InventoryMenu : CanvasLayer
 				BeginTransition(opening: true);
 				PlaySound(MenuOpen);
 			}
+			if (PushSelect != null) PushSelect.Visible = false;
 			return;
 		}
+		
+		if (PushSelect != null)
+			PushSelect.Visible = _open && _phase == Phase.None && !(Status != null && Status.Busy);
+		if (Status != null && Status.Busy)
+			return;
 
 		if (Input.IsActionJustPressed("start")) { BeginTransition(opening: false); PlaySound(MenuClose); return; }
 
@@ -108,6 +113,9 @@ public partial class InventoryMenu : CanvasLayer
 	// The fade is counted in fixed physics ticks so its length doesn't depend on frame rate.
 	public override void _PhysicsProcess(double delta)
 	{
+		if (_open && _phase == Phase.None)
+			Status?.Tick(Input.IsActionPressed("select"), Input.IsActionJustPressed("select"));
+	
 		if (_phase == Phase.None)
 			return;
 
@@ -121,7 +129,7 @@ public partial class InventoryMenu : CanvasLayer
 				{
 					_phase = Phase.Hold;
 					_frame = 0;
-					SwapScreens(); // screen is fully white right now
+					SwapScreens(); // screen is fully white
 				}
 				break;
 
@@ -162,6 +170,7 @@ public partial class InventoryMenu : CanvasLayer
 			_open = true;
 			Visible = true;
 			BottomBar?.SetMenuOpen(true);
+			Status?.ResetHidden();
 			Refresh();
 		}
 		else
@@ -169,6 +178,7 @@ public partial class InventoryMenu : CanvasLayer
 			_open = false;
 			Visible = false;
 			BottomBar?.SetMenuOpen(false);
+			Status?.ResetHidden();
 		}
 	}
 
@@ -202,16 +212,21 @@ public partial class InventoryMenu : CanvasLayer
 		_fade.Visible = alpha > 0f;
 	}
 
-	private void Move(int dx, int dy)
-	{
+	private void Move(int dx, int dy) {
 		int columns = Grid.Columns;
-		int x = _selected % columns + dx;
-		int y = _selected / columns + dy;
-		int target = y * columns + x;
-
-		if (x < 0 || x >= columns || y < 0 || target < 0 || target >= Inventory.ItemSlots)
+		int count = Inventory.ItemSlots;
+	
+		if (dx != 0) {
+			_selected = (_selected + dx + count) % count;
 			return;
-		_selected = target;
+		}
+		if (dy != 0) {
+			int column = _selected % columns;
+			int row = _selected / columns;
+			int rows = (count - column + columns - 1) / columns;
+			row = (row + dy + rows) % rows;
+			_selected = row * columns + column;
+		}
 	}
 
 	private void EquipSelected(ItemButton button)
