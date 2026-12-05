@@ -115,7 +115,7 @@ public partial class Player : CharacterBody2D
 	
 	private int _getItemTick; // 0: not getting
 	private Sprite2D _heldIcon;
-	private string _getItemText;
+	private string _getItemKey;
 	private bool _getItemTextOpened;
 	private AudioStreamPlayer _jingle;
 	private bool JingleStillPlaying() => IsInstanceValid(_jingle) && _jingle.Playing;
@@ -649,10 +649,10 @@ public partial class Player : CharacterBody2D
 
 	private bool ThrowPressed() => Input.IsActionJustPressed(ActionFor(_carryButton));
 	
-	public void BeginGetItem(Texture2D icon, Material material, string message)
+	public void BeginGetItem(Texture2D icon, Material material, string messageKey)
 	{
 		_getItemTick = 1;
-		_getItemText = message;
+		_getItemKey = messageKey;
 		_getItemTextOpened = false;
 
 		_heldIcon = new Sprite2D { Texture = icon, Material = material, ZIndex = 1 };
@@ -676,11 +676,11 @@ public partial class Player : CharacterBody2D
 	
 		if (_getItemTick >= GetItemTextTick && !_getItemTextOpened && !JingleStillPlaying())
 		{
-			if (string.IsNullOrEmpty(_getItemText))
+			if (string.IsNullOrEmpty(_getItemKey))
 			{
 				EndGetItem();
 			}
-			else if (TextBox.Instance.Open(_getItemText))
+			else if (TextBox.Instance.Open(_getItemKey))
 			{
 				_getItemTextOpened = true;
 				// The box pauses the game, so this signal is how we hear it close.

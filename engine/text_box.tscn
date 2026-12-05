@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://jbban8q2ri8v"]
 
-[ext_resource type="FontFile" uid="uid://dhowd27og0vog" path="res://assets/engine/text_engine.png" id="1_u1lu1"]
+[ext_resource type="FontFile" uid="uid://cysvmvvkhetcm" path="res://assets/engine/text_engine.png" id="1_u1lu1"]
 [ext_resource type="Script" uid="uid://c43545biaylwf" path="res://engine/TextBox.cs" id="1_xc0xs"]
 [ext_resource type="AudioStream" uid="uid://dl758jr2revhi" path="res://audio/sfx/engine/text_letter.wav" id="2_54bsb"]
 [ext_resource type="AudioStream" uid="uid://c50jb8olsw4j6" path="res://audio/sfx/engine/text_done.wav" id="3_y58xl"]
@@ -36,6 +36,7 @@ offset_right = 136.0
 offset_bottom = 32.0
 theme_override_constants/line_spacing = 8
 theme_override_font_sizes/font_size = 8
+paragraph_separator = ""
 clip_text = true
 max_lines_visible = 2
 

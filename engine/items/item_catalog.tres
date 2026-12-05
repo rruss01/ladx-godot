@@ -55,14 +55,12 @@
 [sub_resource type="Resource" id="Resource_hffd8"]
 script = ExtResource("1_vh15e")
 WorldSprite = ExtResource("2_il0jn")
-Message = "You found the Power Bracelet! At last, you can pick up pots and stones!"
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_0dwdq"]
 script = ExtResource("1_vh15e")
 Id = 1
 WorldSprite = ExtResource("3_u2vrk")
-Message = "You got your shield back! Press the button and repel enemies with it!"
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_dgfyk"]
@@ -75,189 +73,155 @@ metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 script = ExtResource("1_vh15e")
 Id = 3
 WorldSprite = ExtResource("5_bwwmx")
-Message = "You've got the Hook Shot! Its chain stretches long when you use it!"
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_81e5e"]
 script = ExtResource("1_vh15e")
 Id = 4
 WorldSprite = ExtResource("6_wuyn3")
-Message = "You've got the Magic Rod! Now you can burn things! Burn it! Burn, baby burn!"
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_l4cwx"]
 script = ExtResource("1_vh15e")
 Id = 5
 WorldSprite = ExtResource("7_0xs8q")
-Message = "You've got the Pegasus Boots! If you hold down the Button, you can dash!"
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_3m505"]
 script = ExtResource("1_vh15e")
 Id = 6
 WorldSprite = ExtResource("8_q0h7x")
-Message = "You've got the Ocarina! You should learn to play many songs!"
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_kjd3h"]
 script = ExtResource("1_vh15e")
 Id = 7
 WorldSprite = ExtResource("9_anujx")
-Message = "You've got the Roc's Feather! It feels like your body is a lot lighter!"
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_ir230"]
 script = ExtResource("1_vh15e")
 Id = 8
 WorldSprite = ExtResource("10_6sr8w")
-Message = "You've got a Shovel! Now you can feel the joy of digging!"
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_fxftm"]
 script = ExtResource("1_vh15e")
 Id = 9
 WorldSprite = ExtResource("11_o0jkc")
-Message = "You've got some Magic Powder! Try sprinkling it on a variety of things!"
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_d8x1g"]
 script = ExtResource("1_vh15e")
 Id = 10
 WorldSprite = ExtResource("12_nb5ko")
-Message = "You've got a bomb!"
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_fe1e2"]
 script = ExtResource("1_vh15e")
 Id = 11
 WorldSprite = ExtResource("13_c381h")
-Message = "You found your sword! It must be yours because it has your name engraved on it!"
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_lsywx"]
 script = ExtResource("1_vh15e")
 Id = 12
 WorldSprite = ExtResource("14_yr5je")
-Message = "You've got the Flippers! If you press the B Button while you swim, you can dive underwater!"
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_wn0dj"]
 script = ExtResource("1_vh15e")
 Id = 13
-Message = "You've got the Magnifying Lens! This will reveal many things you couldn't see before!"
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_1fasj"]
 script = ExtResource("1_vh15e")
 Id = 16
 WorldSprite = ExtResource("15_rgmij")
-Message = "You found the secret medicine! You should apply this and see what happens!"
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_qrdrv"]
 script = ExtResource("1_vh15e")
 Id = 17
 WorldSprite = ExtResource("16_vpwu6")
-Message = "You've got the Tail Key! Now you can open the Tail Cave gate!"
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_hukid"]
 script = ExtResource("1_vh15e")
 Id = 18
 WorldSprite = ExtResource("17_0juuj")
-Message = "You've got the Angler Key!"
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_e4ock"]
 script = ExtResource("1_vh15e")
 Id = 19
 WorldSprite = ExtResource("18_782c8")
-Message = "You've got the Face Key!"
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_qygcw"]
 script = ExtResource("1_vh15e")
 Id = 20
 WorldSprite = ExtResource("19_wt7m0")
-Message = "You've got the Bird Key!"
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_w684p"]
 script = ExtResource("1_vh15e")
 Id = 21
 WorldSprite = ExtResource("20_rb1lf")
-Message = "You've found a Gold Leaf! Press START to see 
- how many you've collected!"
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_qft1u"]
 script = ExtResource("1_vh15e")
 Id = 22
 WorldSprite = ExtResource("21_q4a0y")
-Message = "At last, you got a Map! Press the START Button to look at it!"
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_ynnie"]
 script = ExtResource("1_vh15e")
 Id = 23
 WorldSprite = ExtResource("22_t6hfi")
-Message = "You've got the Compass! Now, you can see where the chests and Nightmare are hidden! This Compass has a new feature- a tone will tell you if a key is hidden in a room when you enter!"
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_m832a"]
 script = ExtResource("1_vh15e")
 Id = 24
 WorldSprite = ExtResource("23_vpwu6")
-Message = "You found a stone beak! Let's find the owl statue that belongs to it. Or don't."
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_28ilx"]
 script = ExtResource("1_vh15e")
 Id = 25
 WorldSprite = ExtResource("24_0juuj")
-Message = "You've got the Nightmare's Key! Now you can open the door to the Nightmare's Lair!"
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_tkw8x"]
 script = ExtResource("1_vh15e")
 Id = 26
 WorldSprite = ExtResource("25_782c8")
-Message = "You got a Small Key! You can open a locked door."
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_xxjc0"]
 script = ExtResource("1_vh15e")
 Id = 27
 WorldSprite = ExtResource("26_wt7m0")
-Message = "You got 50 
- Rupees! 
- Very Nice!"
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_cnp7r"]
 script = ExtResource("1_vh15e")
 Id = 28
 WorldSprite = ExtResource("26_wt7m0")
-Message = "You got 20 
- Rupees! 
- JOY!"
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_dvjtd"]
 script = ExtResource("1_vh15e")
 Id = 29
 WorldSprite = ExtResource("26_wt7m0")
-Message = "You got 100 
- Rupees! 
- You're Happy!"
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_nhglh"]
 script = ExtResource("1_vh15e")
 Id = 30
 WorldSprite = ExtResource("26_wt7m0")
-Message = "You got 200 
- Rupees! Switch up on all your day ones immediately!"
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_ba7pa"]
@@ -270,48 +234,41 @@ metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 script = ExtResource("1_vh15e")
 Id = 32
 WorldSprite = ExtResource("27_rb1lf")
-Message = "You found a Secret Seashell! If you collect a lot of these, something good is bound to happen!"
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_xff72"]
 script = ExtResource("1_vh15e")
 Id = 64
 WorldSprite = ExtResource("28_q4a0y")
-Message = "You got the Boomerang in exchange for the item you had."
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_apttj"]
 script = ExtResource("1_vh15e")
 Id = 65
-Message = "You've got a new Sword! You should put your name on it right away!"
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_iq4bb"]
 script = ExtResource("1_vh15e")
 Id = 66
 WorldSprite = ExtResource("29_t6hfi")
-Message = "You've got the Mirror Shield! You can now turn back the beams you couldn't block before!"
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_wpwwt"]
 script = ExtResource("1_vh15e")
 Id = 67
 WorldSprite = ExtResource("30_m832a")
-Message = "You've got a more Powerful Bracelet! Now you can almost lift your mother!"
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_qh8y5"]
 script = ExtResource("1_vh15e")
 Id = 68
 WorldSprite = ExtResource("31_28ilx")
-Message = "You pick the toadstool... As you hold it over your head, a mellow aroma flows into your nostrils."
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_l6ypa"]
 script = ExtResource("1_vh15e")
 Id = 73
 WorldSprite = ExtResource("32_tkw8x")
-Message = "You've got a Piece of Heart! Press SELECT on the Subscreen to see."
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_krjib"]
@@ -324,33 +281,28 @@ metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 script = ExtResource("1_vh15e")
 Id = 75
 WorldSprite = ExtResource("34_cnp7r")
-Message = "You got a Piece of Power! You can feel the energy flowing through you!"
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_lvgj1"]
 script = ExtResource("1_vh15e")
 Id = 76
 WorldSprite = ExtResource("35_dvjtd")
-Message = "You've got a Guardian Acorn! It will reduce the damage you take by half!"
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_ns26u"]
 script = ExtResource("1_vh15e")
 Id = 77
 WorldSprite = ExtResource("36_nhglh")
-Message = "You've got the Slime Key! Now you can open the gate in Ukuku Prairie!"
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_7siap"]
 script = ExtResource("1_vh15e")
 Id = 81
-Message = "You've got the Gold Tunic! Your body is full of energy and your hair is bleached!"
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_n1yqi"]
 script = ExtResource("1_vh15e")
 Id = 82
-Message = "You've got the Blue Tunic! Your damage will be reduced by half!"
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_dmmgc"]
@@ -361,50 +313,41 @@ metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 [sub_resource type="Resource" id="Resource_vpwu6"]
 script = ExtResource("1_vh15e")
 Id = 88
-Message = "You've got the Full Moon Cello!"
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_0juuj"]
 script = ExtResource("1_vh15e")
 Id = 89
-Message = "You've got the Conch Horn!"
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_782c8"]
 script = ExtResource("1_vh15e")
 Id = 90
-Message = "You've got the Sea Lily's Bell!"
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_wt7m0"]
 script = ExtResource("1_vh15e")
 Id = 91
-Message = "You've got the Surf Harp!"
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_rb1lf"]
 script = ExtResource("1_vh15e")
 Id = 92
-Message = "You've got the Wind Marimba!"
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_q4a0y"]
 script = ExtResource("1_vh15e")
 Id = 93
-Message = "You've got the Coral Triangle!"
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_t6hfi"]
 script = ExtResource("1_vh15e")
 Id = 94
-Message = "You've got the Organ of 
-Evening Calm!"
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_315a2"]
 script = ExtResource("1_vh15e")
 Id = 95
-Message = "You've got the Thunder Drum!"
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_jwxas"]
@@ -416,119 +359,102 @@ metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 script = ExtResource("1_vh15e")
 Id = 97
 WorldSprite = ExtResource("37_ba7pa")
-Message = "You got a Yoshi Doll! This little dude rocks!"
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_0o4fh"]
 script = ExtResource("1_vh15e")
 Id = 98
 WorldSprite = ExtResource("38_xff72")
-Message = "You traded your Yoshi Doll for a Ribbon! Maybe you can trade the ribbon for something else!"
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_6onrt"]
 script = ExtResource("1_vh15e")
 Id = 99
 WorldSprite = ExtResource("39_457qi")
-Message = "You exchanged the Ribbon for Dog Food! It's full of juicy \"beef\"!"
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_24vu5"]
 script = ExtResource("1_vh15e")
 Id = 100
 WorldSprite = ExtResource("40_apttj")
-Message = "You gave him Dog Food and got bananas in return! Good deal!"
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_xhrls"]
 script = ExtResource("1_vh15e")
 Id = 101
 WorldSprite = ExtResource("41_iq4bb")
-Message = "You found a stick a monkey left behind. It's yours now!"
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_aog2c"]
 script = ExtResource("1_vh15e")
 Id = 102
 WorldSprite = ExtResource("42_wpwwt")
-Message = "You've got a honeycomb in exchange for your stick!"
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_1c6ue"]
 script = ExtResource("1_vh15e")
 Id = 103
 WorldSprite = ExtResource("43_qh8y5")
-Message = "You exchanged the honeycomb for a pineapple! It's not as sweet, but it is delicious!"
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_ge7hj"]
 script = ExtResource("1_vh15e")
 Id = 104
 WorldSprite = ExtResource("44_l6ypa")
-Message = "You traded the pineapple for a hibiscus flower!"
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_nw1yb"]
 script = ExtResource("1_vh15e")
 Id = 105
 WorldSprite = ExtResource("45_krjib")
-Message = "You traded the hibiscus for a goat's letter! ...Great?!"
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_wn2ch"]
 script = ExtResource("1_vh15e")
 Id = 106
 WorldSprite = ExtResource("46_p1l1k")
-Message = "You got a Broom as your reward from Mr. Write! But what was that photo...?"
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_83sby"]
 script = ExtResource("1_vh15e")
 Id = 107
 WorldSprite = ExtResource("47_lvgj1")
-Message = "You exchanged the broom for a fishing hook! What will the fishing hook become?"
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_ry5rt"]
 script = ExtResource("1_vh15e")
 Id = 108
 WorldSprite = ExtResource("48_ns26u")
-Message = "The fishing hook became a necklace! Sweet!"
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_gswl2"]
 script = ExtResource("1_vh15e")
 Id = 109
 WorldSprite = ExtResource("49_7siap")
-Message = "You returned the necklace and got a scale of the mermaid's tail. How will you use this?"
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_1gb7j"]
 script = ExtResource("1_vh15e")
 Id = 110
 WorldSprite = ExtResource("50_n1yqi")
-Message = "You've got the Magnifying Lens! This will reveal many things you couldn't see before!"
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_t4ure"]
 script = ExtResource("1_vh15e")
 Id = 112
 WorldSprite = ExtResource("8_q0h7x")
-Message = "You've learned The Frog's Song of Soul! It's a very moving tune... It can even liven up unliving things!"
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_33y6t"]
 script = ExtResource("1_vh15e")
 Id = 113
 WorldSprite = ExtResource("8_q0h7x")
-Message = "You've learned Manbo's Mambo! When you get out of the water, play it!"
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_g85u0"]
 script = ExtResource("1_vh15e")
 Id = 114
 WorldSprite = ExtResource("8_q0h7x")
-Message = "You've learned the 'Ballad of the Wind Fish!' This song will always remain in your heart!"
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [resource]

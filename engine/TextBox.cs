@@ -5,6 +5,23 @@ using Godot;
 // Usage from anywhere:  TextBox.Instance.Open("Hello!");
 public partial class TextBox : CanvasLayer
 {
+	private static readonly Dictionary<string, char> TokenGlyphs = new() {
+		// arrows 
+		["<left>"]  = '\u2190', ["<up>"]   = '\u2191',
+		["<right>"] = '\u2192', ["<down>"] = '\u2193',
+		// glyphs
+		["<yoshi>"]     = '\uE000', ["<ribbon>"]    = '\uE001',
+		["<dogfood>"]   = '\uE002', ["<bananas>"]   = '\uE003',
+		["<stick>"]     = '\uE004', ["<honeycomb>"] = '\uE005',
+		["<pineapple>"] = '\uE006', ["<flower2>"]   = '\uE007',
+		["<letter>"]    = '\uE008', ["<broom>"]     = '\uE009',
+		["<fishhook>"]  = '\uE00A', ["<bra>"]       = '\uE00B',
+		["<scale>"]     = '\uE00C', ["<lens>"]      = '\uE00D',
+		["<link>"]      = '\uE00E', ["<marin>"]     = '\uE00F',
+		["<tarin>"]     = '\uE010', ["<skull>"]     = '\uE011',
+		["<dpad>"]      = '\uE012',
+	};
+	
 	public static TextBox Instance { get; private set; }
 
 	// Emitted after the box has closed and the game has resumed.
@@ -16,6 +33,7 @@ public partial class TextBox : CanvasLayer
 	[Export] public Label Arrow { get; set; }
 	[Export] public Player Player { get; set; }
 	[Export] public ScreenScroller Scroller { get; set; }
+	[Export] public string PlayerName { get; set; } = "ROY";
 
 	[ExportGroup("Timing (physics ticks)")]
 	[Export] public int TicksPerLetter { get; set; } = 2;
@@ -28,19 +46,13 @@ public partial class TextBox : CanvasLayer
 	private static readonly Vector2 TopPosition = new(8, 8);
 	private static readonly Vector2 BottomPosition = new(8, 80);
 
-	private enum Phase
-	{
-		Closed,
-		Printing,    // letters are appearing
-		WaitingForA, // the page is full; waiting for the player
-		Closing,     // hidden, but the game unpauses on the next tick (see Close)
-	}
+	private enum Phase { Closed, Printing, WaitingForA, Closing }
 
 	private Phase _phase = Phase.Closed;
 	private readonly List<string> _lines = new();
-	private int _pageStart;  // index in _lines of the page's first line
-	private int _shown;      // how many characters of this page are visible
-	private int _tick;       // counts up to TicksPerLetter
+	private int _pageStart;
+	private int _shown;
+	private int _tick;
 	private int _cooldown;
 	
 	[ExportGroup("Sounds")] 
@@ -60,6 +72,14 @@ public partial class TextBox : CanvasLayer
 		ProcessMode = ProcessModeEnum.Always;
 		Visible = false;
 	}
+	
+	private string ExpandTokens(string text) {
+		StringBuilder sb = new(text);
+		foreach ((string token, char glyph) in TokenGlyphs)
+			sb.Replace(token, glyph.ToString());
+		sb.Replace("#####", PlayerName);
+		return sb.ToString();
+	}
 
 	// Opens the box with the given text. Returns false if it can't open right now.
 	// atBottom: leave it null to use the original's rule. Pass true or false for
@@ -69,12 +89,11 @@ public partial class TextBox : CanvasLayer
 		if (IsOpen || _cooldown > 0 || string.IsNullOrEmpty(text))
 			return false;
 
-		// Something else already has the game paused (a screen scroll or
-		// the inventory menu). Opening now would fight over the pause.
+		// Something else already has the game paused
 		if (GetTree().Paused)
 			return false;
 
-		SplitIntoLines(text);
+		SplitIntoLines(ExpandTokens(text));
 
 		bool bottom = atBottom ?? PlayerInTopHalf();
 		Box.Position = bottom ? BottomPosition : TopPosition;
@@ -139,32 +158,50 @@ public partial class TextBox : CanvasLayer
 		}
 	}
 	
-	private void SplitIntoLines(string text) {
+	private void SplitIntoLines(string text)
+	{
 		_lines.Clear();
-		string rest = text;
+		// forced line breaks.
+		foreach (string paragraph in text.Split('\n'))
+			WrapParagraph(paragraph);
+	}
 
+	private void WrapParagraph(string paragraph)
+	{
+		string rest = paragraph;
 		while (rest.Length > LineLength)
 		{
 			int lineLength = -1, cutAt = -1;
-
 			for (int i = 0; i < LineLength; i++)
 			{
-				if (rest[i] == ' ') { lineLength = i; cutAt = i + 1; }     // break before the space, skip it
-				else if (rest[i] == '-') { lineLength = i + 1; cutAt = i + 1; } // break after the hyphen, keep it
+				if (rest[i] == ' ') { lineLength = i; cutAt = i + 1; }
+				else if (rest[i] == '-') { lineLength = i + 1; cutAt = i + 1; }
 			}
 
-			// If character 17 is a space, the first 16 fit exactly.
 			if (rest[LineLength] == ' ') { lineLength = LineLength; cutAt = LineLength + 1; }
-
-			// No place to break: cut at 16. (The original refuses to build in this case.)
 			if (lineLength < 0) { lineLength = LineLength; cutAt = LineLength; }
 
 			_lines.Add(rest.Substring(0, lineLength).PadRight(LineLength));
 			rest = rest.Substring(cutAt);
 		}
+		_lines.Add(rest);
+	}
+	
+	// Opens the box with the translated text for a key from dialogue.csv.
+	public bool OpenKey(string key, bool? atBottom = null)
+	{
+		if (string.IsNullOrEmpty(key))
+			return false;
+		
+		string text = Tr(key);
+		bool opened = Open(text, atBottom);
 
-		if (rest.Length > 0)
-			_lines.Add(rest);
+		// When Godot can't find a translation, Tr() hands the key straight back.
+		// Warning only on a successful open: callers retry every tick while the box is busy.
+		if (opened && text == key)
+			GD.PushWarning($"TextBox: no translation for {key}. Is dialogue.csv registered under Project Settings > Localization?");
+			
+		return opened;
 	}
 
 	private void StartPage()
@@ -220,8 +257,6 @@ public partial class TextBox : CanvasLayer
 		if (Player == null || Scroller == null)
 			return false;
 
-		// The camera is anchored top-left, so its position is the current
-		// room's top-left corner. Subtracting it gives player's Y inside the room.
 		float roomTop = Scroller.GlobalPosition.Y;
 		float playerY = Player.GlobalPosition.Y - roomTop;
 
