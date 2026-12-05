@@ -46,7 +46,7 @@ public partial class ScreenScroller : Camera2D
 	private Vector2 _camFrom, _camTo;
 	private Vector2 _targetFrom, _targetTo;
 
-	private static readonly int[] ShakeOffsets = { 0, 2, 0, -2 };
+	private static readonly int[] ShakeOffsets = [0, 2, 0, -2];
 	private int _shakeTicks;
 	private bool _shakeVertical;
 
@@ -132,7 +132,7 @@ public partial class ScreenScroller : Camera2D
 			return;
 		}
 		
-		bool bouncing = Target is Player p && p.IsBouncing;
+		bool bouncing = Target is Player p && (p.IsBouncing || p.InAir);
 		if (bouncing || (Warps != null && Warps.IsInWarp(Target.GlobalPosition, TargetHalfSize)))
 		{
 			HoldInsideRoom();
@@ -142,7 +142,6 @@ public partial class ScreenScroller : Camera2D
 		Vector2I dir = CrossedDirection(Target.GlobalPosition);
  
 		// One axis at a time; if both are crossed, horizontal goes first
-		// and the vertical one triggers on a later tick.
 		if (dir.X != 0)
 			dir.Y = 0;
  

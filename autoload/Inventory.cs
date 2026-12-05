@@ -1,7 +1,6 @@
 using Godot;
 using System;
 
-// wTradeSequenceItem, TRADING_ITEM_* in constants/gameplay.asm. 0 = nothing held.
 public enum TradeItem {
 	None, YoshiDoll, Ribbon, DogFood, Bananas, Stick, Honeycomb, Pineapple,
 	Hibiscus, Letter, Broom, FishingHook, Necklace, Scale, MagnifyingLens
@@ -21,14 +20,9 @@ public enum KeyItems {
 	TailKey = 1, AnglerKey = 2, FaceKey = 4, BirdKey = 8, SlimeKey = 16,
 }
 
-// wActivePowerUp
 public enum PowerUp { None, PieceOfPower, GuardianAcorn }
-
-// The four non-key dungeon items. Small keys are a count, handled separately.
 public enum DungeonItem { Map, Compass, StoneSlab, BossKey }
 
-// One dungeon's worth of wDungeonItemFlags: 5 bytes in the original
-// (map, compass, stone slab, boss key, small-key count).
 public struct DungeonItems {
 	public bool Map, Compass, StoneSlab, BossKey;
 	public int SmallKeys;
@@ -37,16 +31,18 @@ public struct DungeonItems {
 public enum ItemButton { B = 0, A = 1 }
 public enum AmmoType { Bombs, Arrows, Powder }
 
+
 public partial class Inventory : Node
 {
 	public const int ItemSlots = 10;
 	public static Inventory Instance { get; private set; }
+	
 	private static readonly int[][] AmmoMax = {
 		[30, 60], // Bombs
 		[30, 60], // Arrows
 		[20, 40]  // Magic Powder
 	};
-	
+
 	[Signal] public delegate void SlotChangedEventHandler(int slot, ItemData item);
 	[Signal] public delegate void EquippedChangedEventHandler(int button, ItemData item);
 	[Signal] public delegate void AmmoChangedEventHandler();
@@ -54,11 +50,11 @@ public partial class Inventory : Node
 	[Signal] public delegate void RupeesChangedEventHandler(int amount);
 	[Signal] public delegate void RupeesSteppedEventHandler();
 	[Signal] public delegate void CollectiblesChangedEventHandler();
+	[Signal] public delegate void PlayerDiedEventHandler();
 
 	// --- Passive items (nothing to equip) ---
 	public bool HasFlippers  { get; private set; } // wHasFlippers
 	public bool HasMedicine  { get; private set; } // wHasMedicine
-	public bool HasToadstool { get; private set; } // wHasToadstool (changes the powder slot)
 
 	// --- Trading sequence, and what you swapped for the boomerang ---
 	public TradeItem Trade { get; private set; } = TradeItem.None;
@@ -76,20 +72,22 @@ public partial class Inventory : Node
 	public Songs KnownSongs { get; private set; }	// wOcarinaSongFlags
 	public Songs SelectedSong { get; private set; }  // wSelectedSongIndex (one bit set, or None)
 	public PowerUp ActivePowerUp { get; private set; } // wActivePowerUp
-	public int PowerUpTicks { get; private set; }	 // counts down; see section 5
+	public int PowerUpHits { get; private set; }	 // counts down; see section 5
+	private const int PowerUpMaxHits = 3;
 
 	private readonly bool[] _instruments = new bool[DungeonCount];   // wHasInstrument1..8
 	private readonly DungeonItems[] _dungeons = new DungeonItems[DungeonCount];
 	public const int DungeonCount = 9;
 
 	public int CurrentDungeon { get; set; } = -1;
+	private static bool ValidDungeon(int dungeon) => dungeon >= 0 && dungeon < DungeonCount;
 
 	// --- Sub-Menu in Inventory when pressing Select ---
 	public enum TunicType { Red, Gold, Blue }
 	public TunicType Tunic { get; private set; } = TunicType.Red;
 	public int Photos { get; private set; }
-	public void SetTunic(TunicType t) => Tunic = t;
-	public void AddPhoto() => Photos = Mathf.Min(Photos + 1, 12);
+	public void SetTunic(TunicType t) { Tunic = t; Changed(); }
+	public void AddPhoto() { Photos = Mathf.Min(Photos + 1, 12); Changed(); }
 
 	// DEBUG
 	[Export] public ItemData StartingB { get; set; }
@@ -113,6 +111,7 @@ public partial class Inventory : Node
 	
 	public int CurrentHealth = 6;
 	public int MaxHealth = 6;
+	public const int MaxHeartContainers = 14;
 	
 	public void AddRupees(int amount) => _addBuffer += amount;
 	public void SpendRupees(int amount) => _subBuffer += amount;
@@ -168,7 +167,9 @@ public partial class Inventory : Node
 	}
 	
 	public void AddHeartContainer() {
-		MaxHealth += 2; // units are in half hearts
+		if (MaxHealth < MaxHeartContainers * 2)
+			MaxHealth += 2; // units are in half hearts
+		
 		while (CurrentHealth < MaxHealth) {
 			CurrentHealth++;
 			EmitSignal(SignalName.HealthChanged, CurrentHealth, MaxHealth);
@@ -179,6 +180,27 @@ public partial class Inventory : Node
 	{
 		CurrentHealth = Mathf.Clamp(value, 0, MaxHealth);
 		EmitSignal(SignalName.HealthChanged, CurrentHealth, MaxHealth);
+	}
+
+	// Damage is in half hearts. Returns the damage actually taken.
+	public int TakeDamage(int halfHearts) {
+		int damage = Math.Max(0, halfHearts);
+
+		if (Tunic == TunicType.Blue)
+			damage = (damage + 1) / 2;
+		else if (ActivePowerUp == PowerUp.GuardianAcorn)
+			damage = damage == 1 ? 0 : (damage + 1) / 2;
+
+		// Count the hit AFTER applying the modifiers, so the third hit still benefits.
+		if (ActivePowerUp != PowerUp.None && ++PowerUpHits >= PowerUpMaxHits)
+			ClearPowerUp();
+
+		if (damage > 0) {
+			SetHealth(CurrentHealth - damage);
+			if (CurrentHealth <= 0)
+				EmitSignal(SignalName.PlayerDied);
+		}
+		return damage;
 	}
 
 	// rewrite to TrySpendAmmo?
@@ -196,6 +218,20 @@ public partial class Inventory : Node
 		_ammoLevel[(int)type] = level + 1;
 		_ammoCount[(int)type] = GetMaxAmmo(type);
 		EmitSignal(SignalName.AmmoChanged);
+	}
+
+	public void StartPowerUp(PowerUp kind)
+	{
+		ActivePowerUp = kind;
+		PowerUpHits = 0;
+		Changed();
+	}
+
+	public void ClearPowerUp()
+	{
+		ActivePowerUp = PowerUp.None;
+		PowerUpHits = 0;
+		Changed();
 	}
 	
 	public override void _EnterTree() {
@@ -226,23 +262,14 @@ public partial class Inventory : Node
 
 		// Item upgrade?
 		if (item.Replaces != null) {
-			if (_equipped[0] == item.Replaces) {
-				_equipped[0] = item;
-				EmitSignal(SignalName.EquippedChanged, 0, item);
-				return true;
-			}
-			if (_equipped[1] == item.Replaces) {
-				_equipped[1] = item;
-				EmitSignal(SignalName.EquippedChanged, 1, item);
-				return true;
-			}
 			// The original's order: B, A, then the grid.
-			for (int b = 0; b < _equipped.Length; b++)
+			for (int b = 0; b < _equipped.Length; b++) {
 				if (_equipped[b] == null) {
 					_equipped[b] = item;
 					EmitSignal(SignalName.EquippedChanged, b, item);
 					return true;
 				}
+			}
 			for (int i = 0; i < ItemSlots; i++) {
 				if (_slots[i] == item.Replaces)
 				{
@@ -252,11 +279,18 @@ public partial class Inventory : Node
 				}
 			}
 		}
+		// Equip to B or A if empty
+		for (int b = 0; b < _equipped.Length; b++) {
+			if (_equipped[b] == null) {
+				_equipped[b] = item;
+				EmitSignal(SignalName.EquippedChanged, b, item);
+				return true;
+			}
+		}
+
 		// Get next empty slot
-		for (int i = 0; i < ItemSlots; i++)
-		{
-			if (_slots[i] == null)
-			{
+		for (int i = 0; i < ItemSlots; i++) {
+			if (_slots[i] == null) {
 				_slots[i] = item;
 				EmitSignal(SignalName.SlotChanged, i, item);
 				return true;
@@ -309,7 +343,6 @@ public partial class Inventory : Node
 	public void GiveFlippers()  { HasFlippers = true;  Changed(); }
 	public void GiveMedicine()  { HasMedicine = true;  Changed(); }
 	public void UseMedicine()   { HasMedicine = false; Changed(); }   // you only hold one
-	public void SetToadstool(bool has) { HasToadstool = has; Changed(); }
 	
 	// --- Trading ---
 	public void SetTrade(TradeItem item) { Trade = item; Changed(); }
@@ -331,8 +364,12 @@ public partial class Inventory : Node
 	public void GiveKey(KeyItems key) { Keys |= key; Changed(); }
 	
 	// --- Instruments (0-7) ---
-	public bool HasInstrument(int dungeon) => _instruments[dungeon];
-	public void GiveInstrument(int dungeon) { _instruments[dungeon] = true; Changed(); }
+	public bool HasInstrument(int dungeon) => ValidDungeon(dungeon) && _instruments[dungeon];
+	public void GiveInstrument(int dungeon) { 
+		if (!ValidDungeon(dungeon)) return;
+		_instruments[dungeon] = true; 
+		Changed(); 
+	}
 	
 	// --- Ocarina ---
 	public bool HasSong(Songs song) => (KnownSongs & song) != 0;
@@ -357,8 +394,7 @@ public partial class Inventory : Node
 	}
 	
 	// --- Dungeon items ---
-	public DungeonItems GetDungeon(int dungeon) => _dungeons[dungeon];
-	
+	public DungeonItems GetDungeon(int dungeon) => ValidDungeon(dungeon) ? _dungeons[dungeon] : default;
 	public bool HasDungeonItem(int dungeon, DungeonItem item) => item switch
 	{
 		DungeonItem.Map	   => _dungeons[dungeon].Map,

@@ -240,7 +240,7 @@ public partial class InventoryMenu : CanvasLayer
 		for (int i = 0; i < _icons.Count && i < Inventory.ItemSlots; i++) {
 			ItemData item = Inventory.Instance.GetSlot(i);
 			_icons[i].Texture = item?.Icon ?? EmptySlotTexture;
-			_digits[i].SetCount(item?.GetCount() ?? -1);
+			_digits[i]?.SetCount(item?.GetCount() ?? -1);
 		}
 	}
 }

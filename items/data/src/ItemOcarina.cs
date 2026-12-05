@@ -16,17 +16,20 @@ public partial class ItemOcarina : ItemData
 		if (player.InAir)
 			return;
 			
-		player.PlayOneShot(NoSongSound);
+		if (Inventory.Instance.KnownSongs == Songs.None) {
+			player.PlayOneShot(NoSongSound);
 
-		player.BeginItemPose(PlayTicks, ticksLeft =>
-		{
-			int elapsed = PlayTicks - ticksLeft;
+			player.BeginItemPose(PlayTicks, ticksLeft =>
+			{
+				int elapsed = PlayTicks - ticksLeft;
 
-			// Alternate between frame 0 and 1 every 56 ticks.
-			player.ShowFrame("ocarina", (elapsed / PoseSwapTicks) & 1);
+				// Alternate between frame 0 and 1 every 56 ticks.
+				player.ShowFrame("ocarina", (elapsed / PoseSwapTicks) & 1);
 
-			if (ticksLeft == 0)
-				TextBox.Instance?.Open(NoSongText);
-		});
+				if (ticksLeft == 0)
+					TextBox.Instance?.Open(NoSongText);
+			});
+			return;
+		}
 	}
 }

@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://ddgvalf0xdxqq"]
+
+[ext_resource type="Script" uid="uid://2r0bp14tpg05" path="res://engine/items/Pickup.cs" id="1_f5mub"]
+
+[node name="Pickup" type="Area2D" unique_id=580516138]
+script = ExtResource("1_f5mub")
+Item = 68
