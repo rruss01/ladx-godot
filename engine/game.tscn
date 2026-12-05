@@ -45,7 +45,6 @@
 [ext_resource type="AudioStream" uid="uid://c4rm4hyet5ofl" path="res://audio/music/overworld/animal_kingdom.ogg" id="37_ouy2d"]
 [ext_resource type="PackedScene" uid="uid://jbban8q2ri8v" path="res://engine/text_box.tscn" id="37_wv0ax"]
 [ext_resource type="AudioStream" uid="uid://dxvxxp8ei6bc2" path="res://audio/music/overworld/raft_ride_rapids.ogg" id="38_8s3fr"]
-[ext_resource type="AudioStream" uid="uid://dl758jr2revhi" path="res://audio/sfx/engine/text_letter.wav" id="38_okfbt"]
 [ext_resource type="AudioStream" uid="uid://vp1dp1x82sew" path="res://audio/music/overworld/overworld.ogg" id="39_v0ycv"]
 [ext_resource type="AudioStream" uid="uid://mal1ics2s8ag" path="res://audio/music/dungeon/tail_cave.ogg" id="40_ouy2d"]
 [ext_resource type="AudioStream" uid="uid://bu5ouyplp0k7" path="res://audio/music/dungeon/bottle_grotto.ogg" id="41_8s3fr"]
@@ -300,8 +299,6 @@ RupeeSound = ExtResource("34_35au3")
 [node name="TextBox" parent="." unique_id=570271217 node_paths=PackedStringArray("Player", "Scroller") instance=ExtResource("37_wv0ax")]
 Player = NodePath("../Player")
 Scroller = NodePath("../ScreenScroller")
-TicksPerLetter = 2
-CharSound = ExtResource("38_okfbt")
 
 [node name="MusicManager" type="Node" parent="." unique_id=681281925 node_paths=PackedStringArray("Scroller")]
 script = ExtResource("31_hpu6b")

@@ -1,7 +1,7 @@
 using Godot;
 using System;
 
-public partial class ItemGrants
+public static class ItemGrants
 {
 	private static readonly System.Collections.Generic.Dictionary<ItemId, string> Equippables = new() 
 	{
@@ -24,13 +24,22 @@ public partial class ItemGrants
 		[ItemId.Shovel]         = "res://items/data/shovel.tres"
 	};
 	
+	private static bool IsDungeonItem(ItemId id) =>
+		id is ItemId.Map or ItemId.Compass or ItemId.StoneSlab or ItemId.BossKey or ItemId.SmallKey;
+
 	public static bool Give(ItemId id)
 	{
 		Inventory inv = Inventory.Instance;
 	
 		if (Equippables.TryGetValue(id, out string path))
 			return inv.Add(GD.Load<ItemData>(path));
-	
+
+		if (IsDungeonItem(id) && inv.CurrentDungeon < 0)
+		{
+			GD.PushWarning($"ItemGrants: {id} needs CurrentDungeon to be set.");
+			return false;
+		}
+
 		switch (id)
 		{
 			case ItemId.Flippers:   inv.GiveFlippers(); return true;

@@ -1,16 +1,52 @@
 using Godot;
-using System;
 
+[Tool]
 public partial class Pickup : Area2D
 {
-	[Export] public ItemId Item { get; set; }
-	[Export] public string OnceFlag { get; set; } = ""; // later: skip spawning if already collected
-
+	private ItemId _item;
+	private Texture2D _override;
+	private bool _collected;
+	
+	[Export] public ItemId Item 
+	{ 
+		get => _item; 
+		set { _item = value; UpdateSprite(); } 
+	}
+	
+	[Export] public Texture2D SpriteOverride
+	{
+		get => _override;
+		set { _override = value; UpdateSprite(); }
+	}
+	
+	[Export] public string OnceFlag { get; set; } = ""; 
+	
+	private static ItemEntry EntryFor(ItemId id) => ItemCatalog.Load()?.Get(id);
+	
 	private void OnBodyEntered(Node2D body)
 	{
-		if (body is not Player) return;
+		if (_collected || body is not Player player || player.IsGettingItem) return;
 		if (!ItemGrants.Give(Item)) return;
-		// play the got-item pose and message here
+		
+		_collected = true;
+		Sprite2D sprite = GetNode<Sprite2D>("Sprite");
+		player.BeginGetItem(sprite.Texture, sprite.Material, EntryFor(_item)?.Message);
 		QueueFree();
+	}
+	
+	public override void _Ready() {
+		UpdateSprite();
+		if (!Engine.IsEditorHint())
+			BodyEntered += OnBodyEntered;
+	}
+	
+	private void UpdateSprite() {
+		if (!IsNodeReady()) return;
+		Sprite2D sprite = GetNodeOrNull<Sprite2D>("Sprite");
+		if (sprite == null) return;
+			
+		sprite.Texture = _override ?? EntryFor(_item)?.WorldSprite;
+		if (sprite.Texture == null && !Engine.IsEditorHint())
+			GD.PushWarning($"Pickup: no world sprite for {_item}. Add it to item_catalog.tres.");
 	}
 }

@@ -106,6 +106,20 @@ public partial class Player : CharacterBody2D
 	public ItemButton SwordButton { get; private set; }
 	private readonly bool[] _wasHeld = new bool[2];
 
+	// --- Got-item sequence ---
+	private const int GetItemRiseTicks = 16;
+	private const int GetItemJingleTick = 8;
+	private const int GetItemTextTick = 38;
+	[Export] public AudioStream GotItemSound { get; set; }
+	[Export] public Vector2 HeldItemTop { get; set; } = new(0, -22);
+	
+	private int _getItemTick; // 0: not getting
+	private Sprite2D _heldIcon;
+	private string _getItemText;
+	private bool _getItemTextOpened;
+
+	public bool IsGettingItem => _getItemTick > 0;
+
 	// dpad struct to handle movement
 	private readonly record struct DPad(bool Right, bool Left, bool Up, bool Down)
 	{
@@ -420,6 +434,7 @@ public partial class Player : CharacterBody2D
 		UpdateBoots();
 		UpdateAir();
 		
+		if (IsGettingItem) { UpdateGetItem(); return; }
 		if (_spinCounter > 0) { UpdateSpin(); return; }
 		if (_swingFrame >= 0) { UpdateSwing(); return; }
 		if (IsShoveling) { UpdateShovel(); if (IsShoveling) return; }
@@ -631,7 +646,56 @@ public partial class Player : CharacterBody2D
 	}
 
 	private bool ThrowPressed() => Input.IsActionJustPressed(ActionFor(_carryButton));
+	
+	public void BeginGetItem(Texture2D icon, Material material, string message)
+	{
+		_getItemTick = 1;
+		_getItemText = message;
+		_getItemTextOpened = false;
 
+		_heldIcon = new Sprite2D { Texture = icon, Material = material, ZIndex = 1 };
+		AddChild(_heldIcon);
+	}
+	
+	private void UpdateGetItem() {
+		_getItemTick++;
+	
+		// The original's got-item pose always faces the camera. Use your own animation if you
+		// have one named "getitem"; otherwise fall back to the item pose.
+		string animation = _sprite.SpriteFrames.HasAnimation("getitem") ? "getitem" : "item-down";
+		ShowFrame(animation, 0);
+	
+		// Rise for 16 ticks, then hold.
+		float t = Mathf.Min(_getItemTick, GetItemRiseTicks) / (float)GetItemRiseTicks;
+		_heldIcon.Position = HeldItemTop * t;
+	
+		if (_getItemTick == GetItemJingleTick)
+			PlayOneShot(GotItemSound);
+	
+		if (_getItemTick >= GetItemTextTick && !_getItemTextOpened)
+		{
+			if (string.IsNullOrEmpty(_getItemText))
+			{
+				EndGetItem();
+			}
+			else if (TextBox.Instance.Open(_getItemText))
+			{
+				_getItemTextOpened = true;
+				// The box pauses the game, so this signal is how we hear it close.
+				TextBox.Instance.Connect(TextBox.SignalName.Finished,
+					Callable.From(EndGetItem), (uint)GodotObject.ConnectFlags.OneShot);
+			}
+				// Open() can return false (cooldown, or the game is paused): we simply retry next tick.
+		}
+	}
+
+	private void EndGetItem()
+	{
+		_getItemTick = 0;
+		_heldIcon?.QueueFree();
+		_heldIcon = null;
+	}
+	
 	public void ShowPose(string name, int frame, string fallback)
 	{
 		string animation = $"{name}-{FacingDirection()}";

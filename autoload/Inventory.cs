@@ -261,23 +261,23 @@ public partial class Inventory : Node
 			return false;
 
 		// Item upgrade?
-		if (item.Replaces != null) {
-			// The original's order: B, A, then the grid.
-			for (int b = 0; b < _equipped.Length; b++) {
-				if (_equipped[b] == null) {
+		if (item.Replaces != null) 
+		{
+    		for (int b = 0; b < _equipped.Length; b++)
+				if (_equipped[b] == item.Replaces)
+				{
 					_equipped[b] = item;
 					EmitSignal(SignalName.EquippedChanged, b, item);
 					return true;
 				}
-			}
-			for (int i = 0; i < ItemSlots; i++) {
+
+			for (int i = 0; i < ItemSlots; i++)
 				if (_slots[i] == item.Replaces)
 				{
 					_slots[i] = item;
 					EmitSignal(SignalName.SlotChanged, i, item);
 					return true;
-				}
-			}
+        		}
 		}
 		// Equip to B or A if empty
 		for (int b = 0; b < _equipped.Length; b++) {

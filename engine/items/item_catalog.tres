@@ -1,0 +1,463 @@
+[gd_resource type="Resource" script_class="ItemCatalog" format=3 uid="uid://drtj2m7xxasd1"]
+
+[ext_resource type="Script" uid="uid://cyy4fj236l3ru" path="res://engine/items/ItemEntry.cs" id="1_vh15e"]
+[ext_resource type="Script" uid="uid://ceyfrs8n1xclf" path="res://engine/items/ItemCatalog.cs" id="2_icint"]
+[ext_resource type="Texture2D" uid="uid://bkx1jm37sh3v2" path="res://assets/items/textures/bracelet1.tres" id="2_il0jn"]
+[ext_resource type="Texture2D" uid="uid://5v34jlboome" path="res://assets/items/textures/shield1.tres" id="3_u2vrk"]
+[ext_resource type="Texture2D" uid="uid://efmswktuv4ox" path="res://assets/items/textures/bow.tres" id="4_fbpb4"]
+[ext_resource type="Texture2D" uid="uid://df5glwyk3h8gd" path="res://assets/items/textures/hookshot.tres" id="5_bwwmx"]
+[ext_resource type="Texture2D" uid="uid://cyhpvq478yfvg" path="res://assets/items/textures/magic_wand.tres" id="6_wuyn3"]
+[ext_resource type="Texture2D" uid="uid://c2kh43huxnts4" path="res://assets/items/textures/pegasus_boots.tres" id="7_0xs8q"]
+[ext_resource type="Texture2D" uid="uid://c87uenjv7dngu" path="res://assets/items/textures/ocarina.tres" id="8_q0h7x"]
+[ext_resource type="Texture2D" uid="uid://dfulwwvn7rmxp" path="res://assets/items/textures/rocs_feather.tres" id="9_anujx"]
+[ext_resource type="Texture2D" uid="uid://ctmuwjr4rb6b8" path="res://assets/items/textures/shovel.tres" id="10_6sr8w"]
+[ext_resource type="Texture2D" uid="uid://ca0n3njtg45bp" path="res://assets/items/textures/magic_powder.tres" id="11_o0jkc"]
+[ext_resource type="Texture2D" uid="uid://b6xegvdcbg5e6" path="res://assets/items/textures/bomb.tres" id="12_nb5ko"]
+[ext_resource type="Texture2D" uid="uid://byi8nhdox03v" path="res://assets/items/textures/sword1.tres" id="13_c381h"]
+[ext_resource type="Texture2D" uid="uid://c37l7gi7nq4l2" path="res://assets/items/textures/flippers.tres" id="14_yr5je"]
+[ext_resource type="Texture2D" uid="uid://ci7q33c6bxxpw" path="res://assets/items/textures/health_potion.tres" id="15_rgmij"]
+[ext_resource type="Texture2D" uid="uid://bnbeppddiui2v" path="res://assets/items/textures/tail_key.tres" id="16_vpwu6"]
+[ext_resource type="Texture2D" uid="uid://dauale3uwmygl" path="res://assets/items/textures/angler_key.tres" id="17_0juuj"]
+[ext_resource type="Texture2D" uid="uid://bg4w2wxty4t5c" path="res://assets/items/textures/face_key.tres" id="18_782c8"]
+[ext_resource type="Texture2D" uid="uid://cimyng8glm1od" path="res://assets/items/textures/bird_key.tres" id="19_wt7m0"]
+[ext_resource type="Texture2D" uid="uid://cqmjdnkm47jpj" path="res://assets/items/textures/golden_feather.tres" id="20_rb1lf"]
+[ext_resource type="Texture2D" uid="uid://dr044nkyvynqg" path="res://assets/items/textures/map.tres" id="21_q4a0y"]
+[ext_resource type="Texture2D" uid="uid://wlbn5u0vpb0c" path="res://assets/items/textures/compass.tres" id="22_t6hfi"]
+[ext_resource type="Texture2D" uid="uid://csp22dji4u6in" path="res://assets/items/textures/stone_beak.tres" id="23_vpwu6"]
+[ext_resource type="Texture2D" uid="uid://b3hxpx5l567xg" path="res://assets/items/textures/boss_key.tres" id="24_0juuj"]
+[ext_resource type="Texture2D" uid="uid://ignofllf8k40" path="res://assets/items/textures/small_key.tres" id="25_782c8"]
+[ext_resource type="Texture2D" uid="uid://n4ef4m6s2wmf" path="res://assets/items/rupee30.png" id="26_wt7m0"]
+[ext_resource type="Texture2D" uid="uid://malgh7k6l0h3" path="res://assets/items/textures/seashell.tres" id="27_rb1lf"]
+[ext_resource type="Texture2D" uid="uid://cifihs4jm4312" path="res://assets/items/textures/boomerang.tres" id="28_q4a0y"]
+[ext_resource type="Texture2D" uid="uid://cciqh57duhnn4" path="res://assets/items/textures/shield2.tres" id="29_t6hfi"]
+[ext_resource type="Texture2D" uid="uid://dlba2378epfan" path="res://assets/items/textures/bracelet2.tres" id="30_m832a"]
+[ext_resource type="Texture2D" uid="uid://cn7hjnuig0tbu" path="res://assets/items/textures/mushroom.tres" id="31_28ilx"]
+[ext_resource type="Texture2D" uid="uid://cbqm5b4yoxqvb" path="res://assets/items/textures/heart_piece.tres" id="32_tkw8x"]
+[ext_resource type="Texture2D" uid="uid://ymqmrut5ed5r" path="res://assets/items/textures/heart_container.tres" id="33_xxjc0"]
+[ext_resource type="Texture2D" uid="uid://d3p5umg01adbu" path="res://assets/items/textures/piece_of_power.tres" id="34_cnp7r"]
+[ext_resource type="Texture2D" uid="uid://8kbftxc4v83k" path="res://assets/items/textures/guardian_acorn.tres" id="35_dvjtd"]
+[ext_resource type="Texture2D" uid="uid://ehds0te3sr7p" path="res://assets/items/textures/slime_key.tres" id="36_nhglh"]
+[ext_resource type="Texture2D" uid="uid://ceohk1u2fle38" path="res://assets/items/textures/trade_yoshi_doll.tres" id="37_ba7pa"]
+[ext_resource type="Texture2D" uid="uid://dsamhh884tas1" path="res://assets/items/textures/trade_ribbon.tres" id="38_xff72"]
+[ext_resource type="Texture2D" uid="uid://b2neivp7642tl" path="res://assets/items/textures/trade_dog_food.tres" id="39_457qi"]
+[ext_resource type="Texture2D" uid="uid://cb31yk8816iy3" path="res://assets/items/textures/trade_bananas.tres" id="40_apttj"]
+[ext_resource type="Texture2D" uid="uid://bmd1l1of5hp01" path="res://assets/items/textures/trade_stick.tres" id="41_iq4bb"]
+[ext_resource type="Texture2D" uid="uid://b7ghb0pcchwi" path="res://assets/items/textures/trade_honeycomb.tres" id="42_wpwwt"]
+[ext_resource type="Texture2D" uid="uid://b0exnd13s2y54" path="res://assets/items/textures/trade_pineapple.tres" id="43_qh8y5"]
+[ext_resource type="Texture2D" uid="uid://cbsdie4tucf5m" path="res://assets/items/textures/trade_hibiscus.tres" id="44_l6ypa"]
+[ext_resource type="Texture2D" uid="uid://c43pfr33i8vco" path="res://assets/items/textures/trade_letter.tres" id="45_krjib"]
+[ext_resource type="Texture2D" uid="uid://cv8fn22ddf5ar" path="res://assets/items/textures/trade_broom.tres" id="46_p1l1k"]
+[ext_resource type="Texture2D" uid="uid://43hio2endm02" path="res://assets/items/textures/trade_fishing_hook.tres" id="47_lvgj1"]
+[ext_resource type="Texture2D" uid="uid://bnf04ix04seom" path="res://assets/items/textures/trade_necklace.tres" id="48_ns26u"]
+[ext_resource type="Texture2D" uid="uid://dbkovl31k77i0" path="res://assets/items/textures/trade_scale.tres" id="49_7siap"]
+[ext_resource type="Texture2D" uid="uid://cjhtshfeuxkvj" path="res://assets/items/textures/trade_magnifying_lens.tres" id="50_n1yqi"]
+
+[sub_resource type="Resource" id="Resource_hffd8"]
+script = ExtResource("1_vh15e")
+WorldSprite = ExtResource("2_il0jn")
+metadata/_custom_type_script = "uid://cyy4fj236l3ru"
+
+[sub_resource type="Resource" id="Resource_0dwdq"]
+script = ExtResource("1_vh15e")
+Id = 1
+WorldSprite = ExtResource("3_u2vrk")
+metadata/_custom_type_script = "uid://cyy4fj236l3ru"
+
+[sub_resource type="Resource" id="Resource_dgfyk"]
+script = ExtResource("1_vh15e")
+Id = 2
+WorldSprite = ExtResource("4_fbpb4")
+metadata/_custom_type_script = "uid://cyy4fj236l3ru"
+
+[sub_resource type="Resource" id="Resource_26tum"]
+script = ExtResource("1_vh15e")
+Id = 3
+WorldSprite = ExtResource("5_bwwmx")
+metadata/_custom_type_script = "uid://cyy4fj236l3ru"
+
+[sub_resource type="Resource" id="Resource_81e5e"]
+script = ExtResource("1_vh15e")
+Id = 4
+WorldSprite = ExtResource("6_wuyn3")
+metadata/_custom_type_script = "uid://cyy4fj236l3ru"
+
+[sub_resource type="Resource" id="Resource_l4cwx"]
+script = ExtResource("1_vh15e")
+Id = 5
+WorldSprite = ExtResource("7_0xs8q")
+metadata/_custom_type_script = "uid://cyy4fj236l3ru"
+
+[sub_resource type="Resource" id="Resource_3m505"]
+script = ExtResource("1_vh15e")
+Id = 6
+WorldSprite = ExtResource("8_q0h7x")
+metadata/_custom_type_script = "uid://cyy4fj236l3ru"
+
+[sub_resource type="Resource" id="Resource_kjd3h"]
+script = ExtResource("1_vh15e")
+Id = 7
+WorldSprite = ExtResource("9_anujx")
+metadata/_custom_type_script = "uid://cyy4fj236l3ru"
+
+[sub_resource type="Resource" id="Resource_ir230"]
+script = ExtResource("1_vh15e")
+Id = 8
+WorldSprite = ExtResource("10_6sr8w")
+metadata/_custom_type_script = "uid://cyy4fj236l3ru"
+
+[sub_resource type="Resource" id="Resource_fxftm"]
+script = ExtResource("1_vh15e")
+Id = 9
+WorldSprite = ExtResource("11_o0jkc")
+metadata/_custom_type_script = "uid://cyy4fj236l3ru"
+
+[sub_resource type="Resource" id="Resource_d8x1g"]
+script = ExtResource("1_vh15e")
+Id = 10
+WorldSprite = ExtResource("12_nb5ko")
+metadata/_custom_type_script = "uid://cyy4fj236l3ru"
+
+[sub_resource type="Resource" id="Resource_fe1e2"]
+script = ExtResource("1_vh15e")
+Id = 11
+WorldSprite = ExtResource("13_c381h")
+metadata/_custom_type_script = "uid://cyy4fj236l3ru"
+
+[sub_resource type="Resource" id="Resource_lsywx"]
+script = ExtResource("1_vh15e")
+Id = 12
+WorldSprite = ExtResource("14_yr5je")
+metadata/_custom_type_script = "uid://cyy4fj236l3ru"
+
+[sub_resource type="Resource" id="Resource_wn0dj"]
+script = ExtResource("1_vh15e")
+Id = 13
+metadata/_custom_type_script = "uid://cyy4fj236l3ru"
+
+[sub_resource type="Resource" id="Resource_1fasj"]
+script = ExtResource("1_vh15e")
+Id = 16
+WorldSprite = ExtResource("15_rgmij")
+metadata/_custom_type_script = "uid://cyy4fj236l3ru"
+
+[sub_resource type="Resource" id="Resource_qrdrv"]
+script = ExtResource("1_vh15e")
+Id = 17
+WorldSprite = ExtResource("16_vpwu6")
+metadata/_custom_type_script = "uid://cyy4fj236l3ru"
+
+[sub_resource type="Resource" id="Resource_hukid"]
+script = ExtResource("1_vh15e")
+Id = 18
+WorldSprite = ExtResource("17_0juuj")
+metadata/_custom_type_script = "uid://cyy4fj236l3ru"
+
+[sub_resource type="Resource" id="Resource_e4ock"]
+script = ExtResource("1_vh15e")
+Id = 19
+WorldSprite = ExtResource("18_782c8")
+metadata/_custom_type_script = "uid://cyy4fj236l3ru"
+
+[sub_resource type="Resource" id="Resource_qygcw"]
+script = ExtResource("1_vh15e")
+Id = 20
+WorldSprite = ExtResource("19_wt7m0")
+metadata/_custom_type_script = "uid://cyy4fj236l3ru"
+
+[sub_resource type="Resource" id="Resource_w684p"]
+script = ExtResource("1_vh15e")
+Id = 21
+WorldSprite = ExtResource("20_rb1lf")
+metadata/_custom_type_script = "uid://cyy4fj236l3ru"
+
+[sub_resource type="Resource" id="Resource_qft1u"]
+script = ExtResource("1_vh15e")
+Id = 22
+WorldSprite = ExtResource("21_q4a0y")
+metadata/_custom_type_script = "uid://cyy4fj236l3ru"
+
+[sub_resource type="Resource" id="Resource_ynnie"]
+script = ExtResource("1_vh15e")
+Id = 23
+WorldSprite = ExtResource("22_t6hfi")
+metadata/_custom_type_script = "uid://cyy4fj236l3ru"
+
+[sub_resource type="Resource" id="Resource_m832a"]
+script = ExtResource("1_vh15e")
+Id = 24
+WorldSprite = ExtResource("23_vpwu6")
+metadata/_custom_type_script = "uid://cyy4fj236l3ru"
+
+[sub_resource type="Resource" id="Resource_28ilx"]
+script = ExtResource("1_vh15e")
+Id = 25
+WorldSprite = ExtResource("24_0juuj")
+metadata/_custom_type_script = "uid://cyy4fj236l3ru"
+
+[sub_resource type="Resource" id="Resource_tkw8x"]
+script = ExtResource("1_vh15e")
+Id = 26
+WorldSprite = ExtResource("25_782c8")
+metadata/_custom_type_script = "uid://cyy4fj236l3ru"
+
+[sub_resource type="Resource" id="Resource_xxjc0"]
+script = ExtResource("1_vh15e")
+Id = 27
+WorldSprite = ExtResource("26_wt7m0")
+metadata/_custom_type_script = "uid://cyy4fj236l3ru"
+
+[sub_resource type="Resource" id="Resource_cnp7r"]
+script = ExtResource("1_vh15e")
+Id = 28
+WorldSprite = ExtResource("26_wt7m0")
+metadata/_custom_type_script = "uid://cyy4fj236l3ru"
+
+[sub_resource type="Resource" id="Resource_dvjtd"]
+script = ExtResource("1_vh15e")
+Id = 29
+WorldSprite = ExtResource("26_wt7m0")
+metadata/_custom_type_script = "uid://cyy4fj236l3ru"
+
+[sub_resource type="Resource" id="Resource_nhglh"]
+script = ExtResource("1_vh15e")
+Id = 30
+WorldSprite = ExtResource("26_wt7m0")
+metadata/_custom_type_script = "uid://cyy4fj236l3ru"
+
+[sub_resource type="Resource" id="Resource_ba7pa"]
+script = ExtResource("1_vh15e")
+Id = 31
+WorldSprite = ExtResource("26_wt7m0")
+metadata/_custom_type_script = "uid://cyy4fj236l3ru"
+
+[sub_resource type="Resource" id="Resource_457qi"]
+script = ExtResource("1_vh15e")
+Id = 32
+WorldSprite = ExtResource("27_rb1lf")
+metadata/_custom_type_script = "uid://cyy4fj236l3ru"
+
+[sub_resource type="Resource" id="Resource_xff72"]
+script = ExtResource("1_vh15e")
+Id = 64
+WorldSprite = ExtResource("28_q4a0y")
+metadata/_custom_type_script = "uid://cyy4fj236l3ru"
+
+[sub_resource type="Resource" id="Resource_apttj"]
+script = ExtResource("1_vh15e")
+Id = 65
+metadata/_custom_type_script = "uid://cyy4fj236l3ru"
+
+[sub_resource type="Resource" id="Resource_iq4bb"]
+script = ExtResource("1_vh15e")
+Id = 66
+WorldSprite = ExtResource("29_t6hfi")
+metadata/_custom_type_script = "uid://cyy4fj236l3ru"
+
+[sub_resource type="Resource" id="Resource_wpwwt"]
+script = ExtResource("1_vh15e")
+Id = 67
+WorldSprite = ExtResource("30_m832a")
+metadata/_custom_type_script = "uid://cyy4fj236l3ru"
+
+[sub_resource type="Resource" id="Resource_qh8y5"]
+script = ExtResource("1_vh15e")
+Id = 68
+WorldSprite = ExtResource("31_28ilx")
+metadata/_custom_type_script = "uid://cyy4fj236l3ru"
+
+[sub_resource type="Resource" id="Resource_l6ypa"]
+script = ExtResource("1_vh15e")
+Id = 73
+WorldSprite = ExtResource("32_tkw8x")
+metadata/_custom_type_script = "uid://cyy4fj236l3ru"
+
+[sub_resource type="Resource" id="Resource_krjib"]
+script = ExtResource("1_vh15e")
+Id = 74
+WorldSprite = ExtResource("33_xxjc0")
+metadata/_custom_type_script = "uid://cyy4fj236l3ru"
+
+[sub_resource type="Resource" id="Resource_p1l1k"]
+script = ExtResource("1_vh15e")
+Id = 75
+WorldSprite = ExtResource("34_cnp7r")
+metadata/_custom_type_script = "uid://cyy4fj236l3ru"
+
+[sub_resource type="Resource" id="Resource_lvgj1"]
+script = ExtResource("1_vh15e")
+Id = 76
+WorldSprite = ExtResource("35_dvjtd")
+metadata/_custom_type_script = "uid://cyy4fj236l3ru"
+
+[sub_resource type="Resource" id="Resource_ns26u"]
+script = ExtResource("1_vh15e")
+Id = 77
+WorldSprite = ExtResource("36_nhglh")
+metadata/_custom_type_script = "uid://cyy4fj236l3ru"
+
+[sub_resource type="Resource" id="Resource_7siap"]
+script = ExtResource("1_vh15e")
+Id = 81
+metadata/_custom_type_script = "uid://cyy4fj236l3ru"
+
+[sub_resource type="Resource" id="Resource_n1yqi"]
+script = ExtResource("1_vh15e")
+Id = 82
+metadata/_custom_type_script = "uid://cyy4fj236l3ru"
+
+[sub_resource type="Resource" id="Resource_dmmgc"]
+script = ExtResource("1_vh15e")
+Id = 83
+metadata/_custom_type_script = "uid://cyy4fj236l3ru"
+
+[sub_resource type="Resource" id="Resource_vpwu6"]
+script = ExtResource("1_vh15e")
+Id = 88
+metadata/_custom_type_script = "uid://cyy4fj236l3ru"
+
+[sub_resource type="Resource" id="Resource_0juuj"]
+script = ExtResource("1_vh15e")
+Id = 89
+metadata/_custom_type_script = "uid://cyy4fj236l3ru"
+
+[sub_resource type="Resource" id="Resource_782c8"]
+script = ExtResource("1_vh15e")
+Id = 90
+metadata/_custom_type_script = "uid://cyy4fj236l3ru"
+
+[sub_resource type="Resource" id="Resource_wt7m0"]
+script = ExtResource("1_vh15e")
+Id = 91
+metadata/_custom_type_script = "uid://cyy4fj236l3ru"
+
+[sub_resource type="Resource" id="Resource_rb1lf"]
+script = ExtResource("1_vh15e")
+Id = 92
+metadata/_custom_type_script = "uid://cyy4fj236l3ru"
+
+[sub_resource type="Resource" id="Resource_q4a0y"]
+script = ExtResource("1_vh15e")
+Id = 93
+metadata/_custom_type_script = "uid://cyy4fj236l3ru"
+
+[sub_resource type="Resource" id="Resource_t6hfi"]
+script = ExtResource("1_vh15e")
+Id = 94
+metadata/_custom_type_script = "uid://cyy4fj236l3ru"
+
+[sub_resource type="Resource" id="Resource_315a2"]
+script = ExtResource("1_vh15e")
+Id = 95
+metadata/_custom_type_script = "uid://cyy4fj236l3ru"
+
+[sub_resource type="Resource" id="Resource_jwxas"]
+script = ExtResource("1_vh15e")
+Id = 96
+metadata/_custom_type_script = "uid://cyy4fj236l3ru"
+
+[sub_resource type="Resource" id="Resource_hrbgg"]
+script = ExtResource("1_vh15e")
+Id = 97
+WorldSprite = ExtResource("37_ba7pa")
+metadata/_custom_type_script = "uid://cyy4fj236l3ru"
+
+[sub_resource type="Resource" id="Resource_0o4fh"]
+script = ExtResource("1_vh15e")
+Id = 98
+WorldSprite = ExtResource("38_xff72")
+metadata/_custom_type_script = "uid://cyy4fj236l3ru"
+
+[sub_resource type="Resource" id="Resource_6onrt"]
+script = ExtResource("1_vh15e")
+Id = 99
+WorldSprite = ExtResource("39_457qi")
+metadata/_custom_type_script = "uid://cyy4fj236l3ru"
+
+[sub_resource type="Resource" id="Resource_24vu5"]
+script = ExtResource("1_vh15e")
+Id = 100
+WorldSprite = ExtResource("40_apttj")
+metadata/_custom_type_script = "uid://cyy4fj236l3ru"
+
+[sub_resource type="Resource" id="Resource_xhrls"]
+script = ExtResource("1_vh15e")
+Id = 101
+WorldSprite = ExtResource("41_iq4bb")
+metadata/_custom_type_script = "uid://cyy4fj236l3ru"
+
+[sub_resource type="Resource" id="Resource_aog2c"]
+script = ExtResource("1_vh15e")
+Id = 102
+WorldSprite = ExtResource("42_wpwwt")
+metadata/_custom_type_script = "uid://cyy4fj236l3ru"
+
+[sub_resource type="Resource" id="Resource_1c6ue"]
+script = ExtResource("1_vh15e")
+Id = 103
+WorldSprite = ExtResource("43_qh8y5")
+metadata/_custom_type_script = "uid://cyy4fj236l3ru"
+
+[sub_resource type="Resource" id="Resource_ge7hj"]
+script = ExtResource("1_vh15e")
+Id = 104
+WorldSprite = ExtResource("44_l6ypa")
+metadata/_custom_type_script = "uid://cyy4fj236l3ru"
+
+[sub_resource type="Resource" id="Resource_nw1yb"]
+script = ExtResource("1_vh15e")
+Id = 105
+WorldSprite = ExtResource("45_krjib")
+metadata/_custom_type_script = "uid://cyy4fj236l3ru"
+
+[sub_resource type="Resource" id="Resource_wn2ch"]
+script = ExtResource("1_vh15e")
+Id = 106
+WorldSprite = ExtResource("46_p1l1k")
+metadata/_custom_type_script = "uid://cyy4fj236l3ru"
+
+[sub_resource type="Resource" id="Resource_83sby"]
+script = ExtResource("1_vh15e")
+Id = 107
+WorldSprite = ExtResource("47_lvgj1")
+metadata/_custom_type_script = "uid://cyy4fj236l3ru"
+
+[sub_resource type="Resource" id="Resource_ry5rt"]
+script = ExtResource("1_vh15e")
+Id = 108
+WorldSprite = ExtResource("48_ns26u")
+metadata/_custom_type_script = "uid://cyy4fj236l3ru"
+
+[sub_resource type="Resource" id="Resource_gswl2"]
+script = ExtResource("1_vh15e")
+Id = 109
+WorldSprite = ExtResource("49_7siap")
+metadata/_custom_type_script = "uid://cyy4fj236l3ru"
+
+[sub_resource type="Resource" id="Resource_1gb7j"]
+script = ExtResource("1_vh15e")
+Id = 110
+WorldSprite = ExtResource("50_n1yqi")
+metadata/_custom_type_script = "uid://cyy4fj236l3ru"
+
+[sub_resource type="Resource" id="Resource_t4ure"]
+script = ExtResource("1_vh15e")
+Id = 112
+WorldSprite = ExtResource("8_q0h7x")
+metadata/_custom_type_script = "uid://cyy4fj236l3ru"
+
+[sub_resource type="Resource" id="Resource_33y6t"]
+script = ExtResource("1_vh15e")
+Id = 113
+WorldSprite = ExtResource("8_q0h7x")
+metadata/_custom_type_script = "uid://cyy4fj236l3ru"
+
+[sub_resource type="Resource" id="Resource_g85u0"]
+script = ExtResource("1_vh15e")
+Id = 114
+WorldSprite = ExtResource("8_q0h7x")
+metadata/_custom_type_script = "uid://cyy4fj236l3ru"
+
+[resource]
+script = ExtResource("2_icint")
+Entries = Array[ExtResource("1_vh15e")]([SubResource("Resource_hffd8"), SubResource("Resource_0dwdq"), SubResource("Resource_dgfyk"), SubResource("Resource_26tum"), SubResource("Resource_81e5e"), SubResource("Resource_l4cwx"), SubResource("Resource_3m505"), SubResource("Resource_kjd3h"), SubResource("Resource_ir230"), SubResource("Resource_fxftm"), SubResource("Resource_d8x1g"), SubResource("Resource_fe1e2"), SubResource("Resource_lsywx"), SubResource("Resource_wn0dj"), SubResource("Resource_1fasj"), SubResource("Resource_qrdrv"), SubResource("Resource_hukid"), SubResource("Resource_e4ock"), SubResource("Resource_qygcw"), SubResource("Resource_w684p"), SubResource("Resource_qft1u"), SubResource("Resource_ynnie"), SubResource("Resource_m832a"), SubResource("Resource_28ilx"), SubResource("Resource_tkw8x"), SubResource("Resource_xxjc0"), SubResource("Resource_cnp7r"), SubResource("Resource_dvjtd"), SubResource("Resource_nhglh"), SubResource("Resource_ba7pa"), SubResource("Resource_457qi"), SubResource("Resource_xff72"), SubResource("Resource_apttj"), SubResource("Resource_iq4bb"), SubResource("Resource_wpwwt"), SubResource("Resource_qh8y5"), SubResource("Resource_l6ypa"), SubResource("Resource_krjib"), SubResource("Resource_p1l1k"), SubResource("Resource_lvgj1"), SubResource("Resource_ns26u"), SubResource("Resource_7siap"), SubResource("Resource_n1yqi"), SubResource("Resource_dmmgc"), SubResource("Resource_vpwu6"), SubResource("Resource_0juuj"), SubResource("Resource_782c8"), SubResource("Resource_wt7m0"), SubResource("Resource_rb1lf"), SubResource("Resource_q4a0y"), SubResource("Resource_t6hfi"), SubResource("Resource_315a2"), SubResource("Resource_jwxas"), SubResource("Resource_hrbgg"), SubResource("Resource_0o4fh"), SubResource("Resource_6onrt"), SubResource("Resource_24vu5"), SubResource("Resource_xhrls"), SubResource("Resource_aog2c"), SubResource("Resource_1c6ue"), SubResource("Resource_ge7hj"), SubResource("Resource_nw1yb"), SubResource("Resource_wn2ch"), SubResource("Resource_83sby"), SubResource("Resource_ry5rt"), SubResource("Resource_gswl2"), SubResource("Resource_1gb7j"), SubResource("Resource_t4ure"), SubResource("Resource_33y6t"), SubResource("Resource_g85u0")])
+metadata/_custom_type_script = "uid://ceyfrs8n1xclf"
