@@ -111,12 +111,14 @@ public partial class Player : CharacterBody2D
 	private const int GetItemJingleTick = 8;
 	private const int GetItemTextTick = 38;
 	[Export] public AudioStream GotItemSound { get; set; }
-	[Export] public Vector2 HeldItemTop { get; set; } = new(0, -22);
+	[Export] public Vector2 HeldItemTop { get; set; } = new(0, -16);
 	
 	private int _getItemTick; // 0: not getting
 	private Sprite2D _heldIcon;
 	private string _getItemText;
 	private bool _getItemTextOpened;
+	private AudioStreamPlayer _jingle;
+	private bool JingleStillPlaying() => IsInstanceValid(_jingle) && _jingle.Playing;
 
 	public bool IsGettingItem => _getItemTick > 0;
 
@@ -662,7 +664,7 @@ public partial class Player : CharacterBody2D
 	
 		// The original's got-item pose always faces the camera. Use your own animation if you
 		// have one named "getitem"; otherwise fall back to the item pose.
-		string animation = _sprite.SpriteFrames.HasAnimation("getitem") ? "getitem" : "item-down";
+		string animation = _sprite.SpriteFrames.HasAnimation("get-item") ? "get-item" : "item-down";
 		ShowFrame(animation, 0);
 	
 		// Rise for 16 ticks, then hold.
@@ -670,9 +672,9 @@ public partial class Player : CharacterBody2D
 		_heldIcon.Position = HeldItemTop * t;
 	
 		if (_getItemTick == GetItemJingleTick)
-			PlayOneShot(GotItemSound);
+			_jingle = PlayOneShot(GotItemSound);
 	
-		if (_getItemTick >= GetItemTextTick && !_getItemTextOpened)
+		if (_getItemTick >= GetItemTextTick && !_getItemTextOpened && !JingleStillPlaying())
 		{
 			if (string.IsNullOrEmpty(_getItemText))
 			{
@@ -715,14 +717,15 @@ public partial class Player : CharacterBody2D
 		_sprite.FlipH = false;
 	}
 
-	public void PlayOneShot(AudioStream sound)
+	public AudioStreamPlayer PlayOneShot(AudioStream sound)
 	{
 		if (sound == null)
-			return;
+			return null;
 
 		AudioStreamPlayer p = new AudioStreamPlayer { Stream = sound };
 		p.Finished += p.QueueFree;
 		AddChild(p);
 		p.Play();
+		return p;
 	}
 }

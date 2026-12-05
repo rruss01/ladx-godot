@@ -8,6 +8,8 @@
 [ext_resource type="Resource" uid="uid://cghldo00uiuuu" path="res://engine/music/overworld_music.tres" id="4_bpull"]
 [ext_resource type="Script" uid="uid://xmkhe5u77mt4" path="res://engine/WarpData.cs" id="4_meoah"]
 [ext_resource type="Texture2D" uid="uid://bjifdv8esevtr" path="res://assets/maps/tiles/overworld-animated.png" id="6_v48ge"]
+[ext_resource type="PackedScene" uid="uid://ddgvalf0xdxqq" path="res://engine/items/pickup.tscn" id="9_jexs8"]
+[ext_resource type="Texture2D" uid="uid://c664djorbue40" path="res://assets/items/textures/mushroom_world.tres" id="10_d3ktn"]
 
 [sub_resource type="Resource" id="Warp_03_cave_water_ee_0"]
 script = ExtResource("4_meoah")
@@ -1991,3 +1993,7 @@ tile_set = SubResource("TileSet_d6d7a")
 [node name="Objects" type="TileMapLayer" parent="." unique_id=1813603249]
 z_index = -2
 tile_set = SubResource("TileSet_jexs8")
+
+[node name="Pickup2" parent="." unique_id=580516138 instance=ExtResource("9_jexs8")]
+position = Vector2(40, 695)
+SpriteOverride = ExtResource("10_d3ktn")

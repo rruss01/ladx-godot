@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://2r0bp14tpg05" path="res://engine/items/Pickup.cs" id="1_f5mub"]
 [ext_resource type="Shader" uid="uid://cok108ey13gme" path="res://ui/key_out.gdshader" id="2_hrbgg"]
+[ext_resource type="Texture2D" uid="uid://cn7hjnuig0tbu" path="res://assets/items/textures/mushroom.tres" id="3_0dwdq"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_hrbgg"]
 shader = ExtResource("2_hrbgg")
@@ -17,6 +18,8 @@ Item = 68
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=84373112]
 material = SubResource("ShaderMaterial_hrbgg")
+texture = ExtResource("3_0dwdq")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=607752434]
+visible = false
 shape = SubResource("RectangleShape2D_vgjww")
