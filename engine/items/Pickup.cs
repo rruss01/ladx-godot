@@ -26,11 +26,14 @@ public partial class Pickup : Area2D
 	private void OnBodyEntered(Node2D body)
 	{
 		if (_collected || body is not Player player || player.IsGettingItem) return;
+		
+		bool completesHeart = _item == ItemId.HeartPiece && Inventory.Instance.HeartPieces == 3;
+		
 		if (!ItemGrants.Give(Item)) return;
 		
 		_collected = true;
 		Sprite2D sprite = GetNode<Sprite2D>("Sprite");
-		player.BeginGetItem(sprite.Texture, sprite.Material, ItemMessages.KeyFor(_item));
+		player.BeginGetItem(sprite.Texture, sprite.Material, ItemMessages.KeysFor(_item, completesHeart));
 		QueueFree();
 	}
 	

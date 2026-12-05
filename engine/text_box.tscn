@@ -3,6 +3,7 @@
 [ext_resource type="FontFile" uid="uid://cysvmvvkhetcm" path="res://assets/engine/text_engine.png" id="1_u1lu1"]
 [ext_resource type="Script" uid="uid://c43545biaylwf" path="res://engine/TextBox.cs" id="1_xc0xs"]
 [ext_resource type="AudioStream" uid="uid://dl758jr2revhi" path="res://audio/sfx/engine/text_letter.wav" id="2_54bsb"]
+[ext_resource type="AudioStream" uid="uid://b0s4qchngvc0s" path="res://audio/sfx/engine/menu_cursor.wav" id="2_y58xl"]
 [ext_resource type="AudioStream" uid="uid://c50jb8olsw4j6" path="res://audio/sfx/engine/text_done.wav" id="3_y58xl"]
 
 [sub_resource type="Theme" id="Theme_u1lu1"]
@@ -13,6 +14,7 @@ script = ExtResource("1_xc0xs")
 Box = NodePath("Box")
 TextLabel = NodePath("Box/Text")
 Arrow = NodePath("Box/Arrow")
+MoveSelectionSound = ExtResource("2_y58xl")
 CharacterSound = ExtResource("2_54bsb")
 TextDoneSound = ExtResource("3_y58xl")
 

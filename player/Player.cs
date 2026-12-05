@@ -1,4 +1,5 @@
 using Godot;
+using System.Collections.Generic;
 
 public partial class Player : CharacterBody2D
 {
@@ -115,8 +116,8 @@ public partial class Player : CharacterBody2D
 	
 	private int _getItemTick; // 0: not getting
 	private Sprite2D _heldIcon;
-	private string _getItemKey;
-	private bool _getItemTextOpened;
+	private readonly Queue<string> _getItemKeys = new();
+	private bool _getItemBoxOpen;
 	private AudioStreamPlayer _jingle;
 	private bool JingleStillPlaying() => IsInstanceValid(_jingle) && _jingle.Playing;
 
@@ -649,11 +650,14 @@ public partial class Player : CharacterBody2D
 
 	private bool ThrowPressed() => Input.IsActionJustPressed(ActionFor(_carryButton));
 	
-	public void BeginGetItem(Texture2D icon, Material material, string messageKey)
+	public void BeginGetItem(Texture2D icon, Material material, params string[] messageKeys)
 	{
 		_getItemTick = 1;
-		_getItemKey = messageKey;
-		_getItemTextOpened = false;
+		_getItemKeys.Clear();
+		foreach (string key in messageKeys)
+			if (!string.IsNullOrEmpty(key))
+				_getItemKeys.Enqueue(key);
+		_getItemBoxOpen = false;
 
 		_heldIcon = new Sprite2D { Texture = icon, Material = material, ZIndex = 1 };
 		AddChild(_heldIcon);
@@ -674,20 +678,22 @@ public partial class Player : CharacterBody2D
 		if (_getItemTick == GetItemJingleTick)
 			_jingle = PlayOneShot(GotItemSound);
 	
-		if (_getItemTick >= GetItemTextTick && !_getItemTextOpened && !JingleStillPlaying())
+		if (_getItemTick >= GetItemTextTick && !_getItemBoxOpen && !JingleStillPlaying())
 		{
-			if (string.IsNullOrEmpty(_getItemKey))
+			if (_getItemKeys.Count == 0)
 			{
 				EndGetItem();
+				return;
 			}
-			else if (TextBox.Instance.Open(_getItemKey))
+			if (TextBox.Instance.Open(_getItemKeys.Peek()))
 			{
-				_getItemTextOpened = true;
+				_getItemKeys.Dequeue();
+				_getItemBoxOpen = true;
 				// The box pauses the game, so this signal is how we hear it close.
 				TextBox.Instance.Connect(TextBox.SignalName.Finished,
-					Callable.From(EndGetItem), (uint)GodotObject.ConnectFlags.OneShot);
+					Callable.From(OnGetItemTextFinished), (uint)GodotObject.ConnectFlags.OneShot);
 			}
-				// Open() can return false (cooldown, or the game is paused): we simply retry next tick.
+				// Open() can return false (cooldown, or the game is paused): it'll retry next tick.
 		}
 	}
 
@@ -697,6 +703,8 @@ public partial class Player : CharacterBody2D
 		_heldIcon?.QueueFree();
 		_heldIcon = null;
 	}
+
+	private void OnGetItemTextFinished() => _getItemBoxOpen = false;
 	
 	public void ShowPose(string name, int frame, string fallback)
 	{

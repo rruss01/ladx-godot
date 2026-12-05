@@ -46,7 +46,20 @@ public partial class TextBox : CanvasLayer
 	private static readonly Vector2 TopPosition = new(8, 8);
 	private static readonly Vector2 BottomPosition = new(8, 80);
 
-	private enum Phase { Closed, Printing, WaitingForA, Closing }
+	private enum Phase { Closed, Printing, WaitingForA, Choosing, Closing }
+
+	// --- Questions ---
+	private const int Choice1Column = 4;
+	private const int Choice2Column = 9;
+	private const char MarkerGlyph = '→';
+
+	private string[] _choices;
+	private int _choiceLine = -1;
+	private int _selected;
+
+	public int LastChoice { get; private set; } = -1;
+
+	[Export] public AudioStream MoveSelectionSound { get; set; }
 
 	private Phase _phase = Phase.Closed;
 	private readonly List<string> _lines = new();
@@ -84,7 +97,7 @@ public partial class TextBox : CanvasLayer
 	// Opens the box with the given text. Returns false if it can't open right now.
 	// atBottom: leave it null to use the original's rule. Pass true or false for
 	// the few characters that force a position (Crazy Tracy, Madam MeowMeow).
-	public bool Open(string text, bool? atBottom = null)
+	public bool Open(string text, bool? atBottom = null, string choices = null)
 	{
 		if (IsOpen || _cooldown > 0 || string.IsNullOrEmpty(text))
 			return false;
@@ -94,6 +107,8 @@ public partial class TextBox : CanvasLayer
 			return false;
 
 		SplitIntoLines(ExpandTokens(text));
+		SetUpChoices(choices);
+		LastChoice = -1;
 
 		bool bottom = atBottom ?? PlayerInTopHalf();
 		Box.Position = bottom ? BottomPosition : TopPosition;
@@ -104,6 +119,34 @@ public partial class TextBox : CanvasLayer
 		Visible = true;
 		GetTree().Paused = true;
 		return true;
+	}
+
+	private void SetUpChoices(string choices)
+	{
+		_choices = null;
+		_choiceLine = -1;
+		if (string.IsNullOrEmpty(choices))
+			return;
+
+		string[] parts = choices.Split('\n');
+		if (parts.Length < 2)
+		{
+			GD.PushWarning($"TextBox: choices need two lines separated by a newline, got '{choices}'.");
+			return;
+		}
+
+		_choices = parts;
+		_selected = 0;
+		_choiceLine = _lines.Count;
+		_lines.Add(BuildChoiceLine(markerOn: false));
+	}
+
+	private string BuildChoiceLine(bool markerOn)
+	{
+		char[] row = ("    " + _choices[0].PadRight(5) + _choices[1]).ToCharArray();
+		if (markerOn)
+			row[(_selected == 0 ? Choice1Column : Choice2Column) - 1] = MarkerGlyph;
+		return new string(row);
 	}
 
 	public override void _PhysicsProcess(double delta)
@@ -132,10 +175,26 @@ public partial class TextBox : CanvasLayer
 				PlaySound(CharacterSound);
 
 				if (_shown >= PageLength()) {
-					_phase = Phase.WaitingForA;
+					bool lastPage = _pageStart + LinesPerPage >= _lines.Count;
+					_phase = (_choices != null && lastPage) ? Phase.Choosing : Phase.WaitingForA;
 					PlaySound(TextDoneSound);
 				}
-					
+				break;
+			
+			case Phase.Choosing:
+				if (Input.IsActionJustPressed("ui_left") || Input.IsActionJustPressed("ui_right"))
+				{
+					_selected ^= 1;
+					PlaySound(MoveSelectionSound);
+				}
+				if (Input.IsActionJustPressed("button_a"))
+				{
+					LastChoice = _selected;
+					Close();
+					break;
+				}
+
+				Redraw();
 				break;
 
 			case Phase.WaitingForA:
@@ -194,19 +253,31 @@ public partial class TextBox : CanvasLayer
 			return false;
 		
 		string text = Tr(key);
+
+		string choicesKey = key + "_CHOICES";
+		string choices = Tr(choicesKey);
+		if (choices == choicesKey)
+			choices = null;
+
 		bool opened = Open(text, atBottom);
 
-		// When Godot can't find a translation, Tr() hands the key straight back.
-		// Warning only on a successful open: callers retry every tick while the box is busy.
 		if (opened && text == key)
-			GD.PushWarning($"TextBox: no translation for {key}. Is dialogue.csv registered under Project Settings > Localization?");
+			GD.PushWarning($"TextBox: no translation for {key}.");
 			
 		return opened;
 	}
 
 	private void StartPage()
 	{
-		_shown = 0;
+		int alreadyShown = 0;
+
+		if (_choices != null && _pageStart == _choiceLine && _pageStart > 0)
+		{
+			_pageStart--;
+			alreadyShown = _lines[_pageStart].Length;
+		}
+
+		_shown = alreadyShown;
 		_tick = 0;
 		TextLabel.Text = "";
 		_phase = Phase.Printing;
@@ -240,7 +311,9 @@ public partial class TextBox : CanvasLayer
 			if (index >= _lines.Count)
 				break;
 
-			string line = _lines[index];
+			string line = index == _choiceLine
+				? BuildChoiceLine(_phase == Phase.Choosing && (_frameCounter & 0x10) != 0)
+				: _lines[index];
 			int take = Mathf.Min(remaining, line.Length);
 
 			if (i > 0)
