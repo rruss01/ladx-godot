@@ -8,10 +8,15 @@
 [ext_resource type="Shader" uid="uid://bepauv4h7vvhn" path="res://items/swingable.gdshader" id="3_qjkh3"]
 [ext_resource type="AudioStream" uid="uid://dymt0xkf4k8nn" path="res://audio/sfx/player/events/fanfare_item.wav" id="4_e7oew"]
 [ext_resource type="Script" uid="uid://cmrtsktia7c2s" path="res://items/objects/src/SwordSprite.cs" id="4_yw30f"]
+[ext_resource type="Texture2D" uid="uid://c38rtmivsdllo" path="res://assets/fx/terrain/tall_grass_0.png" id="5_s7qer"]
 [ext_resource type="Texture2D" uid="uid://ialuhj7f3cg0" path="res://assets/player/roy_ocarina.png" id="5_tqiix"]
+[ext_resource type="Texture2D" uid="uid://dqjlt4k3qg554" path="res://assets/fx/terrain/tall_grass_1.png" id="6_g4c7l"]
 [ext_resource type="Script" uid="uid://honpn3bhrqj4" path="res://items/objects/src/WandSprite.cs" id="6_g6k8r"]
+[ext_resource type="Texture2D" uid="uid://n3wcx4fjr7ax" path="res://assets/fx/terrain/shallow_ripple_0.png" id="7_knn7v"]
 [ext_resource type="Script" uid="uid://bwkt506kx88bi" path="res://items/SwordAudio.cs" id="7_yllr7"]
+[ext_resource type="Texture2D" uid="uid://dc01eqgmafryo" path="res://assets/fx/terrain/shallow_ripple_1.png" id="8_7pqkx"]
 [ext_resource type="AudioStream" uid="uid://bt4274cidynqw" path="res://audio/sfx/player/items/sword/sword_slash1.wav" id="8_kb6p2"]
+[ext_resource type="AudioStream" uid="uid://d2du6dvsg35ve" path="res://audio/sfx/player/player_wade1.wav" id="9_uw77l"]
 [ext_resource type="AudioStream" uid="uid://dfrkuag33g7a" path="res://audio/sfx/player/items/sword/sword_slash2.wav" id="9_wodsf"]
 [ext_resource type="AudioStream" uid="uid://c4stre3n21m8k" path="res://audio/sfx/player/items/sword/sword_slash3.wav" id="10_32hag"]
 [ext_resource type="AudioStream" uid="uid://ictk4oigbahq" path="res://audio/sfx/player/items/sword/sword_slash4.wav" id="11_tqiix"]
@@ -1120,6 +1125,9 @@ script = ExtResource("1_onrkg")
 BootsSound = ExtResource("2_kb6p2")
 BootsBumpSound = ExtResource("3_32hag")
 GotItemSound = ExtResource("4_e7oew")
+GrassFrames = Array[Texture2D]([ExtResource("5_s7qer"), ExtResource("6_g4c7l")])
+RippleFrames = Array[Texture2D]([ExtResource("7_knn7v"), ExtResource("8_7pqkx")])
+WadeSound = ExtResource("9_uw77l")
 
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1967307610]
 sprite_frames = SubResource("SpriteFrames_i3pqv")

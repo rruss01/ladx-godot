@@ -1972,6 +1972,7 @@ script = ExtResource("1_2yvwq")
 MapId = "overworld"
 Animated = NodePath("Animated")
 AnimatedTilesTable = "res://maps/overworld-animated.json"
+TerrainTable = "res://maps/overworld-terrain.json"
 MaxRoom = Vector2i(15, 15)
 CollisionMask = ExtResource("2_tmk0e")
 TileIds = ExtResource("3_meoah")

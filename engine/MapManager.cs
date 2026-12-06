@@ -20,6 +20,7 @@ public partial class MapManager : Node
 	[Export] public InteractiveTiles Tiles { get; set; }
 	[Export] public AnimatedTiles Animated { get; set; }
 	[Export] public WarpManager Warps { get; set; }
+	[Export] public TerrainMap Terrain { get; set; }
 
 	[ExportGroup("Starting point")]
 	[Export(PropertyHint.File, "*.tscn")] public string StartMap { get; set; } = "";
@@ -185,6 +186,7 @@ public partial class MapManager : Node
 			Collision.SetMap(_current);
 			Tiles.SetMap(_current);
 			Animated?.SetMap(_current);
+			Terrain?.SetMap(_current);
 			Warps?.SetMap(_current);
 
 			// Music: the map decides. A map with a MusicRegions table picks by room, any other map

@@ -102,6 +102,7 @@ public partial class InteractiveTiles : Node
 
 	private readonly Dictionary<int, TileBehavior> _behaviors = new();
 	private readonly Dictionary<Vector2I, int> _current = new();   // this room: cell -> tile id (-1 = inert)
+	private readonly Dictionary<Vector2I, int> _shown = new();
 	private Dictionary<Vector2I, int> _permanent = new();          // this map: cell -> result tile id
 	private readonly Dictionary<string, Dictionary<Vector2I, int>> _permanentByMap = new(); // kept per map
 	private int[] _noCollision = { 4, 50, 259 };
@@ -130,6 +131,7 @@ public partial class InteractiveTiles : Node
 	public void SetMap(MapInfo map)
 	{
 		_current.Clear();
+		_shown.Clear();
 		_behaviors.Clear();
 		_ids = null;
 		Objects = null;
@@ -260,11 +262,6 @@ public partial class InteractiveTiles : Node
 	private readonly Dictionary<int, Texture2D> _liftArt = new(); // tile id -> picture, built once
 
 	// The picture of a lifted object, found by tile id and cached.
-	//
-	// Normally it is the cell of the throwables sheet the tile's JSON entry names. The tile's own
-	// art can't be used directly: it is a full square including its background. If a tile has no
-	// sprite yet we fall back to that tile art so the game still works, and warn once so a
-	// missing entry is easy to spot.
 	private Texture2D LiftArtFor(int id, Vector2I sprite)
 	{
 		if (_liftArt.TryGetValue(id, out Texture2D cached))
@@ -322,6 +319,8 @@ public partial class InteractiveTiles : Node
 		return _current.TryGetValue(cell, out int id) && id >= 0;
 	}
 
+	public bool TryGetReplacement(Vector2I cell, out int id) => _shown.TryGetValue(cell, out id);
+
 	private void OnRoomLoaded(Vector2I room)
 	{
 		_current.Clear();
@@ -378,6 +377,7 @@ public partial class InteractiveTiles : Node
 	{
 		AnimatedTiles.Instance?.EraseCell(cell);
 		if (result >= 0) {
+			_shown[cell] = result;
 			Objects.SetCell(cell, AtlasSourceId, AtlasCoords(result));
 		}
 		// The result may itself be interactive (e.g. a cracked wall); otherwise it's inert.

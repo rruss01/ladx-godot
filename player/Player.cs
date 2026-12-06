@@ -123,6 +123,20 @@ public partial class Player : CharacterBody2D
 
 	public bool IsGettingItem => _getItemTick > 0;
 
+	// --- Terrain ---
+	[ExportGroup("Terrain")]
+	[Export] public Texture2D[] GrassFrames { get; set; }    // tall_grass_0, tall_grass_1
+	[Export] public Texture2D[] RippleFrames { get; set; }   // shallow_ripple_0, shallow_ripple_1
+	[Export] public AudioStream WadeSound { get; set; }
+	[Export] public bool DebugTerrain { get; set; }
+	private static readonly Vector2 TerrainProbe = new(0, 4);
+	private static readonly Vector2 GrassOverlayPos = new(-9, 0);
+	private static readonly Vector2 RippleOverlayPos = new(-8, 4);
+	private TerrainType _terrain = TerrainType.Floor;
+	private bool _terrainSlowed;
+	private int _steps = 7;   // the original's wConsecutiveStepsCount: +1 per tick with a direction held
+	private Sprite2D _grassFx, _rippleFx;
+
 	// dpad struct to handle movement
 	private readonly record struct DPad(bool Right, bool Left, bool Up, bool Down)
 	{
@@ -145,6 +159,18 @@ public partial class Player : CharacterBody2D
 		_swordAudio = GetNode<SwordAudio>("SwordAudio");
 		_spriteBase = _sprite.Offset;
 		_swordBase = _sword.Offset;
+		_grassFx = MakeOverlay(GrassOverlayPos);
+		_rippleFx = MakeOverlay(RippleOverlayPos);
+
+		if (GrassFrames == null || GrassFrames.Length < 2 || RippleFrames == null || RippleFrames.Length < 2)
+			GD.PushWarning("Player: assign two textures each to Grass Frames and Ripple Frames.");
+	}
+
+	private Sprite2D MakeOverlay(Vector2 topLeft)
+	{
+		Sprite2D s = new() { Centered = false, Position = topLeft, Visible = false };
+		AddChild(s);
+		return s;
 	}
 
 	private void UpdateMovement()
@@ -166,6 +192,8 @@ public partial class Player : CharacterBody2D
 			int s = (dpad.X != 0 && dpad.Y != 0) ? DiagonalSpeed : StraightSpeed;
 			speed = new Vector2I(dpad.X * s, dpad.Y * s);
 		}
+		if (_terrainSlowed && (Engine.GetPhysicsFrames() & 3) == 0)
+			speed = Vector2I.Zero;
 
 		// accumulate, then split into whole pixels + leftover fraction
 		_subpixel += speed;
@@ -436,6 +464,7 @@ public partial class Player : CharacterBody2D
 		UpdateButtonEdges();
 		UpdateBoots();
 		UpdateAir();
+		UpdateTerrain();
 		
 		if (IsGettingItem) { UpdateGetItem(); return; }
 		if (_spinCounter > 0) { UpdateSpin(); return; }
@@ -685,7 +714,7 @@ public partial class Player : CharacterBody2D
 				EndGetItem();
 				return;
 			}
-			if (TextBox.Instance.Open(_getItemKeys.Peek()))
+			if (TextBox.Instance.OpenKey(_getItemKeys.Peek()))
 			{
 				_getItemKeys.Dequeue();
 				_getItemBoxOpen = true;
@@ -723,6 +752,42 @@ public partial class Player : CharacterBody2D
 		_sprite.Frame = frame;
 		_sprite.Pause();
 		_sprite.FlipH = false;
+	}
+
+	private void UpdateTerrain()
+	{
+		// Like the original, ground physics only apply while Link is on the ground.
+		TerrainType terrain = TerrainType.Floor;
+		if (!InAir && TerrainMap.Instance != null)
+			terrain = TerrainMap.Instance.At(GlobalPosition + TerrainProbe);
+
+		if (DebugTerrain && terrain != _terrain)
+			GD.Print($"Terrain under Link: {_terrain} -> {terrain}");
+		_terrain = terrain;
+
+		// Both tall grass and shallow water are GROUND_STATUS_SLOW in the original.
+		_terrainSlowed = terrain is TerrainType.TallGrass or TerrainType.ShallowWater;
+
+		DPad dpad = ReadDpad();
+		if (dpad.Count > 0)
+			_steps = (_steps + 1) & 0xFF;
+		else if (BootsCharge == 0)
+			_steps = 7;
+		
+		ulong frame = Engine.GetPhysicsFrames();
+
+		_grassFx.Visible = terrain == TerrainType.TallGrass;
+		if (_grassFx.Visible && GrassFrames is { Length: >= 2 })
+			_grassFx.Texture = GrassFrames[(_steps >> 3) & 1];
+
+		_rippleFx.Visible = terrain == TerrainType.ShallowWater;
+		if (_rippleFx.Visible && RippleFrames is { Length: >= 2 })
+			_rippleFx.Texture = RippleFrames[(int)((frame >> 2) & 1)];
+
+		// Splash: every 16th frame while a direction is held (not during the got-item pose).
+		if (terrain == TerrainType.ShallowWater && dpad.Count > 0 && !IsGettingItem
+			&& (frame & 0x0F) == 0 && WadeSound != null)
+			PlayOneShot(WadeSound);
 	}
 
 	public AudioStreamPlayer PlayOneShot(AudioStream sound)

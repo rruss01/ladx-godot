@@ -259,7 +259,7 @@ public partial class TextBox : CanvasLayer
 		if (choices == choicesKey)
 			choices = null;
 
-		bool opened = Open(text, atBottom);
+		bool opened = Open(text, atBottom, choices);
 
 		if (opened && text == key)
 			GD.PushWarning($"TextBox: no translation for {key}.");

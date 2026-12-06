@@ -1,17 +1,13 @@
 using Godot;
 
-// Put this script on the ROOT node of every map scene (overworld, dungeon floor, house...).
-// It describes the map so the persistent systems (camera, collision, interactive tiles)
-// can configure themselves when MapManager loads it.
-//
-// Tile-based maps (houses, shops): set Min/Max Room to (0, 0) and leave the image-based
-// group empty. Put a physics layer on the map's own TileSet for walls.
+// Root node of every map scene
 public partial class MapInfo : Node2D
 {
 	// Unique name, e.g. "overworld" or "links_house". Permanent changes are saved per map id.
 	[Export] public string MapId { get; set; } = "";
 	[Export] public TileMapLayer Animated { get; set; }
 	[Export(PropertyHint.File, "*.json")] public string AnimatedTilesTable { get; set; } = "";
+	[Export(PropertyHint.File, "*.json")] public string TerrainTable { get; set; } = "";
 
 	// The rooms this map spans, as grid coordinates. A house or shop is one room: (0,0) to (0,0).
 	[Export] public Vector2I MinRoom { get; set; } = Vector2I.Zero;
