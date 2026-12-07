@@ -21,6 +21,7 @@ public partial class Player : CharacterBody2D
 	private SpritePalette _tunicPalette = SpritePalette.RedTunic;
 	private int _flashTicks;
 	private bool _showingHurt;
+	private void OnInventoryChanged() => SetTunic((int)Inventory.Instance.Tunic);
 
 	// --- Sword ---
 	private static readonly int[] SwordSwingSteps = [3, 3, 8]; // draw, swing start, swing middle
@@ -191,7 +192,12 @@ public partial class Player : CharacterBody2D
 		_swordBase = _sword.Offset;
 		_grassFx = MakeOverlay(GrassOverlayPos);
 		_rippleFx = MakeOverlay(RippleOverlayPos);
-
+		SetupPalette();
+		if (Inventory.Instance != null)
+		{
+			Inventory.Instance.CollectiblesChanged += OnInventoryChanged;
+			OnInventoryChanged();   // apply the saved tunic immediately
+		}
 		_entryPosition = GlobalPosition;
 		if (Scroller != null)
 			Scroller.RoomChanged += OnRoomChanged;
@@ -200,6 +206,8 @@ public partial class Player : CharacterBody2D
 	{
 		if (Scroller != null && IsInstanceValid(Scroller))
 			Scroller.RoomChanged -= OnRoomChanged;
+		if (Inventory.Instance != null)
+			Inventory.Instance.CollectiblesChanged -= OnInventoryChanged;
 	}
 
 	private void SetupPalette()
@@ -207,7 +215,6 @@ public partial class Player : CharacterBody2D
 		if (PaletteShader == null) return;
 		_paletteMat = new ShaderMaterial { Shader = PaletteShader };
 		_sprite.Material = _paletteMat;   // body
-		_sword.Material = _paletteMat;    // sword recolors with the body
 		RefreshPalette();
 	}
 
