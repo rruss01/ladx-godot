@@ -28,6 +28,9 @@ public partial class CollisionLoader : Node
 
 	// Taken from the current map by SetMap(); not set in the Inspector.
 	public Vector2I RoomSize { get; private set; } = new Vector2I(160, 128);
+	
+	public static CollisionLoader Instance { get; private set; }
+	public override void _EnterTree() => Instance = this;
 
 	private Image _mask;
 	private Vector2I _minRoom;
@@ -74,6 +77,37 @@ public partial class CollisionLoader : Node
 	{
 		BuildRoom(room);
 		EmitSignal(SignalName.RoomLoaded, room);
+	}
+	
+	public bool IsSolidAtWorld(Vector2 world) {
+		if (_mask == null)
+			return false;
+			
+		Vector2I room = new(
+			Mathf.FloorToInt(world.X / RoomSize.X),
+			Mathf.FloorToInt(world.Y / RoomSize.Y));
+		Vector2I rel = room - _minRoom;
+		Vector2I maskOrigin = new(rel.X * _maskPerRoom.X, rel.Y * _maskPerRoom.Y);
+		
+		if (rel.X < 0 || rel.Y < 0
+			|| maskOrigin.X >= _mask.GetWidth() || maskOrigin.Y >= _mask.GetHeight())
+			return false; // off the map
+			
+		Vector2I tiles = new(RoomSize.X / TileSize.X, RoomSize.Y / TileSize.Y);
+		int blockW = _maskPerRoom.X / tiles.X;
+		int blockH = _maskPerRoom.Y / tiles.Y;
+		
+		int tx = Mathf.FloorToInt((world.X - room.X * RoomSize.X) / TileSize.X);
+		int ty = Mathf.FloorToInt((world.Y - room.Y * RoomSize.Y) / TileSize.Y);
+		int white = 0;
+		for (int py = 0; py < blockH; py++)
+			for (int px = 0; px < blockW; px++)
+			{
+				Color c = _mask.GetPixel(maskOrigin.X + tx * blockW + px, maskOrigin.Y + ty * blockH + py);
+				if (c.A > 0.5f && (c.R + c.G + c.B) / 3f > 0.5f)
+					white++;
+			}
+		return (float)white / (blockW * blockH) >= SolidThreshold;
 	}
 
 	private void BuildRoom(Vector2I room)

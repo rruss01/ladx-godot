@@ -14,11 +14,14 @@
 [ext_resource type="Script" uid="uid://honpn3bhrqj4" path="res://items/objects/src/WandSprite.cs" id="6_g6k8r"]
 [ext_resource type="Texture2D" uid="uid://n3wcx4fjr7ax" path="res://assets/fx/terrain/shallow_ripple_0.png" id="7_knn7v"]
 [ext_resource type="Script" uid="uid://bwkt506kx88bi" path="res://items/SwordAudio.cs" id="7_yllr7"]
-[ext_resource type="Texture2D" uid="uid://dc01eqgmafryo" path="res://assets/fx/terrain/shallow_ripple_1.png" id="8_7pqkx"]
 [ext_resource type="AudioStream" uid="uid://bt4274cidynqw" path="res://audio/sfx/player/items/sword/sword_slash1.wav" id="8_kb6p2"]
+[ext_resource type="AudioStream" uid="uid://cex27crbsbxt0" path="res://audio/sfx/player/player_fall.wav" id="9_7pqkx"]
 [ext_resource type="AudioStream" uid="uid://d2du6dvsg35ve" path="res://audio/sfx/player/player_wade1.wav" id="9_uw77l"]
 [ext_resource type="AudioStream" uid="uid://dfrkuag33g7a" path="res://audio/sfx/player/items/sword/sword_slash2.wav" id="9_wodsf"]
 [ext_resource type="AudioStream" uid="uid://c4stre3n21m8k" path="res://audio/sfx/player/items/sword/sword_slash3.wav" id="10_32hag"]
+[ext_resource type="Texture2D" uid="uid://ck03xikwcd73e" path="res://assets/player/roy_fall.png" id="10_s7qer"]
+[ext_resource type="AudioStream" uid="uid://iko4jxvh0lfb" path="res://audio/sfx/player/player_wade2.wav" id="10_uw77l"]
+[ext_resource type="AudioStream" uid="uid://baxp36rpe8vwq" path="res://audio/sfx/player/player_throw.wav" id="11_rptt4"]
 [ext_resource type="AudioStream" uid="uid://ictk4oigbahq" path="res://audio/sfx/player/items/sword/sword_slash4.wav" id="11_tqiix"]
 [ext_resource type="AudioStream" uid="uid://p3bk8sy24irh" path="res://audio/sfx/player/items/sword/sword_charge.wav" id="12_e7oew"]
 [ext_resource type="AudioStream" uid="uid://b4830qxdie0ul" path="res://audio/sfx/player/items/sword/sword_spin.wav" id="13_c35mf"]
@@ -131,6 +134,26 @@ region = Rect2(0, 48, 16, 16)
 [sub_resource type="AtlasTexture" id="AtlasTexture_dx5ib"]
 atlas = ExtResource("2_yllr7")
 region = Rect2(16, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_teerl"]
+atlas = ExtResource("2_yllr7")
+region = Rect2(96, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ama2g"]
+atlas = ExtResource("2_yllr7")
+region = Rect2(112, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5ntu2"]
+atlas = ExtResource("10_s7qer")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0iv1a"]
+atlas = ExtResource("10_s7qer")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oevg7"]
+atlas = ExtResource("10_s7qer")
+region = Rect2(0, 16, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ycggl"]
 atlas = ExtResource("2_yllr7")
@@ -556,6 +579,31 @@ animations = [{
 }],
 "loop": 1,
 "name": &"carry-walk-up",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_teerl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ama2g")
+}],
+"loop": 1,
+"name": &"dive",
+"speed": 7.5
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5ntu2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0iv1a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oevg7")
+}],
+"loop": 1,
+"name": &"falling",
 "speed": 5.0
 }, {
 "frames": [{
@@ -1126,12 +1174,15 @@ BootsSound = ExtResource("2_kb6p2")
 BootsBumpSound = ExtResource("3_32hag")
 GotItemSound = ExtResource("4_e7oew")
 GrassFrames = Array[Texture2D]([ExtResource("5_s7qer"), ExtResource("6_g4c7l")])
-RippleFrames = Array[Texture2D]([ExtResource("7_knn7v"), ExtResource("8_7pqkx")])
+RippleFrame = ExtResource("7_knn7v")
 WadeSound = ExtResource("9_uw77l")
+FallSound = ExtResource("9_7pqkx")
+DrownSound = ExtResource("10_uw77l")
+LedgeHopSound = ExtResource("11_rptt4")
 
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1967307610]
 sprite_frames = SubResource("SpriteFrames_i3pqv")
-animation = &"get-item"
+animation = &"dive"
 
 [node name="Sword" type="AnimatedSprite2D" parent="." unique_id=1581256795]
 z_index = -1

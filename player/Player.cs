@@ -66,6 +66,7 @@ public partial class Player : CharacterBody2D
 	private Vector2 _spriteBase, _swordBase;
 	public bool InAir { get; private set; }
 	public float Height => _z / 16f;
+	[Export] public AudioStream LandSound { get; set; }
 
 	// --- Shovel ---
 	private int _shovelTicks;
@@ -126,16 +127,37 @@ public partial class Player : CharacterBody2D
 	// --- Terrain ---
 	[ExportGroup("Terrain")]
 	[Export] public Texture2D[] GrassFrames { get; set; }    // tall_grass_0, tall_grass_1
-	[Export] public Texture2D[] RippleFrames { get; set; }   // shallow_ripple_0, shallow_ripple_1
+	[Export] public Texture2D RippleFrame { get; set; }
 	[Export] public AudioStream WadeSound { get; set; }
 	[Export] public bool DebugTerrain { get; set; }
 	private static readonly Vector2 TerrainProbe = new(0, 4);
+	private static readonly Vector2[] LedgeProbes = [new(-4, 8), new(4, 8)];
 	private static readonly Vector2 GrassOverlayPos = new(-9, 0);
 	private static readonly Vector2 RippleOverlayPos = new(-8, 4);
 	private TerrainType _terrain = TerrainType.Floor;
 	private bool _terrainSlowed;
 	private int _steps = 7;   // the original's wConsecutiveStepsCount: +1 per tick with a direction held
 	private Sprite2D _grassFx, _rippleFx;
+
+	// --- Hazards ---
+	private enum Hazard { None, Falling, Drowning }
+	private Hazard _hazard = Hazard.None;
+	private int _hazardTicks;
+	private Vector2 _entryPosition; // wLinkMapEntryPosition
+
+	[ExportGroup("Hazards")]
+	[Export] public ScreenScroller Scroller { get; set; }
+	[Export] public AudioStream FallSound { get; set; } // player_fall.wav
+	[Export] public AudioStream DrownSound { get; set; }
+	[Export] public AudioStream LedgeHopSound { get; set; }
+
+	private bool _ledgeHop;
+	public bool IsLedgeHopping => _ledgeHop && InAir;
+	public bool IsInHazard => _hazard != Hazard.None;
+
+	// pits
+	private const int PitMaxSlipping = 24;
+	private int _pitTicks;
 
 	// dpad struct to handle movement
 	private readonly record struct DPad(bool Right, bool Left, bool Up, bool Down)
@@ -162,9 +184,32 @@ public partial class Player : CharacterBody2D
 		_grassFx = MakeOverlay(GrassOverlayPos);
 		_rippleFx = MakeOverlay(RippleOverlayPos);
 
-		if (GrassFrames == null || GrassFrames.Length < 2 || RippleFrames == null || RippleFrames.Length < 2)
-			GD.PushWarning("Player: assign two textures each to Grass Frames and Ripple Frames.");
+		_entryPosition = GlobalPosition;
+		if (Scroller != null)
+			Scroller.RoomChanged += OnRoomChanged;
 	}
+	public override void _ExitTree()
+	{
+		if (Scroller != null && IsInstanceValid(Scroller))
+			Scroller.RoomChanged -= OnRoomChanged;
+	}
+
+	private void Respawn(int damage) {
+		GlobalPosition = _entryPosition;
+		_subpixel = new Vector2I(0, 8); 
+		_sprite.Visible = true;
+		_sprite.Scale = Vector2.One;
+		_hazard = Hazard.None;
+		_hazardTicks = 0;
+		_pitTicks = 0;
+
+		if (damage > 0)
+			Inventory.Instance.TakeDamage(damage);
+
+		// TODO: invincible for 64 ticks.
+	}
+
+	private void OnRoomChanged(Vector2I room) => _entryPosition = GlobalPosition;
 
 	private Sprite2D MakeOverlay(Vector2 topLeft)
 	{
@@ -192,8 +237,23 @@ public partial class Player : CharacterBody2D
 			int s = (dpad.X != 0 && dpad.Y != 0) ? DiagonalSpeed : StraightSpeed;
 			speed = new Vector2I(dpad.X * s, dpad.Y * s);
 		}
+		
+		if (_ledgeHop) {
+			if (InAir)
+				speed = Vector2I.Zero;
+			else 
+				_ledgeHop = false;
+		}
+		
 		if (_terrainSlowed && (Engine.GetPhysicsFrames() & 3) == 0)
 			speed = Vector2I.Zero;
+
+		if (_terrain == TerrainType.Pit)
+		{
+			ulong slipMask = _pitTicks >= PitMaxSlipping ? 7UL : 1UL;
+			if ((Engine.GetPhysicsFrames() & slipMask) != 0)
+				speed = Vector2I.Zero;
+		}
 
 		// accumulate, then split into whole pixels + leftover fraction
 		_subpixel += speed;
@@ -279,7 +339,7 @@ public partial class Player : CharacterBody2D
 	
 	private bool ShowJumpPose() {
 		string animation = "jump-" + FacingDirection();
-		if (SwordOut) // i think this is how the game does it
+		if (SwordOut || IsBouncing) // i think this is how the game does it
 			return false;
 
 		// The original steps to the next jump frame every 8 ticks and holds the last one.
@@ -333,8 +393,8 @@ public partial class Player : CharacterBody2D
 		_bootsHeld = false;
 		
 		if ((BootsCharge > 0 || IsDashing) && !InAir && (Engine.GetPhysicsFrames() & 7) == 0) {
-			PlayOneShot(BootsSound);
-			// TODO: Dust fx
+			PlayOneShot(_terrain == TerrainType.ShallowWater ? WadeSound : BootsSound);
+			// TODO: Dust/splash fx
 		}
 	}
 
@@ -392,9 +452,18 @@ public partial class Player : CharacterBody2D
 		if (_z <= 0) {
 			_z = 0;
 			InAir = false;
+			
+			bool wasBouncing = IsBouncing;
 			IsBouncing = false;
-		}
 		
+			if (!wasBouncing)
+				PlayOneShot(LandSound);
+		}
+		ApplyAirLift();
+	}
+
+	private void ApplyAirLift()
+	{
 		Vector2 lift = new Vector2(0, -Mathf.Round(_z / 16f));
 		_sprite.Offset = _spriteBase + lift;
 		_sword.Offset = _swordBase + lift;
@@ -465,6 +534,7 @@ public partial class Player : CharacterBody2D
 		UpdateBoots();
 		UpdateAir();
 		UpdateTerrain();
+		if (UpdateHazards()) return;
 		
 		if (IsGettingItem) { UpdateGetItem(); return; }
 		if (_spinCounter > 0) { UpdateSpin(); return; }
@@ -781,13 +851,185 @@ public partial class Player : CharacterBody2D
 			_grassFx.Texture = GrassFrames[(_steps >> 3) & 1];
 
 		_rippleFx.Visible = terrain == TerrainType.ShallowWater;
-		if (_rippleFx.Visible && RippleFrames is { Length: >= 2 })
-			_rippleFx.Texture = RippleFrames[(int)((frame >> 2) & 1)];
+		if (_rippleFx.Visible)
+			_rippleFx.Texture = RippleFrame;
+			
+		float rippleShift = _facing.X switch
+		{
+			< 0 => 1,    // facing left  -> ripple 1 px right
+			> 0 => -1,   // facing right -> ripple 1 px left
+			_ => 0       // facing up/down -> no shift
+		};
+		_rippleFx.Position = RippleOverlayPos + new Vector2(rippleShift, 0);
 
 		// Splash: every 16th frame while a direction is held (not during the got-item pose).
 		if (terrain == TerrainType.ShallowWater && dpad.Count > 0 && !IsGettingItem
 			&& (frame & 0x0F) == 0 && WadeSound != null)
 			PlayOneShot(WadeSound);
+	}
+
+	private bool UpdateHazards()
+	{
+		switch (_hazard)
+		{
+			case Hazard.Falling:  UpdateFalling();  return true;
+			case Hazard.Drowning: UpdateDrowning(); return true;
+		}
+
+		if (_terrain == TerrainType.Pit)
+			UpdatePit();
+		else
+			_pitTicks = 0;
+
+		if (_hazard == Hazard.None && _terrain == TerrainType.DeepWater)
+			StartDrowning();
+
+		if (_hazard == Hazard.None)
+			TryLedgeHop(ReadDpad());
+
+		return _hazard != Hazard.None;
+	}
+
+	private bool TryLedgeHop(DPad dpad)
+	{
+		if (InAir || dpad.Y <= 0 || TerrainMap.Instance == null)
+			return false;
+
+		foreach (Vector2 offset in LedgeProbes)
+		{
+			Vector2 p = GlobalPosition + offset;
+			if (TerrainMap.Instance.At(p) != TerrainType.Ledge)
+				continue;
+			
+			if ((Mathf.FloorToInt(p.Y) & 15) < 8)
+				continue;
+			
+			StartLedgeHop();
+			return true;
+		}
+		return false;
+	}
+
+	private void StartLedgeHop()
+	{
+		_ledgeHop = true;
+		ResetBoots();
+
+		Vector2 start = new(Mathf.Floor(GlobalPosition.X / 16f) * 16 + 8, GlobalPosition.Y);
+
+		int drop = 16;
+		while (drop < 64 && !BodyFreeAt(start + new Vector2(0, drop)))
+			drop += 8;
+
+		GlobalPosition = start + new Vector2(0, drop);
+		_subpixel = new Vector2I(0, 8);
+		InAir = true;
+		_z = drop * 16;   // _z is in 1/16 px
+		_vz = 0;
+		_airTicks = 0;
+		ApplyAirLift();   // don't wait for UpdateAir, or the sprite pops for one tick
+
+		PlayOneShot(LedgeHopSound);
+	}
+
+	private bool BodyFreeAt(Vector2 pos)
+	{
+		Vector2 c = pos + BodyCenter;
+		Vector2 h = BodyHalf - new Vector2(0.5f, 0.5f);
+		var loader = CollisionLoader.Instance;
+		bool Solid(Vector2 p) => loader != null ? loader.IsSolidAtWorld(p) : IsSolidAt(p);
+	
+		return !Solid(c + new Vector2(-h.X, -h.Y)) && !Solid(c + new Vector2(h.X, -h.Y))
+			&& !Solid(c + new Vector2(-h.X,  h.Y)) && !Solid(c + new Vector2(h.X,  h.Y));
+	}
+
+	private void StartDrowning()
+	{
+		// TODO: swim
+		if (Inventory.Instance.HasFlippers)
+			return;
+
+		ResetBoots();
+		EndSwordHold();
+		GlobalPosition += new Vector2(0, 2);   // the original nudges him down 2 px as he goes in
+		_hazard = Hazard.Drowning;
+		_hazardTicks = 0;
+	}
+
+	private void UpdateDrowning()
+	{
+		_hazardTicks++;   // the original counts 80 down to 0; counting up from 0 is the same thing
+
+		if (_hazardTicks >= 80)
+		{
+			Respawn(0);   // plain deep water doesn't cost any health
+			return;
+		}
+
+		if (_hazardTicks == 16)
+			PlayOneShot(DrownSound);
+
+		if (_hazardTicks > 32)
+		{
+			_sprite.Visible = false;
+			return;
+		}
+
+		int frame = _hazardTicks <= 16 ? 0 : 1;
+		ShowFrame("swim-down", frame);
+	}
+
+	private void UpdatePit()
+	{
+		_pitTicks++;
+
+		if ((Engine.GetPhysicsFrames() & 3) != 0)
+			return;
+
+		Vector2 probe = GlobalPosition + TerrainProbe;
+		Vector2 center = new(
+			Mathf.FloorToInt(probe.X / 16f) * 16 + 8,
+			Mathf.FloorToInt(probe.Y / 16f) * 16 + 8);
+
+		Vector2 offset = GlobalPosition - center;
+		GlobalPosition += new Vector2(offset.X >= 0 ? -1 : 1, offset.Y > 0 ? -1 : 1);
+
+		offset = GlobalPosition - center;
+		if (offset.X >= -2 && offset.X <= 1 && offset.Y >= -2 && offset.Y <= 1)
+		{
+			GlobalPosition += new Vector2(0, 3);
+			StartFalling();
+		}
+	}
+
+	private void StartFalling()
+	{
+		ResetBoots();
+		EndSwordHold();
+		_hazard = Hazard.Falling;
+		_hazardTicks = 0;
+		PlayOneShot(FallSound);
+	}
+
+	private void UpdateFalling()
+	{
+		_hazardTicks++;
+
+		int slot = _hazardTicks >> 4;
+
+		if (slot >= 6)
+		{
+			Respawn(1);
+			return;
+		}
+
+		if (slot >= 4)
+		{
+			_sprite.Visible = false;
+			return;
+		}
+
+		ShowFrame("falling", Mathf.Min(slot, 2));
 	}
 
 	public AudioStreamPlayer PlayOneShot(AudioStream sound)

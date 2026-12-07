@@ -52,8 +52,8 @@ public partial class ScreenScroller : Camera2D
 
 	public void Shake(int ticks, bool vertical)
 	{
-    	_shakeTicks = ticks;
-    	_shakeVertical = vertical;
+		_shakeTicks = ticks;
+		_shakeVertical = vertical;
 	}
 
 	private void UpdateShake()
@@ -132,7 +132,8 @@ public partial class ScreenScroller : Camera2D
 			return;
 		}
 		
-		bool bouncing = Target is Player p && (p.IsBouncing || p.InAir);
+		bool hopping = Target is Player h && h.IsLedgeHopping;
+		bool bouncing = Target is Player p && (p.IsBouncing || p.InAir) && !hopping;
 		if (bouncing || (Warps != null && Warps.IsInWarp(Target.GlobalPosition, TargetHalfSize)))
 		{
 			HoldInsideRoom();

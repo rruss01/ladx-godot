@@ -12,29 +12,50 @@ public partial class WarpTrigger : Area2D
 	[Export] public Vector2I DestinationRoom { get; set; } = Vector2I.Zero;
 	[Export] public Vector2I DestinationScreenPosition { get; set; } = new Vector2I(80, 64);
 
-	// Optional. Empty = MapManager.DefaultWarpSound; Silent = no sound at all.
 	[Export] public AudioStream Sound { get; set; }
 	[Export] public bool Silent { get; set; } = false;
 
 	public bool PlayerInside { get; private set; }
 
+	private Player _player;
+	private bool _fired;   // so a trigger can only fire once per visit
+	
 	public override void _Ready()
 	{
 		Visible = false;
 		BodyEntered += OnBodyEntered;
 		BodyExited += OnBodyExited;
 	}
-
+	
 	private void OnBodyEntered(Node2D body)
 	{
-		if (body is Player) {
-			PlayerInside = true;
-			MapManager.Instance.GoTo(DestinationMap, DestinationRoom, DestinationScreenPosition, Sound, Silent);
-		}
+		if (body is not Player player)
+			return;
+	
+		PlayerInside = true;
+		_player = player;
+		TryFire();   // fires right away if he walked in; waits if he arrived in the air
 	}
 	
-	private void OnBodyExited(Node2D body) {
-		if (body is Player)
-			PlayerInside = false;
+	private void OnBodyExited(Node2D body)
+	{
+		if (body is not Player)
+			return;
+	
+		PlayerInside = false;
+		_player = null;
+		_fired = false;   // re-arm for the next time he walks in
+	}
+	
+	// BodyEntered only fires once, so if Link arrived in the air we have to keep asking until he lands.
+	public override void _PhysicsProcess(double delta) => TryFire();
+	
+	private void TryFire()
+	{
+		if (!PlayerInside || _fired || _player == null || _player.InAir)
+			return;
+	
+		_fired = true;
+		MapManager.Instance.GoTo(DestinationMap, DestinationRoom, DestinationScreenPosition, Sound, Silent);
 	}
 }
