@@ -293,7 +293,7 @@ public partial class Player : CharacterBody2D
 				_ledgeHop = false;
 		}
 		
-		if (_terrainSlowed && (Engine.GetPhysicsFrames() & 3) == 0)
+		if ((_terrainSlowed || IsShielding) && (Engine.GetPhysicsFrames() & 3) == 0)
 			speed = Vector2I.Zero;
 
 		if (_terrain == TerrainType.Pit)
