@@ -263,7 +263,7 @@ public partial class Inventory : Node
 		// Item upgrade?
 		if (item.Replaces != null) 
 		{
-    		for (int b = 0; b < _equipped.Length; b++)
+			for (int b = 0; b < _equipped.Length; b++)
 				if (_equipped[b] == item.Replaces)
 				{
 					_equipped[b] = item;
@@ -277,7 +277,7 @@ public partial class Inventory : Node
 					_slots[i] = item;
 					EmitSignal(SignalName.SlotChanged, i, item);
 					return true;
-        		}
+				}
 		}
 		// Equip to B or A if empty
 		for (int b = 0; b < _equipped.Length; b++) {

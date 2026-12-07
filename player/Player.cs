@@ -14,6 +14,14 @@ public partial class Player : CharacterBody2D
 	public void LockMovement() => _canMove = false;
 	private AnimatedSprite2D _sprite;
 
+	// --- Palettes ---
+	[Export] public Shader PaletteShader { get; set; }
+	public int HurtFlashPeriod = 4;
+	private ShaderMaterial _paletteMat;
+	private SpritePalette _tunicPalette = SpritePalette.RedTunic;
+	private int _flashTicks;
+	private bool _showingHurt;
+
 	// --- Sword ---
 	private static readonly int[] SwordSwingSteps = [3, 3, 8]; // draw, swing start, swing middle
 	private const int SwordSwingFrames = 14; // sum of SwordSwingSteps
@@ -194,6 +202,39 @@ public partial class Player : CharacterBody2D
 			Scroller.RoomChanged -= OnRoomChanged;
 	}
 
+	private void SetupPalette()
+	{
+		if (PaletteShader == null) return;
+		_paletteMat = new ShaderMaterial { Shader = PaletteShader };
+		_sprite.Material = _paletteMat;   // body
+		_sword.Material = _paletteMat;    // sword recolors with the body
+		RefreshPalette();
+	}
+
+	public void SetTunic(int tunicType)
+	{
+		_tunicPalette = SpritePalette.ForTunic(tunicType);
+		RefreshPalette();
+	}
+
+	public void StartHurtFlash(int ticks) => _flashTicks = ticks;
+
+	private void RefreshPalette()
+	{
+		if (_paletteMat == null) return;
+		(_showingHurt ? SpritePalette.Hurt : _tunicPalette).Apply(_paletteMat);
+	}
+
+	private void UpdatePaletteFlash()
+	{
+		bool wantHurt = _flashTicks > 0 && ((_flashTicks / HurtFlashPeriod) & 1) == 0;
+		if (_flashTicks > 0) _flashTicks--;
+
+		if (wantHurt == _showingHurt) return;   // only touch the material on change
+		_showingHurt = wantHurt;
+		RefreshPalette();
+	}
+
 	private void Respawn(int damage) {
 		GlobalPosition = _entryPosition;
 		_subpixel = new Vector2I(0, 8); 
@@ -206,7 +247,7 @@ public partial class Player : CharacterBody2D
 		if (damage > 0)
 			Inventory.Instance.TakeDamage(damage);
 
-		// TODO: invincible for 64 ticks.
+		StartHurtFlash(64);
 	}
 
 	private void OnRoomChanged(Vector2I room) => _entryPosition = GlobalPosition;
@@ -531,6 +572,7 @@ public partial class Player : CharacterBody2D
 		IsShielding = false;
 		_canMove = true;
 		UpdateButtonEdges();
+		UpdatePaletteFlash();
 		UpdateBoots();
 		UpdateAir();
 		UpdateTerrain();

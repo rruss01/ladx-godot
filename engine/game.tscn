@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://20rjv10got0b" path="res://player/player.tscn" id="3_kavxk"]
 [ext_resource type="Script" uid="uid://dah5f1vnf3lhy" path="res://engine/ScreenScroller.cs" id="4_e35ml"]
 [ext_resource type="AudioStream" uid="uid://bspg7a612nblr" path="res://audio/sfx/player/player_run.wav" id="4_ge6t4"]
+[ext_resource type="Shader" uid="uid://il72mqa4jqiu" path="res://shaders/palette_swap.gdshader" id="4_o8vf0"]
 [ext_resource type="Script" uid="uid://dw7pfqatjxexr" path="res://engine/CollisionLoader.cs" id="5_kefuq"]
 [ext_resource type="Script" uid="uid://cs7m75wf7gqab" path="res://engine/InteractiveTiles.cs" id="6_ukri2"]
 [ext_resource type="Texture2D" uid="uid://h1y2esslh1fy" path="res://assets/fx/leaf.png" id="7_2p33s"]
@@ -237,6 +238,7 @@ collision_visibility_mode = 2
 [node name="Player" parent="." unique_id=1190535338 node_paths=PackedStringArray("Scroller") instance=ExtResource("3_kavxk")]
 position = Vector2(90, 91)
 motion_mode = 1
+PaletteShader = ExtResource("4_o8vf0")
 LandSound = ExtResource("4_ge6t4")
 Scroller = NodePath("../ScreenScroller")
 
