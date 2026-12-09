@@ -1,0 +1,1199 @@
+[gd_scene format=4 uid="uid://clu68nwdk2urj"]
+
+[ext_resource type="Script" uid="uid://csx03j8hjp546" path="res://maps/MapInfo.cs" id="1_8y5ka"]
+[ext_resource type="Texture2D" uid="uid://cf71ousgjjl1t" path="res://assets/maps/collision/caves_interiors_collision.png" id="2_3b4h2"]
+[ext_resource type="Texture2D" uid="uid://rvx617glgyi8" path="res://assets/maps/tiles/caves_tile_ids.png" id="3_yvb54"]
+[ext_resource type="Script" uid="uid://b02tqobym0hxl" path="res://engine/music/MusicRegionEntry.cs" id="4_yjty2"]
+[ext_resource type="Script" uid="uid://i35eoecuq4p4" path="res://engine/music/MusicRegions.cs" id="5_l5hho"]
+[ext_resource type="Script" uid="uid://xmkhe5u77mt4" path="res://engine/WarpData.cs" id="6_jk0sv"]
+[ext_resource type="Texture2D" uid="uid://by2jvwi0xh2a2" path="res://assets/maps/caves_interiors.png" id="7_y4rqg"]
+[ext_resource type="TileSet" uid="uid://c0o8ao4fyy724" path="res://maps/candles.tres" id="8_yudbe"]
+[ext_resource type="Texture2D" uid="uid://b30007ocs47n3" path="res://assets/maps/tiles/caves-atlas.png" id="9_qhkvd"]
+
+[sub_resource type="Resource" id="Resource_qkgmc"]
+script = ExtResource("4_yjty2")
+Letter = "C"
+Track = 8
+metadata/_custom_type_script = "uid://b02tqobym0hxl"
+
+[sub_resource type="Resource" id="Resource_ko3c3"]
+script = ExtResource("4_yjty2")
+Letter = "F"
+Track = 21
+metadata/_custom_type_script = "uid://b02tqobym0hxl"
+
+[sub_resource type="Resource" id="Resource_ao5y2"]
+script = ExtResource("5_l5hho")
+Default = 8
+Grid = "CCCCCCCCC
+CCCCCCCCC
+CCCCCCCCC
+CCCCCCCCC
+CCCCCCCCC
+CCCCCCCCC
+CCCCCCFCC
+CCCCCCCCC
+CCCCCCCCC
+CCCCCCCCC
+CCCFCCCFC"
+Legend = Array[ExtResource("4_yjty2")]([SubResource("Resource_qkgmc"), SubResource("Resource_ko3c3")])
+metadata/_custom_type_script = "uid://i35eoecuq4p4"
+
+[sub_resource type="Resource" id="Exit_cave_b_b6_0"]
+script = ExtResource("6_jk0sv")
+Area = Rect2i(64, 112, 32, 16)
+DestinationMap = "res://maps/overworld.tscn"
+DestinationRoom = Vector2i(7, 1)
+DestinationScreenPosition = Vector2i(56, 50)
+metadata/_custom_type_script = "uid://xmkhe5u77mt4"
+
+[sub_resource type="Resource" id="Exit_cave_b_b7_to_B8_1"]
+script = ExtResource("6_jk0sv")
+Room = Vector2i(1, 0)
+Area = Rect2i(112, 48, 16, 16)
+DestinationMap = "res://maps/caves_interiors.tscn"
+DestinationRoom = Vector2i(2, 0)
+DestinationScreenPosition = Vector2i(56, 66)
+metadata/_custom_type_script = "uid://xmkhe5u77mt4"
+
+[sub_resource type="Resource" id="Exit_cave_b_b8_to_B7_2"]
+script = ExtResource("6_jk0sv")
+Room = Vector2i(2, 0)
+Area = Rect2i(48, 48, 16, 16)
+DestinationMap = "res://maps/caves_interiors.tscn"
+DestinationRoom = Vector2i(1, 0)
+DestinationScreenPosition = Vector2i(120, 66)
+metadata/_custom_type_script = "uid://xmkhe5u77mt4"
+
+[sub_resource type="Resource" id="Exit_cave_b_b9_to_BA_3"]
+script = ExtResource("6_jk0sv")
+Room = Vector2i(3, 0)
+Area = Rect2i(96, 64, 16, 16)
+DestinationMap = "res://maps/caves_interiors.tscn"
+DestinationRoom = Vector2i(2, 2)
+DestinationScreenPosition = Vector2i(136, 66)
+metadata/_custom_type_script = "uid://xmkhe5u77mt4"
+
+[sub_resource type="Resource" id="Exit_cave_b_85_to_84_4"]
+script = ExtResource("6_jk0sv")
+Room = Vector2i(4, 0)
+Area = Rect2i(64, 48, 16, 16)
+DestinationMap = "res://maps/caves_interiors.tscn"
+DestinationRoom = Vector2i(4, 3)
+DestinationScreenPosition = Vector2i(72, 112)
+metadata/_custom_type_script = "uid://xmkhe5u77mt4"
+
+[sub_resource type="Resource" id="Exit_cave_b_f3_to_F1_6"]
+script = ExtResource("6_jk0sv")
+Room = Vector2i(7, 0)
+Area = Rect2i(80, 32, 16, 16)
+DestinationMap = "res://maps/caves_interiors.tscn"
+DestinationRoom = Vector2i(6, 1)
+DestinationScreenPosition = Vector2i(56, 48)
+metadata/_custom_type_script = "uid://xmkhe5u77mt4"
+
+[sub_resource type="Resource" id="Exit_cave_b_ed_to_EC_7"]
+script = ExtResource("6_jk0sv")
+Room = Vector2i(0, 1)
+Area = Rect2i(64, 48, 16, 16)
+DestinationMap = "res://maps/caves_interiors.tscn"
+DestinationRoom = Vector2i(4, 1)
+DestinationScreenPosition = Vector2i(104, 48)
+metadata/_custom_type_script = "uid://xmkhe5u77mt4"
+
+[sub_resource type="Resource" id="Exit_cave_b_ee_8"]
+script = ExtResource("6_jk0sv")
+Room = Vector2i(1, 1)
+Area = Rect2i(112, 32, 16, 16)
+DestinationMap = "res://maps/overworld.tscn"
+DestinationRoom = Vector2i(7, 0)
+DestinationScreenPosition = Vector2i(56, 80)
+metadata/_custom_type_script = "uid://xmkhe5u77mt4"
+
+[sub_resource type="Resource" id="Exit_cave_b_ea_9"]
+script = ExtResource("6_jk0sv")
+Room = Vector2i(2, 1)
+Area = Rect2i(64, 112, 32, 16)
+DestinationMap = "res://maps/overworld.tscn"
+DestinationRoom = Vector2i(5, 1)
+DestinationScreenPosition = Vector2i(136, 64)
+metadata/_custom_type_script = "uid://xmkhe5u77mt4"
+
+[sub_resource type="Resource" id="Exit_cave_b_ec_to_ED_10"]
+script = ExtResource("6_jk0sv")
+Room = Vector2i(4, 1)
+Area = Rect2i(96, 32, 16, 16)
+DestinationMap = "res://maps/caves_interiors.tscn"
+DestinationRoom = Vector2i(0, 1)
+DestinationScreenPosition = Vector2i(72, 64)
+metadata/_custom_type_script = "uid://xmkhe5u77mt4"
+
+[sub_resource type="Resource" id="Exit_cave_b_87_11"]
+script = ExtResource("6_jk0sv")
+Room = Vector2i(5, 1)
+Area = Rect2i(80, 112, 32, 16)
+DestinationMap = "res://maps/overworld.tscn"
+DestinationRoom = Vector2i(15, 1)
+DestinationScreenPosition = Vector2i(88, 64)
+metadata/_custom_type_script = "uid://xmkhe5u77mt4"
+
+[sub_resource type="Resource" id="Exit_cave_b_f1_to_F3_12"]
+script = ExtResource("6_jk0sv")
+Room = Vector2i(6, 1)
+Area = Rect2i(48, 32, 16, 16)
+DestinationMap = "res://maps/caves_interiors.tscn"
+DestinationRoom = Vector2i(7, 0)
+DestinationScreenPosition = Vector2i(88, 64)
+metadata/_custom_type_script = "uid://xmkhe5u77mt4"
+
+[sub_resource type="Resource" id="Exit_cave_b_f2_13"]
+script = ExtResource("6_jk0sv")
+Room = Vector2i(7, 1)
+Area = Rect2i(64, 112, 32, 16)
+DestinationMap = "res://maps/overworld.tscn"
+DestinationRoom = Vector2i(13, 0)
+DestinationScreenPosition = Vector2i(24, 112)
+metadata/_custom_type_script = "uid://xmkhe5u77mt4"
+
+[sub_resource type="Resource" id="Exit_cave_c_f4_14"]
+script = ExtResource("6_jk0sv")
+Room = Vector2i(8, 1)
+Area = Rect2i(48, 112, 32, 16)
+DestinationMap = "res://maps/overworld.tscn"
+DestinationRoom = Vector2i(6, 8)
+DestinationScreenPosition = Vector2i(24, 64)
+metadata/_custom_type_script = "uid://xmkhe5u77mt4"
+
+[sub_resource type="Resource" id="Exit_cave_b_fe_15"]
+script = ExtResource("6_jk0sv")
+Room = Vector2i(0, 2)
+Area = Rect2i(64, 112, 32, 16)
+DestinationMap = "res://maps/overworld.tscn"
+DestinationRoom = Vector2i(3, 14)
+DestinationScreenPosition = Vector2i(72, 48)
+metadata/_custom_type_script = "uid://xmkhe5u77mt4"
+
+[sub_resource type="Resource" id="Exit_cave_b_ba_to_B9_16"]
+script = ExtResource("6_jk0sv")
+Room = Vector2i(2, 2)
+Area = Rect2i(128, 48, 16, 16)
+DestinationMap = "res://maps/caves_interiors.tscn"
+DestinationRoom = Vector2i(3, 0)
+DestinationScreenPosition = Vector2i(104, 82)
+metadata/_custom_type_script = "uid://xmkhe5u77mt4"
+
+[sub_resource type="Resource" id="Exit_cave_b_bb_17"]
+script = ExtResource("6_jk0sv")
+Room = Vector2i(3, 2)
+Area = Rect2i(64, 112, 32, 16)
+DestinationMap = "res://maps/overworld.tscn"
+DestinationRoom = Vector2i(8, 1)
+DestinationScreenPosition = Vector2i(104, 18)
+metadata/_custom_type_script = "uid://xmkhe5u77mt4"
+
+[sub_resource type="Resource" id="Exit_cave_b_bc_18"]
+script = ExtResource("6_jk0sv")
+Room = Vector2i(4, 2)
+Area = Rect2i(32, 112, 32, 16)
+DestinationMap = "res://maps/overworld.tscn"
+DestinationRoom = Vector2i(8, 1)
+DestinationScreenPosition = Vector2i(136, 18)
+metadata/_custom_type_script = "uid://xmkhe5u77mt4"
+
+[sub_resource type="Resource" id="Exit_cave_b_8d_to_9A_19"]
+script = ExtResource("6_jk0sv")
+Room = Vector2i(5, 2)
+Area = Rect2i(64, 80, 16, 16)
+DestinationMap = "res://maps/caves_interiors.tscn"
+DestinationRoom = Vector2i(5, 4)
+DestinationScreenPosition = Vector2i(56, 64)
+metadata/_custom_type_script = "uid://xmkhe5u77mt4"
+
+[sub_resource type="Resource" id="Exit_cave_b_f9_20"]
+script = ExtResource("6_jk0sv")
+Room = Vector2i(6, 2)
+Area = Rect2i(16, 112, 32, 16)
+DestinationMap = "res://maps/overworld.tscn"
+DestinationRoom = Vector2i(13, 1)
+DestinationScreenPosition = Vector2i(24, 48)
+metadata/_custom_type_script = "uid://xmkhe5u77mt4"
+
+[sub_resource type="Resource" id="Exit_cave_b_fa_21"]
+script = ExtResource("6_jk0sv")
+Room = Vector2i(7, 2)
+Area = Rect2i(96, 112, 32, 16)
+DestinationMap = "res://maps/overworld.tscn"
+DestinationRoom = Vector2i(13, 1)
+DestinationScreenPosition = Vector2i(120, 80)
+metadata/_custom_type_script = "uid://xmkhe5u77mt4"
+
+[sub_resource type="Resource" id="Exit_cave_b_80_22"]
+script = ExtResource("6_jk0sv")
+Room = Vector2i(0, 3)
+Area = Rect2i(16, 112, 32, 16)
+DestinationMap = "res://maps/overworld.tscn"
+DestinationRoom = Vector2i(14, 1)
+DestinationScreenPosition = Vector2i(56, 16)
+metadata/_custom_type_script = "uid://xmkhe5u77mt4"
+
+[sub_resource type="Resource" id="Exit_cave_b_82_23"]
+script = ExtResource("6_jk0sv")
+Room = Vector2i(2, 3)
+Area = Rect2i(96, 112, 32, 16)
+DestinationMap = "res://maps/overworld.tscn"
+DestinationRoom = Vector2i(15, 1)
+DestinationScreenPosition = Vector2i(40, 16)
+metadata/_custom_type_script = "uid://xmkhe5u77mt4"
+
+[sub_resource type="Resource" id="Exit_cave_b_83_24"]
+script = ExtResource("6_jk0sv")
+Room = Vector2i(3, 3)
+Area = Rect2i(112, 112, 32, 16)
+DestinationMap = "res://maps/overworld.tscn"
+DestinationRoom = Vector2i(14, 1)
+DestinationScreenPosition = Vector2i(120, 16)
+metadata/_custom_type_script = "uid://xmkhe5u77mt4"
+
+[sub_resource type="Resource" id="Exit_cave_b_84_to_85_25"]
+script = ExtResource("6_jk0sv")
+Room = Vector2i(4, 3)
+Area = Rect2i(64, 96, 16, 16)
+DestinationMap = "res://maps/caves_interiors.tscn"
+DestinationRoom = Vector2i(4, 0)
+DestinationScreenPosition = Vector2i(72, 64)
+metadata/_custom_type_script = "uid://xmkhe5u77mt4"
+
+[sub_resource type="Resource" id="Exit_cave_b_8c_26"]
+script = ExtResource("6_jk0sv")
+Room = Vector2i(5, 3)
+Area = Rect2i(80, 112, 32, 16)
+DestinationMap = "res://maps/overworld.tscn"
+DestinationRoom = Vector2i(15, 1)
+DestinationScreenPosition = Vector2i(120, 16)
+metadata/_custom_type_script = "uid://xmkhe5u77mt4"
+
+[sub_resource type="Resource" id="Exit_cave_b_88_to_8A_27"]
+script = ExtResource("6_jk0sv")
+Room = Vector2i(6, 3)
+Area = Rect2i(96, 48, 16, 16)
+DestinationMap = "res://maps/caves_interiors.tscn"
+DestinationRoom = Vector2i(7, 3)
+DestinationScreenPosition = Vector2i(104, 96)
+metadata/_custom_type_script = "uid://xmkhe5u77mt4"
+
+[sub_resource type="Resource" id="Exit_cave_b_8a_to_88_28"]
+script = ExtResource("6_jk0sv")
+Room = Vector2i(7, 3)
+Area = Rect2i(96, 80, 16, 16)
+DestinationMap = "res://maps/caves_interiors.tscn"
+DestinationRoom = Vector2i(6, 3)
+DestinationScreenPosition = Vector2i(104, 64)
+metadata/_custom_type_script = "uid://xmkhe5u77mt4"
+
+[sub_resource type="Resource" id="Exit_cave_water_f4_29"]
+script = ExtResource("6_jk0sv")
+Room = Vector2i(8, 3)
+Area = Rect2i(80, 96, 16, 16)
+DestinationMap = "res://maps/overworld.tscn"
+DestinationRoom = Vector2i(2, 9)
+DestinationScreenPosition = Vector2i(88, 82)
+metadata/_custom_type_script = "uid://xmkhe5u77mt4"
+
+[sub_resource type="Resource" id="Exit_cave_b_90_to_96_30"]
+script = ExtResource("6_jk0sv")
+Room = Vector2i(0, 4)
+Area = Rect2i(80, 64, 16, 16)
+DestinationMap = "res://maps/caves_interiors.tscn"
+DestinationRoom = Vector2i(4, 5)
+DestinationScreenPosition = Vector2i(40, 32)
+metadata/_custom_type_script = "uid://xmkhe5u77mt4"
+
+[sub_resource type="Resource" id="Exit_cave_b_92_31"]
+script = ExtResource("6_jk0sv")
+Room = Vector2i(2, 4)
+Area = Rect2i(32, 112, 32, 16)
+DestinationMap = "res://maps/overworld.tscn"
+DestinationRoom = Vector2i(8, 11)
+DestinationScreenPosition = Vector2i(120, 96)
+metadata/_custom_type_script = "uid://xmkhe5u77mt4"
+
+[sub_resource type="Resource" id="Exit_cave_water_e0_32"]
+script = ExtResource("6_jk0sv")
+Room = Vector2i(3, 4)
+Area = Rect2i(128, 96, 16, 16)
+DestinationMap = "res://maps/overworld.tscn"
+DestinationRoom = Vector2i(6, 14)
+DestinationScreenPosition = Vector2i(72, 64)
+metadata/_custom_type_script = "uid://xmkhe5u77mt4"
+
+[sub_resource type="Resource" id="Exit_cave_b_8e_33"]
+script = ExtResource("6_jk0sv")
+Room = Vector2i(4, 4)
+Area = Rect2i(96, 112, 32, 16)
+DestinationMap = "res://maps/overworld.tscn"
+DestinationRoom = Vector2i(15, 0)
+DestinationScreenPosition = Vector2i(72, 80)
+metadata/_custom_type_script = "uid://xmkhe5u77mt4"
+
+[sub_resource type="Resource" id="Exit_cave_b_9a_to_8D_34"]
+script = ExtResource("6_jk0sv")
+Room = Vector2i(5, 4)
+Area = Rect2i(48, 48, 16, 16)
+DestinationMap = "res://maps/caves_interiors.tscn"
+DestinationRoom = Vector2i(5, 2)
+DestinationScreenPosition = Vector2i(72, 96)
+metadata/_custom_type_script = "uid://xmkhe5u77mt4"
+
+[sub_resource type="Resource" id="Exit_cave_b_89_35"]
+script = ExtResource("6_jk0sv")
+Room = Vector2i(6, 4)
+Area = Rect2i(48, 112, 32, 16)
+DestinationMap = "res://maps/overworld.tscn"
+DestinationRoom = Vector2i(9, 1)
+DestinationScreenPosition = Vector2i(136, 64)
+metadata/_custom_type_script = "uid://xmkhe5u77mt4"
+
+[sub_resource type="Resource" id="Exit_cave_b_8b_36"]
+script = ExtResource("6_jk0sv")
+Room = Vector2i(7, 4)
+Area = Rect2i(64, 112, 32, 16)
+DestinationMap = "res://maps/overworld.tscn"
+DestinationRoom = Vector2i(10, 0)
+DestinationScreenPosition = Vector2i(24, 112)
+metadata/_custom_type_script = "uid://xmkhe5u77mt4"
+
+[sub_resource type="Resource" id="Exit_cave_water_e7_37"]
+script = ExtResource("6_jk0sv")
+Room = Vector2i(8, 4)
+Area = Rect2i(64, 0, 16, 16)
+DestinationMap = "res://maps/overworld.tscn"
+DestinationRoom = Vector2i(15, 2)
+DestinationScreenPosition = Vector2i(24, 112)
+metadata/_custom_type_script = "uid://xmkhe5u77mt4"
+
+[sub_resource type="Resource" id="Exit_cave_b_93_38"]
+script = ExtResource("6_jk0sv")
+Room = Vector2i(1, 5)
+Area = Rect2i(32, 112, 32, 16)
+DestinationMap = "res://maps/overworld.tscn"
+DestinationRoom = Vector2i(8, 12)
+DestinationScreenPosition = Vector2i(40, 80)
+metadata/_custom_type_script = "uid://xmkhe5u77mt4"
+
+[sub_resource type="Resource" id="Exit_cave_b_95_39"]
+script = ExtResource("6_jk0sv")
+Room = Vector2i(3, 5)
+Area = Rect2i(96, 112, 32, 16)
+DestinationMap = "res://maps/overworld.tscn"
+DestinationRoom = Vector2i(8, 11)
+DestinationScreenPosition = Vector2i(88, 48)
+metadata/_custom_type_script = "uid://xmkhe5u77mt4"
+
+[sub_resource type="Resource" id="Exit_cave_b_96_to_90_40"]
+script = ExtResource("6_jk0sv")
+Room = Vector2i(4, 5)
+Area = Rect2i(32, 16, 16, 16)
+DestinationMap = "res://maps/caves_interiors.tscn"
+DestinationRoom = Vector2i(0, 4)
+DestinationScreenPosition = Vector2i(88, 80)
+metadata/_custom_type_script = "uid://xmkhe5u77mt4"
+
+[sub_resource type="Resource" id="Exit_cave_water_e1_41"]
+script = ExtResource("6_jk0sv")
+Room = Vector2i(5, 5)
+Area = Rect2i(128, 64, 16, 16)
+DestinationMap = "res://maps/overworld.tscn"
+DestinationRoom = Vector2i(2, 5)
+DestinationScreenPosition = Vector2i(104, 48)
+metadata/_custom_type_script = "uid://xmkhe5u77mt4"
+
+[sub_resource type="Resource" id="Exit_cave_b_ab_42"]
+script = ExtResource("6_jk0sv")
+Room = Vector2i(6, 5)
+Area = Rect2i(64, 112, 32, 16)
+DestinationMap = "res://maps/overworld.tscn"
+DestinationRoom = Vector2i(0, 5)
+DestinationScreenPosition = Vector2i(136, 50)
+metadata/_custom_type_script = "uid://xmkhe5u77mt4"
+
+[sub_resource type="Resource" id="Exit_cave_water_f7_43"]
+script = ExtResource("6_jk0sv")
+Room = Vector2i(8, 5)
+Area = Rect2i(128, 80, 16, 16)
+DestinationMap = "res://maps/overworld.tscn"
+DestinationRoom = Vector2i(15, 8)
+DestinationScreenPosition = Vector2i(8, 32)
+metadata/_custom_type_script = "uid://xmkhe5u77mt4"
+
+[sub_resource type="Resource" id="Exit_cave_b_98_44"]
+script = ExtResource("6_jk0sv")
+Room = Vector2i(0, 6)
+Area = Rect2i(96, 80, 16, 16)
+DestinationMap = "res://maps/overworld.tscn"
+DestinationRoom = Vector2i(9, 14)
+DestinationScreenPosition = Vector2i(104, 48)
+metadata/_custom_type_script = "uid://xmkhe5u77mt4"
+
+[sub_resource type="Resource" id="Exit_cave_water_e2_45"]
+script = ExtResource("6_jk0sv")
+Room = Vector2i(3, 6)
+Area = Rect2i(128, 64, 16, 16)
+DestinationMap = "res://maps/overworld.tscn"
+DestinationRoom = Vector2i(4, 0)
+DestinationScreenPosition = Vector2i(120, 112)
+metadata/_custom_type_script = "uid://xmkhe5u77mt4"
+
+[sub_resource type="Resource" id="Exit_cave_water_ac_46"]
+script = ExtResource("6_jk0sv")
+Room = Vector2i(6, 6)
+Area = Rect2i(64, 112, 32, 16)
+DestinationMap = "res://maps/overworld.tscn"
+DestinationRoom = Vector2i(13, 8)
+DestinationScreenPosition = Vector2i(56, 32)
+metadata/_custom_type_script = "uid://xmkhe5u77mt4"
+
+[sub_resource type="Resource" id="Exit_cave_b_bd_47"]
+script = ExtResource("6_jk0sv")
+Room = Vector2i(7, 6)
+Area = Rect2i(64, 112, 32, 16)
+DestinationMap = "res://maps/overworld.tscn"
+DestinationRoom = Vector2i(2, 6)
+DestinationScreenPosition = Vector2i(120, 66)
+metadata/_custom_type_script = "uid://xmkhe5u77mt4"
+
+[sub_resource type="Resource" id="Exit_cave_water_ee_48"]
+script = ExtResource("6_jk0sv")
+Room = Vector2i(8, 6)
+Area = Rect2i(16, 48, 16, 16)
+DestinationMap = "res://maps/overworld.tscn"
+DestinationRoom = Vector2i(3, 0)
+DestinationScreenPosition = Vector2i(72, 80)
+metadata/_custom_type_script = "uid://xmkhe5u77mt4"
+
+[sub_resource type="Resource" id="Exit_cave_c_b3_49"]
+script = ExtResource("6_jk0sv")
+Room = Vector2i(0, 7)
+Area = Rect2i(64, 112, 32, 16)
+DestinationMap = "res://maps/overworld.tscn"
+DestinationRoom = Vector2i(2, 4)
+DestinationScreenPosition = Vector2i(56, 66)
+metadata/_custom_type_script = "uid://xmkhe5u77mt4"
+
+[sub_resource type="Resource" id="Exit_cave_b_7e_50"]
+script = ExtResource("6_jk0sv")
+Room = Vector2i(3, 7)
+Area = Rect2i(80, 112, 32, 16)
+DestinationMap = "res://maps/overworld.tscn"
+DestinationRoom = Vector2i(10, 0)
+DestinationScreenPosition = Vector2i(120, 112)
+metadata/_custom_type_script = "uid://xmkhe5u77mt4"
+
+[sub_resource type="Resource" id="Exit_cave_b_f7_51"]
+script = ExtResource("6_jk0sv")
+Room = Vector2i(5, 7)
+Area = Rect2i(80, 112, 32, 16)
+DestinationMap = "res://maps/overworld.tscn"
+DestinationRoom = Vector2i(13, 12)
+DestinationScreenPosition = Vector2i(136, 32)
+metadata/_custom_type_script = "uid://xmkhe5u77mt4"
+
+[sub_resource type="Resource" id="Exit_cave_b_de_52"]
+script = ExtResource("6_jk0sv")
+Room = Vector2i(6, 7)
+Area = Rect2i(48, 48, 16, 16)
+DestinationMap = "res://maps/overworld.tscn"
+DestinationRoom = Vector2i(5, 7)
+DestinationScreenPosition = Vector2i(56, 64)
+metadata/_custom_type_script = "uid://xmkhe5u77mt4"
+
+[sub_resource type="Resource" id="Exit_cave_b_df_53"]
+script = ExtResource("6_jk0sv")
+Room = Vector2i(7, 7)
+Area = Rect2i(48, 32, 16, 16)
+DestinationMap = "res://maps/overworld.tscn"
+DestinationRoom = Vector2i(6, 7)
+DestinationScreenPosition = Vector2i(104, 80)
+metadata/_custom_type_script = "uid://xmkhe5u77mt4"
+
+[sub_resource type="Resource" id="Exit_cave_water_fe_54"]
+script = ExtResource("6_jk0sv")
+Room = Vector2i(8, 7)
+Area = Rect2i(96, 112, 32, 16)
+DestinationMap = "res://maps/overworld.tscn"
+DestinationRoom = Vector2i(3, 1)
+DestinationScreenPosition = Vector2i(88, 16)
+metadata/_custom_type_script = "uid://xmkhe5u77mt4"
+
+[sub_resource type="Resource" id="Exit_cave_c_ae_55"]
+script = ExtResource("6_jk0sv")
+Room = Vector2i(0, 8)
+Area = Rect2i(64, 112, 32, 16)
+DestinationMap = "res://maps/overworld.tscn"
+DestinationRoom = Vector2i(0, 2)
+DestinationScreenPosition = Vector2i(136, 50)
+metadata/_custom_type_script = "uid://xmkhe5u77mt4"
+
+[sub_resource type="Resource" id="Exit_cave_c_af_56"]
+script = ExtResource("6_jk0sv")
+Room = Vector2i(1, 8)
+Area = Rect2i(64, 112, 32, 16)
+DestinationMap = "res://maps/overworld.tscn"
+DestinationRoom = Vector2i(1, 2)
+DestinationScreenPosition = Vector2i(24, 50)
+metadata/_custom_type_script = "uid://xmkhe5u77mt4"
+
+[sub_resource type="Resource" id="Exit_cave_c_c8_to_CA_57"]
+script = ExtResource("6_jk0sv")
+Room = Vector2i(2, 8)
+Area = Rect2i(128, 16, 16, 16)
+DestinationMap = "res://maps/caves_interiors.tscn"
+DestinationRoom = Vector2i(4, 8)
+DestinationScreenPosition = Vector2i(40, 32)
+metadata/_custom_type_script = "uid://xmkhe5u77mt4"
+
+[sub_resource type="Resource" id="Exit_cave_c_c9_58"]
+script = ExtResource("6_jk0sv")
+Room = Vector2i(3, 8)
+Area = Rect2i(112, 112, 32, 16)
+DestinationMap = "res://maps/overworld.tscn"
+DestinationRoom = Vector2i(6, 12)
+DestinationScreenPosition = Vector2i(56, 80)
+metadata/_custom_type_script = "uid://xmkhe5u77mt4"
+
+[sub_resource type="Resource" id="Exit_cave_c_ca_to_C8_59"]
+script = ExtResource("6_jk0sv")
+Room = Vector2i(4, 8)
+Area = Rect2i(32, 16, 16, 16)
+DestinationMap = "res://maps/caves_interiors.tscn"
+DestinationRoom = Vector2i(2, 8)
+DestinationScreenPosition = Vector2i(136, 32)
+metadata/_custom_type_script = "uid://xmkhe5u77mt4"
+
+[sub_resource type="Resource" id="Exit_cave_c_cd_60"]
+script = ExtResource("6_jk0sv")
+Room = Vector2i(5, 8)
+Area = Rect2i(64, 112, 32, 16)
+DestinationMap = "res://maps/overworld.tscn"
+DestinationRoom = Vector2i(4, 8)
+DestinationScreenPosition = Vector2i(152, 98)
+metadata/_custom_type_script = "uid://xmkhe5u77mt4"
+
+[sub_resource type="Resource" id="Exit_cave_water_fd_61"]
+script = ExtResource("6_jk0sv")
+Room = Vector2i(6, 8)
+Area = Rect2i(80, 64, 16, 16)
+DestinationMap = "res://maps/overworld.tscn"
+DestinationRoom = Vector2i(8, 7)
+DestinationScreenPosition = Vector2i(40, 112)
+metadata/_custom_type_script = "uid://xmkhe5u77mt4"
+
+[sub_resource type="Resource" id="Exit_cave_water_e5_62"]
+script = ExtResource("6_jk0sv")
+Room = Vector2i(7, 8)
+Area = Rect2i(32, 32, 16, 16)
+DestinationMap = "res://maps/overworld.tscn"
+DestinationRoom = Vector2i(7, 14)
+DestinationScreenPosition = Vector2i(104, 32)
+metadata/_custom_type_script = "uid://xmkhe5u77mt4"
+
+[sub_resource type="Resource" id="Exit_cave_c_fb_63"]
+script = ExtResource("6_jk0sv")
+Room = Vector2i(0, 9)
+Area = Rect2i(128, 96, 16, 16)
+DestinationMap = "res://maps/overworld.tscn"
+DestinationRoom = Vector2i(4, 13)
+DestinationScreenPosition = Vector2i(136, 48)
+metadata/_custom_type_script = "uid://xmkhe5u77mt4"
+
+[sub_resource type="Resource" id="Exit_cave_c_fc_64"]
+script = ExtResource("6_jk0sv")
+Room = Vector2i(1, 9)
+Area = Rect2i(96, 80, 16, 16)
+DestinationMap = "res://maps/overworld.tscn"
+DestinationRoom = Vector2i(14, 10)
+DestinationScreenPosition = Vector2i(72, 112)
+metadata/_custom_type_script = "uid://xmkhe5u77mt4"
+
+[sub_resource type="Resource" id="Exit_cave_c_d8_to_C7_65"]
+script = ExtResource("6_jk0sv")
+Room = Vector2i(2, 9)
+Area = Rect2i(128, 96, 16, 16)
+DestinationMap = "res://maps/south_of_the_village_interiors.tscn"
+DestinationScreenPosition = Vector2i(104, 50)
+metadata/_custom_type_script = "uid://xmkhe5u77mt4"
+
+[sub_resource type="Resource" id="Exit_cave_c_d0_66"]
+script = ExtResource("6_jk0sv")
+Room = Vector2i(3, 9)
+Area = Rect2i(32, 48, 16, 16)
+DestinationMap = "res://maps/overworld.tscn"
+DestinationRoom = Vector2i(10, 10)
+DestinationScreenPosition = Vector2i(136, 64)
+metadata/_custom_type_script = "uid://xmkhe5u77mt4"
+
+[sub_resource type="Resource" id="Exit_cave_c_d1_67"]
+script = ExtResource("6_jk0sv")
+Room = Vector2i(4, 9)
+Area = Rect2i(112, 48, 16, 16)
+DestinationMap = "res://maps/overworld.tscn"
+DestinationRoom = Vector2i(11, 10)
+DestinationScreenPosition = Vector2i(120, 80)
+metadata/_custom_type_script = "uid://xmkhe5u77mt4"
+
+[sub_resource type="Resource" id="Exit_cave_water_f9_68"]
+script = ExtResource("6_jk0sv")
+Room = Vector2i(6, 9)
+Area = Rect2i(112, 80, 16, 16)
+DestinationMap = "res://maps/overworld.tscn"
+DestinationRoom = Vector2i(15, 12)
+DestinationScreenPosition = Vector2i(88, 16)
+metadata/_custom_type_script = "uid://xmkhe5u77mt4"
+
+[sub_resource type="Resource" id="Exit_cave_water_f5_69"]
+script = ExtResource("6_jk0sv")
+Room = Vector2i(7, 9)
+Area = Rect2i(64, 112, 16, 16)
+DestinationMap = "res://maps/overworld.tscn"
+DestinationRoom = Vector2i(4, 15)
+DestinationScreenPosition = Vector2i(24, 32)
+metadata/_custom_type_script = "uid://xmkhe5u77mt4"
+
+[sub_resource type="Resource" id="Exit_cave_water_f6_70"]
+script = ExtResource("6_jk0sv")
+Room = Vector2i(8, 9)
+Area = Rect2i(128, 96, 16, 16)
+DestinationMap = "res://maps/overworld.tscn"
+DestinationRoom = Vector2i(9, 15)
+DestinationScreenPosition = Vector2i(120, 80)
+metadata/_custom_type_script = "uid://xmkhe5u77mt4"
+
+[sub_resource type="Resource" id="Exit_cave_water_f0_71"]
+script = ExtResource("6_jk0sv")
+Room = Vector2i(0, 10)
+Area = Rect2i(48, 0, 16, 16)
+DestinationMap = "res://maps/overworld.tscn"
+DestinationRoom = Vector2i(12, 9)
+DestinationScreenPosition = Vector2i(88, 16)
+metadata/_custom_type_script = "uid://xmkhe5u77mt4"
+
+[sub_resource type="Resource" id="Exit_cave_water_f1_72"]
+script = ExtResource("6_jk0sv")
+Room = Vector2i(1, 10)
+Area = Rect2i(128, 80, 16, 16)
+DestinationMap = "res://maps/overworld.tscn"
+DestinationRoom = Vector2i(13, 9)
+DestinationScreenPosition = Vector2i(56, 48)
+metadata/_custom_type_script = "uid://xmkhe5u77mt4"
+
+[sub_resource type="Resource" id="Exit_cave_water_f2_73"]
+script = ExtResource("6_jk0sv")
+Room = Vector2i(2, 10)
+Area = Rect2i(64, 112, 16, 16)
+DestinationMap = "res://maps/overworld.tscn"
+DestinationRoom = Vector2i(14, 2)
+DestinationScreenPosition = Vector2i(88, 32)
+metadata/_custom_type_script = "uid://xmkhe5u77mt4"
+
+[sub_resource type="Resource" id="Exit_cave_water_f3_74"]
+script = ExtResource("6_jk0sv")
+Room = Vector2i(3, 10)
+Area = Rect2i(64, 112, 32, 16)
+DestinationMap = "res://maps/overworld.tscn"
+DestinationRoom = Vector2i(7, 8)
+DestinationScreenPosition = Vector2i(40, 16)
+metadata/_custom_type_script = "uid://xmkhe5u77mt4"
+
+[sub_resource type="Resource" id="Exit_cave_water_e9_75"]
+script = ExtResource("6_jk0sv")
+Room = Vector2i(5, 10)
+Area = Rect2i(32, 16, 16, 16)
+DestinationMap = "res://maps/overworld.tscn"
+DestinationRoom = Vector2i(11, 2)
+DestinationScreenPosition = Vector2i(104, 48)
+metadata/_custom_type_script = "uid://xmkhe5u77mt4"
+
+[sub_resource type="Resource" id="Exit_cave_water_ea_76"]
+script = ExtResource("6_jk0sv")
+Room = Vector2i(6, 10)
+Area = Rect2i(128, 96, 16, 16)
+DestinationMap = "res://maps/overworld.tscn"
+DestinationRoom = Vector2i(13, 2)
+DestinationScreenPosition = Vector2i(88, 80)
+metadata/_custom_type_script = "uid://xmkhe5u77mt4"
+
+[sub_resource type="Resource" id="Exit_cave_water_fb_77"]
+script = ExtResource("6_jk0sv")
+Room = Vector2i(7, 10)
+Area = Rect2i(64, 112, 32, 16)
+DestinationMap = "res://maps/overworld.tscn"
+DestinationRoom = Vector2i(15, 1)
+DestinationScreenPosition = Vector2i(56, 80)
+metadata/_custom_type_script = "uid://xmkhe5u77mt4"
+
+[sub_resource type="TileSetAtlasSource" id="Src_map"]
+texture = ExtResource("7_y4rqg")
+texture_region_size = Vector2i(160, 128)
+0:0/0 = 0
+2:0/0 = 0
+5:0/0 = 0
+8:0/0 = 0
+10:0/0 = 0
+4:1/0 = 0
+5:1/0 = 0
+6:1/0 = 0
+10:1/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+3:3/0 = 0
+4:3/0 = 0
+7:3/0 = 0
+8:3/0 = 0
+9:3/0 = 0
+10:3/0 = 0
+1:4/0 = 0
+3:4/0 = 0
+4:4/0 = 0
+5:4/0 = 0
+1:6/0 = 0
+3:6/0 = 0
+5:6/0 = 0
+7:6/0 = 0
+0:7/0 = 0
+1:7/0 = 0
+0:9/0 = 0
+1:9/0 = 0
+2:9/0 = 0
+3:9/0 = 0
+4:9/0 = 0
+5:9/0 = 0
+6:9/0 = 0
+8:9/0 = 0
+9:9/0 = 0
+10:9/0 = 0
+0:10/0 = 0
+1:10/0 = 0
+2:10/0 = 0
+3:10/0 = 0
+0:12/0 = 0
+5:12/0 = 0
+6:12/0 = 0
+7:12/0 = 0
+8:12/0 = 0
+9:12/0 = 0
+11:12/0 = 0
+2:13/0 = 0
+3:13/0 = 0
+4:13/0 = 0
+5:13/0 = 0
+6:13/0 = 0
+7:13/0 = 0
+8:13/0 = 0
+3:14/0 = 0
+0:16/0 = 0
+2:16/0 = 0
+3:16/0 = 0
+5:16/0 = 0
+6:16/0 = 0
+8:16/0 = 0
+0:18/0 = 0
+1:18/0 = 0
+2:18/0 = 0
+3:18/0 = 0
+5:18/0 = 0
+6:18/0 = 0
+7:18/0 = 0
+9:18/0 = 0
+11:18/0 = 0
+1:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+6:0/0 = 0
+7:0/0 = 0
+9:0/0 = 0
+11:0/0 = 0
+12:0/0 = 0
+13:0/0 = 0
+14:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+7:1/0 = 0
+8:1/0 = 0
+9:1/0 = 0
+11:1/0 = 0
+12:1/0 = 0
+13:1/0 = 0
+14:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+4:2/0 = 0
+5:2/0 = 0
+6:2/0 = 0
+7:2/0 = 0
+8:2/0 = 0
+9:2/0 = 0
+10:2/0 = 0
+11:2/0 = 0
+12:2/0 = 0
+13:2/0 = 0
+14:2/0 = 0
+2:3/0 = 0
+5:3/0 = 0
+6:3/0 = 0
+11:3/0 = 0
+12:3/0 = 0
+13:3/0 = 0
+14:3/0 = 0
+0:4/0 = 0
+2:4/0 = 0
+6:4/0 = 0
+7:4/0 = 0
+8:4/0 = 0
+9:4/0 = 0
+10:4/0 = 0
+11:4/0 = 0
+12:4/0 = 0
+13:4/0 = 0
+14:4/0 = 0
+0:5/0 = 0
+1:5/0 = 0
+2:5/0 = 0
+3:5/0 = 0
+4:5/0 = 0
+5:5/0 = 0
+6:5/0 = 0
+7:5/0 = 0
+8:5/0 = 0
+9:5/0 = 0
+10:5/0 = 0
+11:5/0 = 0
+12:5/0 = 0
+13:5/0 = 0
+14:5/0 = 0
+0:6/0 = 0
+2:6/0 = 0
+4:6/0 = 0
+6:6/0 = 0
+8:6/0 = 0
+9:6/0 = 0
+10:6/0 = 0
+11:6/0 = 0
+12:6/0 = 0
+13:6/0 = 0
+14:6/0 = 0
+2:7/0 = 0
+3:7/0 = 0
+4:7/0 = 0
+5:7/0 = 0
+6:7/0 = 0
+7:7/0 = 0
+8:7/0 = 0
+9:7/0 = 0
+10:7/0 = 0
+11:7/0 = 0
+12:7/0 = 0
+13:7/0 = 0
+14:7/0 = 0
+0:8/0 = 0
+1:8/0 = 0
+2:8/0 = 0
+3:8/0 = 0
+4:8/0 = 0
+5:8/0 = 0
+6:8/0 = 0
+7:8/0 = 0
+8:8/0 = 0
+9:8/0 = 0
+10:8/0 = 0
+11:8/0 = 0
+12:8/0 = 0
+13:8/0 = 0
+14:8/0 = 0
+7:9/0 = 0
+11:9/0 = 0
+12:9/0 = 0
+13:9/0 = 0
+14:9/0 = 0
+4:10/0 = 0
+5:10/0 = 0
+6:10/0 = 0
+7:10/0 = 0
+8:10/0 = 0
+9:10/0 = 0
+10:10/0 = 0
+11:10/0 = 0
+12:10/0 = 0
+13:10/0 = 0
+14:10/0 = 0
+0:11/0 = 0
+1:11/0 = 0
+2:11/0 = 0
+3:11/0 = 0
+4:11/0 = 0
+5:11/0 = 0
+6:11/0 = 0
+7:11/0 = 0
+8:11/0 = 0
+9:11/0 = 0
+10:11/0 = 0
+11:11/0 = 0
+12:11/0 = 0
+13:11/0 = 0
+14:11/0 = 0
+1:12/0 = 0
+2:12/0 = 0
+3:12/0 = 0
+4:12/0 = 0
+10:12/0 = 0
+12:12/0 = 0
+13:12/0 = 0
+14:12/0 = 0
+0:13/0 = 0
+1:13/0 = 0
+9:13/0 = 0
+10:13/0 = 0
+11:13/0 = 0
+12:13/0 = 0
+13:13/0 = 0
+14:13/0 = 0
+0:14/0 = 0
+1:14/0 = 0
+2:14/0 = 0
+4:14/0 = 0
+5:14/0 = 0
+6:14/0 = 0
+7:14/0 = 0
+8:14/0 = 0
+9:14/0 = 0
+10:14/0 = 0
+11:14/0 = 0
+12:14/0 = 0
+13:14/0 = 0
+14:14/0 = 0
+0:15/0 = 0
+1:15/0 = 0
+2:15/0 = 0
+3:15/0 = 0
+4:15/0 = 0
+5:15/0 = 0
+6:15/0 = 0
+7:15/0 = 0
+8:15/0 = 0
+9:15/0 = 0
+10:15/0 = 0
+11:15/0 = 0
+12:15/0 = 0
+13:15/0 = 0
+14:15/0 = 0
+1:16/0 = 0
+4:16/0 = 0
+7:16/0 = 0
+9:16/0 = 0
+10:16/0 = 0
+11:16/0 = 0
+12:16/0 = 0
+13:16/0 = 0
+14:16/0 = 0
+0:17/0 = 0
+1:17/0 = 0
+2:17/0 = 0
+3:17/0 = 0
+4:17/0 = 0
+5:17/0 = 0
+6:17/0 = 0
+7:17/0 = 0
+8:17/0 = 0
+9:17/0 = 0
+10:17/0 = 0
+11:17/0 = 0
+12:17/0 = 0
+13:17/0 = 0
+14:17/0 = 0
+4:18/0 = 0
+8:18/0 = 0
+10:18/0 = 0
+12:18/0 = 0
+13:18/0 = 0
+14:18/0 = 0
+0:19/0 = 0
+1:19/0 = 0
+2:19/0 = 0
+3:19/0 = 0
+4:19/0 = 0
+5:19/0 = 0
+6:19/0 = 0
+7:19/0 = 0
+8:19/0 = 0
+9:19/0 = 0
+10:19/0 = 0
+11:19/0 = 0
+12:19/0 = 0
+13:19/0 = 0
+14:19/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_map"]
+tile_size = Vector2i(160, 128)
+sources/0 = SubResource("Src_map")
+
+[sub_resource type="TileSetAtlasSource" id="Src_atlas"]
+texture = ExtResource("9_qhkvd")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+6:0/0 = 0
+7:0/0 = 0
+8:0/0 = 0
+9:0/0 = 0
+10:0/0 = 0
+11:0/0 = 0
+12:0/0 = 0
+13:0/0 = 0
+14:0/0 = 0
+15:0/0 = 0
+16:0/0 = 0
+17:0/0 = 0
+18:0/0 = 0
+19:0/0 = 0
+20:0/0 = 0
+21:0/0 = 0
+22:0/0 = 0
+23:0/0 = 0
+24:0/0 = 0
+25:0/0 = 0
+26:0/0 = 0
+27:0/0 = 0
+28:0/0 = 0
+29:0/0 = 0
+30:0/0 = 0
+31:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+4:1/0 = 0
+5:1/0 = 0
+6:1/0 = 0
+7:1/0 = 0
+8:1/0 = 0
+9:1/0 = 0
+10:1/0 = 0
+11:1/0 = 0
+12:1/0 = 0
+13:1/0 = 0
+14:1/0 = 0
+15:1/0 = 0
+16:1/0 = 0
+17:1/0 = 0
+18:1/0 = 0
+19:1/0 = 0
+20:1/0 = 0
+21:1/0 = 0
+22:1/0 = 0
+23:1/0 = 0
+24:1/0 = 0
+25:1/0 = 0
+26:1/0 = 0
+27:1/0 = 0
+28:1/0 = 0
+29:1/0 = 0
+30:1/0 = 0
+31:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+4:2/0 = 0
+5:2/0 = 0
+6:2/0 = 0
+7:2/0 = 0
+8:2/0 = 0
+9:2/0 = 0
+10:2/0 = 0
+11:2/0 = 0
+12:2/0 = 0
+13:2/0 = 0
+14:2/0 = 0
+15:2/0 = 0
+16:2/0 = 0
+17:2/0 = 0
+18:2/0 = 0
+19:2/0 = 0
+20:2/0 = 0
+21:2/0 = 0
+22:2/0 = 0
+23:2/0 = 0
+24:2/0 = 0
+25:2/0 = 0
+26:2/0 = 0
+27:2/0 = 0
+28:2/0 = 0
+29:2/0 = 0
+30:2/0 = 0
+31:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+4:3/0 = 0
+5:3/0 = 0
+6:3/0 = 0
+7:3/0 = 0
+8:3/0 = 0
+9:3/0 = 0
+10:3/0 = 0
+11:3/0 = 0
+12:3/0 = 0
+13:3/0 = 0
+14:3/0 = 0
+15:3/0 = 0
+16:3/0 = 0
+17:3/0 = 0
+18:3/0 = 0
+19:3/0 = 0
+20:3/0 = 0
+21:3/0 = 0
+22:3/0 = 0
+23:3/0 = 0
+24:3/0 = 0
+25:3/0 = 0
+26:3/0 = 0
+27:3/0 = 0
+28:3/0 = 0
+29:3/0 = 0
+30:3/0 = 0
+31:3/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_atlas"]
+sources/0 = SubResource("Src_atlas")
+
+[node name="Caves" type="Node2D" unique_id=1691940510 node_paths=PackedStringArray("Animated", "Objects")]
+script = ExtResource("1_8y5ka")
+MapId = "caves_interiors"
+Animated = NodePath("Animated")
+AnimatedTilesTable = "res://maps/data/caves-animated_tiles.json"
+MaxRoom = Vector2i(8, 10)
+CollisionMask = ExtResource("2_3b4h2")
+TileIds = ExtResource("3_yvb54")
+TileLabels = "res://maps/data/caves-interactive_tiles.json"
+Objects = NodePath("Objects")
+MusicRegions = SubResource("Resource_ao5y2")
+Music = 8
+Warps = Array[ExtResource("6_jk0sv")]([SubResource("Exit_cave_b_b6_0"), SubResource("Exit_cave_b_b7_to_B8_1"), SubResource("Exit_cave_b_b8_to_B7_2"), SubResource("Exit_cave_b_b9_to_BA_3"), SubResource("Exit_cave_b_85_to_84_4"), SubResource("Exit_cave_b_f3_to_F1_6"), SubResource("Exit_cave_b_ed_to_EC_7"), SubResource("Exit_cave_b_ee_8"), SubResource("Exit_cave_b_ea_9"), SubResource("Exit_cave_b_ec_to_ED_10"), SubResource("Exit_cave_b_87_11"), SubResource("Exit_cave_b_f1_to_F3_12"), SubResource("Exit_cave_b_f2_13"), SubResource("Exit_cave_c_f4_14"), SubResource("Exit_cave_b_fe_15"), SubResource("Exit_cave_b_ba_to_B9_16"), SubResource("Exit_cave_b_bb_17"), SubResource("Exit_cave_b_bc_18"), SubResource("Exit_cave_b_8d_to_9A_19"), SubResource("Exit_cave_b_f9_20"), SubResource("Exit_cave_b_fa_21"), SubResource("Exit_cave_b_80_22"), SubResource("Exit_cave_b_82_23"), SubResource("Exit_cave_b_83_24"), SubResource("Exit_cave_b_84_to_85_25"), SubResource("Exit_cave_b_8c_26"), SubResource("Exit_cave_b_88_to_8A_27"), SubResource("Exit_cave_b_8a_to_88_28"), SubResource("Exit_cave_water_f4_29"), SubResource("Exit_cave_b_90_to_96_30"), SubResource("Exit_cave_b_92_31"), SubResource("Exit_cave_water_e0_32"), SubResource("Exit_cave_b_8e_33"), SubResource("Exit_cave_b_9a_to_8D_34"), SubResource("Exit_cave_b_89_35"), SubResource("Exit_cave_b_8b_36"), SubResource("Exit_cave_water_e7_37"), SubResource("Exit_cave_b_93_38"), SubResource("Exit_cave_b_95_39"), SubResource("Exit_cave_b_96_to_90_40"), SubResource("Exit_cave_water_e1_41"), SubResource("Exit_cave_b_ab_42"), SubResource("Exit_cave_water_f7_43"), SubResource("Exit_cave_b_98_44"), SubResource("Exit_cave_water_e2_45"), SubResource("Exit_cave_water_ac_46"), SubResource("Exit_cave_b_bd_47"), SubResource("Exit_cave_water_ee_48"), SubResource("Exit_cave_c_b3_49"), SubResource("Exit_cave_b_7e_50"), SubResource("Exit_cave_b_f7_51"), SubResource("Exit_cave_b_de_52"), SubResource("Exit_cave_b_df_53"), SubResource("Exit_cave_water_fe_54"), SubResource("Exit_cave_c_ae_55"), SubResource("Exit_cave_c_af_56"), SubResource("Exit_cave_c_c8_to_CA_57"), SubResource("Exit_cave_c_c9_58"), SubResource("Exit_cave_c_ca_to_C8_59"), SubResource("Exit_cave_c_cd_60"), SubResource("Exit_cave_water_fd_61"), SubResource("Exit_cave_water_e5_62"), SubResource("Exit_cave_c_fb_63"), SubResource("Exit_cave_c_fc_64"), SubResource("Exit_cave_c_d8_to_C7_65"), SubResource("Exit_cave_c_d0_66"), SubResource("Exit_cave_c_d1_67"), SubResource("Exit_cave_water_f9_68"), SubResource("Exit_cave_water_f5_69"), SubResource("Exit_cave_water_f6_70"), SubResource("Exit_cave_water_f0_71"), SubResource("Exit_cave_water_f1_72"), SubResource("Exit_cave_water_f2_73"), SubResource("Exit_cave_water_f3_74"), SubResource("Exit_cave_water_e9_75"), SubResource("Exit_cave_water_ea_76"), SubResource("Exit_cave_water_fb_77")])
+
+[node name="Background" type="TileMapLayer" parent="." unique_id=1005490181]
+z_index = -4
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAAAAAEAAAAAAAEAAAAAAAIAAAAAAAIAAAAAAAMAAAAAAAMAAAAAAAQAAAAAAAQAAAAAAAUAAAAAAAUAAAAAAAYAAAAAAAYAAAAAAAcAAAADAAoAAAAAAAgAAAAMAAkAAAAAAAkAAAAJAA4AAAABAAAAAAABAAAAAAABAAEAAAABAAEAAAABAAIAAAABAAIAAAABAAMAAAABAAMAAAABAAQAAAABAAQAAAABAAUAAAABAAUAAAABAAYAAAABAAYAAAABAAcAAAABAAcAAAABAAgAAAANAAkAAAABAAkAAAAKAA4AAAACAAAAAAACAAAAAAACAAEAAAACAAEAAAACAAIAAAACAAIAAAACAAMAAAACAAMAAAACAAQAAAACAAQAAAACAAUAAAACAAUAAAACAAYAAAACAAYAAAACAAcAAAACAAcAAAACAAgAAAAGAAsAAAACAAkAAAAGAAwAAAADAAAAAAADAAAAAAADAAEAAAADAAEAAAADAAIAAAADAAIAAAADAAMAAAADAAMAAAADAAQAAAAAABIAAAADAAUAAAADAAUAAAADAAYAAAACABIAAAADAAcAAAADAAcAAAADAAgAAAAHAAsAAAADAAkAAAAAAAwAAAAEAAAAAAAEAAAAAAAEAAEAAAAEAAEAAAAEAAIAAAAEAAIAAAAEAAMAAAAEAAMAAAAEAAQAAAAEAAQAAAAEAAUAAAAEAAUAAAAEAAYAAAAEAAYAAAAEAAcAAAAEAAcAAAAEAAgAAAAIAAsAAAAEAAkAAAABAAwAAAAFAAAAAAAFAAAAAAAFAAEAAAAFAAEAAAAFAAIAAAAFAAIAAAAFAAMAAAAFAAMAAAAFAAQAAAAFAAQAAAAFAAUAAAABABIAAAAFAAYAAAAFAAYAAAAFAAcAAAAFAAcAAAAFAAgAAAALAAsAAAAFAAkAAAAIABMAAAAGAAAAAAAGAAAAAAAGAAEAAAAGAAEAAAAGAAIAAAAGAAIAAAAGAAMAAAAGAAMAAAAGAAQAAAAGAAQAAAAGAAUAAAAGAAUAAAAGAAYAAAAMABAAAAAGAAcAAAAGAAcAAAAGAAgAAAANABMAAAAGAAkAAAAJABMAAAAHAAAAAAAHAAAAAAAHAAEAAAAHAAEAAAAHAAIAAAAHAAIAAAAHAAMAAAAHAAMAAAAHAAQAAAAHAAQAAAAHAAUAAAAHAAUAAAAHAAYAAAAHAAYAAAAHAAcAAAAHAAcAAAAHAAgAAAAFABIAAAAHAAkAAAAFABMAAAAIAAAAAAAEAA0AAAAIAAEAAAAEAA4AAAAIAAIAAAAEABIAAAAIAAMAAAAEABMAAAAIAAQAAAAHABIAAAAIAAUAAAAHABMAAAAIAAYAAAAOABIAAAAIAAcAAAAOABMAAAAIAAgAAAAGABIAAAAIAAkAAAAGABMAAAAAAAoAAAAAABMAAAABAAoAAAABABMAAAACAAoAAAACABMAAAADAAoAAAADABMAAAAEAAoAAAAIABIAAAAFAAoAAAAJABIAAAAGAAoAAAAKABIAAAAHAAoAAAALABMAAAAIAAoAAAADABIAAAA=")
+tile_set = SubResource("TileSet_map")
+
+[node name="Animated" type="TileMapLayer" parent="." unique_id=1808576631]
+tile_set = ExtResource("8_yudbe")
+
+[node name="Objects" type="TileMapLayer" parent="." unique_id=82036458]
+z_index = -2
+tile_set = SubResource("TileSet_atlas")

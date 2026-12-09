@@ -1025,7 +1025,7 @@ public partial class Player : CharacterBody2D
 		}
 
 		int frame = _hazardTicks <= 16 ? 0 : 1;
-		ShowFrame("swim-down", frame);
+		ShowFrame("dive", frame);
 	}
 
 	private void UpdatePit()
