@@ -13,6 +13,8 @@ public partial class Player : CharacterBody2D
 	private bool _canMove = true;
 	public void LockMovement() => _canMove = false;
 	private AnimatedSprite2D _sprite;
+	private const int PushHoldTicks = 3;
+	private int _pushTicks;
 
 	// --- Palettes ---
 	[Export] public Shader PaletteShader { get; set; }
@@ -123,6 +125,7 @@ public partial class Player : CharacterBody2D
 	private const int GetItemTextTick = 38;
 	[Export] public AudioStream GotItemSound { get; set; }
 	[Export] public Vector2 HeldItemTop { get; set; } = new(0, -16);
+	[Export] public Material ItemIconMaterial { get; set; }
 	
 	private int _getItemTick; // 0: not getting
 	private Sprite2D _heldIcon;
@@ -331,6 +334,14 @@ public partial class Player : CharacterBody2D
 
 		UpdateFacing(dpad);
 		UpdateSwordPoke(dpad, blocked);
+		
+		bool pushing = blocked && !InAir && !IsShielding && !IsDashing
+			   && !IsBouncing && !SwordOut && !IsCarrying;
+
+		if (pushing)
+			_pushTicks = PushHoldTicks;
+		else if (_pushTicks > 0)
+			_pushTicks--;
 
 		if (SwordForward) {
 			bool glow = Charged && (Engine.GetPhysicsFrames() & 4) != 0;
@@ -355,6 +366,8 @@ public partial class Player : CharacterBody2D
 		string state = (dpad.Count > 0 || bootsActive) ? "walk" : "idle";
 		if (IsCarrying)
 			state = $"carry-{state}";
+		else if (_pushTicks > 0)
+			state = "push";
 		else if (IsShieldEquipped())
 			state = (IsShielding ? "block" : "shield") + state;
 		_sprite.Play($"{state}-{FacingDirection()}");
@@ -594,7 +607,7 @@ public partial class Player : CharacterBody2D
 
 		if (!IsCarrying)
 		{
-			if (TryOpenChest())
+			if (TryOpenChest()) return;
 			foreach (ItemButton button in Buttons) {
 				if (!Input.IsActionJustPressed(ActionFor(button))) { continue; }
 				Inventory.Instance.GetEquipped(button)?.OnPress(this, button);
@@ -628,7 +641,7 @@ public partial class Player : CharacterBody2D
 		InteractiveTiles.Instance.TryInteract(probe, Interaction.Open);
 	
 		Texture2D icon = ItemCatalog.Load()?.Get(item)?.WorldSprite;
-		BeginGetItem(icon, null, ItemMessages.KeysFor(item, false));
+		BeginGetItem(icon, ItemIconMaterial, ItemMessages.KeysFor(item, false));
 		return true;
 	}
 

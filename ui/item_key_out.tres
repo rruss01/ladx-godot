@@ -1,0 +1,8 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://caovw0hgf428a"]
+
+[ext_resource type="Shader" uid="uid://cok108ey13gme" path="res://ui/key_out.gdshader" id="1_pvy12"]
+
+[resource]
+shader = ExtResource("1_pvy12")
+shader_parameter/key_color = Vector3(0, 0.224, 0.451)
+shader_parameter/tolerance = 0.01

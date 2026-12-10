@@ -374,6 +374,7 @@ CollisionMask = ExtResource("collision")
 TileIds = ExtResource("tile_ids")
 TileLabels = "res://maps/data/interiors-interactive_tiles.json"
 AnimatedTilesTable = "res://maps/data/interiors-animated_tiles.json"
+TerrainTable = "res://maps/data/interiors-terrain.json"
 Animated = NodePath("Animated")
 Objects = NodePath("Objects")
 MusicRegions = SubResource("Music_regions")

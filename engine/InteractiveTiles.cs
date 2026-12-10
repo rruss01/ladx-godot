@@ -22,7 +22,9 @@ public sealed class TileReaction
 public sealed class TileBehavior
 {
 	public readonly Dictionary<Interaction, TileReaction> Reactions = new();
-	public bool Permanent;      // stays changed after the player leaves the room
+	public bool Permanent; // flag
+	public bool Solid; // stays solid after interaction
+	public bool Hookable; // hookshot can attach
 }
 
 public sealed class TileIdGrid
@@ -68,10 +70,7 @@ public partial class InteractiveTiles : Node
 	[Export] public CollisionLoader Loader { get; set; }
 	[Export] public ScreenScroller Scroller { get; set; }
 
-	// The map-specific data (objects layer, tile ids, labels) now comes from the loaded
-	// map's MapInfo via SetMap(), not from the Inspector.
-
-	// Prints what every interaction attempt did, to the Output panel. For debugging.
+	// debug
 	[Export] public bool DebugLog { get; set; }
 
 	[Export] public int AtlasSourceId { get; set; } = 0;
@@ -82,16 +81,16 @@ public partial class InteractiveTiles : Node
 	[Export] public int LiftCellSize { get; set; } = 16;
 
 	[ExportGroup("Leaf effect (bushes)")]
-	[Export] public Texture2D LeafTexture { get; set; } // optional; empty = built-in placeholder
-	[Export] public int LeafTicksPerFrame { get; set; } = 4; // original: 4 game frames per pose
-	[Export] public int LeafTotalTicks { get; set; } = 30;   // original: about 30 game frames
-	[Export] public AudioStream LeafSound { get; set; }      // original: NOISE_SFX_CUT_GRASS
+	[Export] public Texture2D LeafTexture { get; set; } 
+	[Export] public int LeafTicksPerFrame { get; set; } = 4;
+	[Export] public int LeafTotalTicks { get; set; } = 30;
+	[Export] public AudioStream LeafSound { get; set; }
 
 	[ExportGroup("Rock effect (rocks, pots)")]
-	[Export] public Texture2D RockTexture { get; set; } // optional; empty = built-in placeholder
+	[Export] public Texture2D RockTexture { get; set; } 
 	[Export] public int RockTicksPerFrame { get; set; } = 4;
 	[Export] public int RockTotalTicks { get; set; } = 14;
-	[Export] public AudioStream RockSound { get; set; }      // original: NOISE_SFX_POT_SMASHED
+	[Export] public AudioStream RockSound { get; set; }
 	
 	[ExportGroup("Poof effect")]
 	[Export] public PackedScene PoofScene { get; set; }
@@ -101,11 +100,11 @@ public partial class InteractiveTiles : Node
 	[Export] public StringName SoundBus { get; set; } = "Master";
 
 	private readonly Dictionary<int, TileBehavior> _behaviors = new();
-	private readonly Dictionary<Vector2I, int> _current = new();   // this room: cell -> tile id (-1 = inert)
+	private readonly Dictionary<Vector2I, int> _current = new(); // this room: cell -> tile id (-1 = inert)
 	private readonly Dictionary<Vector2I, int> _shown = new();
-	private Dictionary<Vector2I, int> _permanent = new();          // this map: cell -> result tile id
+	private Dictionary<Vector2I, int> _permanent = new(); // this map: cell -> result tile id
 	private readonly Dictionary<string, Dictionary<Vector2I, int>> _permanentByMap = new(); // kept per map
-	private int[] _noCollision = { 4, 50, 259 };
+	private readonly int[] _noCollision = [4, 50, 259];
 
 	// From the current map's MapInfo. Null when the map has no image-based interactive tiles.
 	private TileMapLayer Objects;
@@ -203,8 +202,7 @@ public partial class InteractiveTiles : Node
 		return true;
 	}
 
-	// Like TryInteract, but only ASKS: would this point react to 'kind' for a caller of this
-	// strength? Nothing changes. Used to decide whether a pull should count towards a lift.
+	// TryInteract but only ASKS
 	public bool CanInteract(Vector2 worldPoint, Interaction kind, int power = 0)
 	{
 		Vector2I cell = new Vector2I(
@@ -535,6 +533,16 @@ public partial class InteractiveTiles : Node
 				if (entry.Name == "perm")
 				{
 					behavior.Permanent = entry.Value.GetBoolean();
+					continue;
+				}
+				if (entry.Name == "solid")
+				{
+					behavior.Solid = entry.Value.GetBoolean();
+					continue;
+				}
+				if (entry.Name == "hookshot")
+				{
+					behavior.Hookable = entry.Value.GetBoolean();
 					continue;
 				}
 
