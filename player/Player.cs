@@ -3,6 +3,8 @@ using System.Collections.Generic;
 
 public partial class Player : CharacterBody2D
 {
+	[Export] public ScreenScroller Scroller { get; set; }
+	
 	// --- Movement ---
 	private const int StraightSpeed = 16; // $10
 	private const int DiagonalSpeed = 12; // $0C
@@ -73,7 +75,6 @@ public partial class Player : CharacterBody2D
 	private Vector2 _spriteBase, _swordBase, _wandBase;
 	public bool InAir { get; private set; }
 	public float Height => _z / 16f;
-	[Export] public AudioStream LandSound { get; set; }
 
 	// --- Shovel ---
 	private int _shovelTicks, _shovelTotal;
@@ -86,7 +87,6 @@ public partial class Player : CharacterBody2D
 	public int BootsCharge { get; private set; }
 	public bool IsDashing { get; private set; }
 	private bool _bootsHeld;
-	[Export] public AudioStream BootsSound { get; set; }
 	public bool SwordForward => SwordOut || (IsDashing && IsSwordEquipped());
 	public void StartDash() => IsDashing = true;
 
@@ -96,7 +96,7 @@ public partial class Player : CharacterBody2D
 	private const int BounceScreenShakeFrames = 32;
 	public bool IsBouncing { get; private set; }
 	private Vector2I _bounceSpeed;
-	[Export] public AudioStream BootsBumpSound { get; set; }
+	
 	[Signal] public delegate void BootsBumpedEventHandler(Vector2 point, bool vertical);
 	private static readonly Vector2 BodyCenter = new Vector2(0, 5);
 	private static readonly Vector2 BodyHalf = new Vector2(4.5f, 2.5f);
@@ -115,27 +115,26 @@ public partial class Player : CharacterBody2D
 	private readonly bool[] _wasHeld = new bool[2];
 
 	// --- Got-item sequence ---
+	public Vector2 HeldItemTop { get; set; } = new(0, -16);
+	[Export] public Material ItemIconMaterial { get; set; }
 	private const int GetItemRiseTicks = 16;
 	private const int GetItemJingleTick = 8;
 	private const int GetItemTextTick = 38;
-	[Export] public AudioStream GotItemSound { get; set; }
-	[Export] public Vector2 HeldItemTop { get; set; } = new(0, -16);
-	[Export] public Material ItemIconMaterial { get; set; }
-	
 	private int _getItemTick; // 0: not getting
 	private Sprite2D _heldIcon;
 	private readonly Queue<string> _getItemKeys = new();
 	private bool _getItemBoxOpen;
 	private AudioStreamPlayer _jingle;
-	private bool JingleStillPlaying() => IsInstanceValid(_jingle) && _jingle.Playing;
+	private bool JingleStillPlaying() => (IsInstanceValid(_jingle) && _jingle.Playing) || (MusicManager.Instance?.JingleActive ?? false);
 	public bool IsGettingItem => _getItemTick > 0;
+	private AudioStream _getItemSound;
+	private bool _getItemFanfare;
 
 	// --- Terrain ---
 	[ExportGroup("Terrain")]
 	[Export] public Texture2D[] GrassFrames { get; set; }
 	[Export] public Texture2D[] BrownGrassFrames { get; set; }
 	[Export] public Texture2D RippleFrame { get; set; }
-	[Export] public AudioStream WadeSound { get; set; }
 	[Export] public bool DebugTerrain { get; set; }
 	private static readonly Vector2 TerrainProbe = new(0, 4);
 	private static readonly Vector2[] LedgeProbes = [new(-4, 8), new(4, 8)];
@@ -154,12 +153,6 @@ public partial class Player : CharacterBody2D
 	private int _hazardTicks;
 	private Vector2 _entryPosition; // wLinkMapEntryPosition
 
-	[ExportGroup("Hazards")]
-	[Export] public ScreenScroller Scroller { get; set; }
-	[Export] public AudioStream FallSound { get; set; } // player_fall.wav
-	[Export] public AudioStream DrownSound { get; set; }
-	[Export] public AudioStream LedgeHopSound { get; set; }
-
 	private bool _ledgeHop;
 	public bool IsLedgeHopping => _ledgeHop && InAir;
 	public bool IsInHazard => _hazard != Hazard.None;
@@ -167,6 +160,20 @@ public partial class Player : CharacterBody2D
 	// pits
 	private const int PitMaxSlipping = 24;
 	private int _pitTicks;
+
+	// SFX
+	[ExportGroup("SFX")]
+	[Export] public AudioStream JumpSound { get; set; }
+	[Export] public AudioStream LandSound { get; set; }
+	[Export] public AudioStream BootsSound { get; set; }
+	[Export] public AudioStream BootsBumpSound { get; set; }
+	[Export] public AudioStream GotItemSound { get; set; }
+	[Export] public AudioStream ChestSound { get; set; }
+	[Export] public AudioStream WadeSound { get; set; }
+	[Export] public AudioStream FallSound { get; set; } 
+	[Export] public AudioStream DrownSound { get; set; }
+	[Export] public AudioStream LedgeHopSound { get; set; }
+	[Export] public AudioStream GotItemFanfare { get; set; }
 
 	// dpad struct to handle movement
 	private readonly record struct DPad(bool Right, bool Left, bool Up, bool Down)
@@ -183,6 +190,7 @@ public partial class Player : CharacterBody2D
 
 	public override void _Ready()
 	{
+		AddToGroup("player");
 		_sprite = GetNode<AnimatedSprite2D>("Sprite");
 		GlobalPosition = GlobalPosition.Round();
 		_sword = GetNode<SwordSprite>("Sword");
@@ -311,14 +319,8 @@ public partial class Player : CharacterBody2D
 
 		// mimics LADX wall slide
 		bool blocked = false;
-		if (whole.X != 0) {
-			var hit = MoveAndCollide(new Vector2(whole.X, 0));
-			if (hit != null && hit.GetNormal().Dot(_facing) < 0) blocked = true;
-		}
-		if (whole.Y != 0) {
-			var hit = MoveAndCollide(new Vector2(0, whole.Y));
-			if (hit != null && hit.GetNormal().Dot(_facing) < 0) blocked = true;
-		}
+		if (whole.X != 0) blocked |= MoveAxis(new Vector2(whole.X, 0));
+		if (whole.Y != 0) blocked |= MoveAxis(new Vector2(0, whole.Y));
 
 		bool slashed = false;
 		if (IsDashing && SwordForward)
@@ -380,6 +382,29 @@ public partial class Player : CharacterBody2D
 		}
 		
 		_sprite.SpeedScale = !bootsActive ? 1f : (!IsDashing && dpad.Count > 0) ? 3f : 2f;
+	}
+	
+	private bool MoveAxis(Vector2 motion) {
+		KinematicCollision2D hit = MoveAndCollide(motion);
+		if (hit == null) return false;
+		
+		TryCornerNudge(motion);
+		return hit.GetNormal().Dot(_facing) < 0;
+	}
+	
+	private void TryCornerNudge(Vector2 motion) {
+		Vector2 f = new Vector2(Mathf.Sign(motion.X), Mathf.Sign(motion.Y)); // direction we tried
+		Vector2 c = GlobalPosition + BodyCenter;
+	
+		Vector2 lead   = c + new Vector2(f.X * (BodyHalf.X + 1), f.Y * (BodyHalf.Y + 1));
+		Vector2 spread = new Vector2(Mathf.Abs(f.Y) * (BodyHalf.X), Mathf.Abs(f.X) * (BodyHalf.Y));
+	
+		bool high = IsSolidAt(lead + spread);  // right corner (vertical move) / lower corner (horizontal)
+		bool low  = IsSolidAt(lead - spread);
+		if (high == low) return;
+	
+		// Move toward the free corner: along +spread if the "low" corner is the solid one.
+		MoveAndCollide((low ? spread : -spread).Sign());
 	}
 
 	// Facing only changes when exactly one direction is held (otherwise it's kept)
@@ -491,9 +516,9 @@ public partial class Player : CharacterBody2D
 			cam.Shake(BounceScreenShakeFrames, vertical);
 	}
 	
-	public void StartAir(int vz) {
-		if (InAir)
-			return;
+	public void StartAir(int vz, bool jumpSound = false) {
+		if (InAir) return;
+		if (jumpSound) PlayOneShot(JumpSound);
 			
 		InAir = true;
 		_z = 0;
@@ -597,7 +622,7 @@ public partial class Player : CharacterBody2D
 		UpdateAir();
 		UpdateTerrain();
 		if (UpdateHazards()) return;
-		
+		if (IsLedgeHopping) return;
 		if (IsGettingItem) { UpdateGetItem(); return; }
 		if (_spinCounter > 0) { UpdateSpin(); return; }
 		if (_swingFrame >= 0) { UpdateSwing(); return; }
@@ -635,13 +660,14 @@ public partial class Player : CharacterBody2D
 		ItemId? contents = ChestContents.For(
 			MapManager.Instance.CurrentMapId,
 			MapManager.Instance.Scroller.CurrentRoom);
-		if (contents is not ItemId item) return false;      // no entry: leave the chest closed
+		if (contents is not ItemId item) return false; // no entry: leave the chest closed
 		if (!ItemGrants.Give(item)) return false;
 	
 		InteractiveTiles.Instance.TryInteract(probe, Interaction.Open);
 	
 		Texture2D icon = ItemCatalog.Load()?.Get(item)?.WorldSprite;
-		BeginGetItem(icon, ItemIconMaterial, ItemMessages.KeysFor(item, false));
+		PlayOneShot(ChestSound);
+		BeginGetItem(item, icon, ItemIconMaterial, ItemMessages.KeysFor(item, false));
 		return true;
 	}
 
@@ -834,9 +860,11 @@ public partial class Player : CharacterBody2D
 
 	private bool ThrowPressed() => Input.IsActionJustPressed(ActionFor(_carryButton));
 	
-	public void BeginGetItem(Texture2D icon, Material material, params string[] messageKeys)
+	public void BeginGetItem(ItemId item, Texture2D icon, Material material, params string[] messageKeys)
 	{
-		_getItemTick = 1;
+		ItemEntry entry = ItemCatalog.Load()?.Get(item);
+		_getItemSound = entry?.GetSound ?? GotItemSound;
+		_getItemFanfare = entry?.GetSoundIsFanfare ?? false;
 		_getItemKeys.Clear();
 		foreach (string key in messageKeys)
 			if (!string.IsNullOrEmpty(key))
@@ -859,8 +887,10 @@ public partial class Player : CharacterBody2D
 		float t = Mathf.Min(_getItemTick, GetItemRiseTicks) / (float)GetItemRiseTicks;
 		_heldIcon.Position = HeldItemTop * t + new Vector2(0, Sink);
 	
-		if (_getItemTick == GetItemJingleTick)
-			_jingle = PlayOneShot(GotItemSound);
+		if (_getItemTick == GetItemJingleTick) {
+			if (_getItemFanfare) MusicManager.Instance.PlayJingle(_getItemSound);
+			else _jingle = Sfx.Play(_getItemSound);
+		}
 	
 		if (_getItemTick >= GetItemTextTick && !_getItemBoxOpen && !JingleStillPlaying())
 		{
@@ -1119,15 +1149,5 @@ public partial class Player : CharacterBody2D
 		ShowFrame("falling", Mathf.Min(slot, 2));
 	}
 
-	public AudioStreamPlayer PlayOneShot(AudioStream sound)
-	{
-		if (sound == null)
-			return null;
-
-		AudioStreamPlayer p = new AudioStreamPlayer { Stream = sound };
-		p.Finished += p.QueueFree;
-		AddChild(p);
-		p.Play();
-		return p;
-	}
+	public AudioStreamPlayer PlayOneShot(AudioStream sound) => Sfx.Play(sound);
 }

@@ -25,13 +25,7 @@ public partial class Explosion : Node2D
 		PlayExplosionSound();
 	}
 	
-	private void PlayExplosionSound()
-	{
-		AudioStreamPlayer sound = new AudioStreamPlayer { Stream = ExplosionSound };
-		sound.Finished += sound.QueueFree;
-		GetParent().AddChild(sound);
-		sound.Play();
-	}
+	private void PlayExplosionSound() => Sfx.Play(ExplosionSound);
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Process(double delta)

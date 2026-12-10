@@ -336,14 +336,5 @@ public partial class TextBox : CanvasLayer
 		return playerY < Scroller.RoomSize.Y / 2f;
 	}
 	
-	public void PlaySound(AudioStream sound)
-	{
-		if (sound == null)
-			return;
-
-		AudioStreamPlayer p = new AudioStreamPlayer { Stream = sound };
-		p.Finished += p.QueueFree;
-		AddChild(p);
-		p.Play();
-	}
+	public void PlaySound(AudioStream sound) => Sfx.Play(sound);
 }

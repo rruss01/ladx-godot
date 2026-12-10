@@ -2,22 +2,12 @@ using Godot;
 
 public enum DropKind { Heart, Rupee }
 
-// A heart or rupee lying on the ground after a bush is cut. One scene per kind:
-//
-//   HeartDrop   (Area2D, this script, Kind = Heart, Amount = 2)
-//   |- CollisionShape2D   (small, about 8x8)
-//   |- Sprite             (Sprite2D named "Sprite")
-//
-// The Area2D's collision MASK must include the layer Link is on (layer/monitoring as in ItemPickup).
 public partial class Droppable : Area2D
 {
 	[Export] public DropKind Kind { get; set; } = DropKind.Heart;
-
-	// Heart: in HALF-hearts. 1 heart = 2.
-	// Rupee: 1.
 	[Export] public int Amount { get; set; } = 2;
-
 	[Export] public AudioStream PickupSound { get; set; }
+	[Export] public bool SwordCanCollect { get; set; } = true;
 
 	// --- The original's timings (60 fps) ---
 	private const int HopSpeed = 16;          // $10: starting upward speed, 1/16 px per tick
@@ -27,9 +17,10 @@ public partial class Droppable : Area2D
 	private const int LifetimeSteps = 128;    // $80: counts down once every 4 ticks (about 8.5 s)
 	private const int BlinkBelowStep = 28;    // $1C: blinks for the last 28 steps (about 1.9 s)
 
-	private Node2D _sprite;
-	private int _age;
-	private int _z16;                         // height above the ground, in 1/16 px
+	private Node2D _sprite, _carrier;
+	private Player _player;
+	private CollisionShape2D _shape;
+	private int _age, _z16;
 	private int _speedZ = HopSpeed;
 	private bool _resting;
 
@@ -37,19 +28,52 @@ public partial class Droppable : Area2D
 	{
 		AddToGroup("droppable"); // ItemDrops clears these when the screen scrolls
 		_sprite = GetNodeOrNull<Node2D>("Sprite");
+		_shape = GetNodeOrNull<CollisionShape2D>("CollisionShape2D");
+		_player = GetTree().GetFirstNodeInGroup("player") as Player;
 	}
 
 	public override void _PhysicsProcess(double delta)
 	{
 		_age++;
 
-		UpdateHop();
+		if (_carrier == null) UpdateHop();
 		UpdateLifetime();
+		if (IsQueuedForDeletion()) return;
+
+		if (_carrier != null) { UpdateCarried(); return; }
 
 		if (_age >= PickupDelayTicks)
 			TryCollect();
 	}
 
+	public Rect2 HitRect()
+	{
+		Vector2 size = _shape?.Shape is RectangleShape2D r ? r.Size : new Vector2(8, 8);
+		Vector2 center = (_shape?.GlobalPosition ?? GlobalPosition) + new Vector2(0, -(_z16 >> 4));
+		return new Rect2(center - size / 2f, size);
+	}
+
+	public bool TryGrab(Node2D carrier, Rect2 carrierRect) {
+		if (_carrier != null || !HitRect().Intersects(carrierRect)) return false;
+		_carrier = carrier;
+		return true;
+	}
+
+	private void UpdateCarried()
+	{
+		// Boomerang gone = caught (or the room changed): this is where we get collected.
+		if (!IsInstanceValid(_carrier) || _carrier.IsQueuedForDeletion())
+		{
+			Collect();
+			return;
+		}
+	
+		GlobalPosition = _carrier.GlobalPosition;   // ride at its center
+		_z16 = 0;
+		if (_sprite != null)
+			_sprite.Position = Vector2.Zero;
+	}
+	
 	// Same order as the original: add speed to height, then apply gravity, then check the ground.
 	private void UpdateHop()
 	{
@@ -100,16 +124,15 @@ public partial class Droppable : Area2D
 	private void TryCollect()
 	{
 		foreach (Node2D body in GetOverlappingBodies())
-		{
-			if (body is Player player)
-			{
-				Collect(player);
-				return;
-			}
-		}
+			if (body is Player) { Collect(); return; }
+		
+		if (SwordCanCollect && IsInstanceValid(_player)
+			&& _player.TryGetSwordHitbox(out Rect2 box) 
+			&& box.Intersects(HitRect()))
+			Collect();
 	}
 
-	private void Collect(Player player)
+	private void Collect()
 	{
 		switch (Kind)
 		{
@@ -125,14 +148,5 @@ public partial class Droppable : Area2D
 		QueueFree();
 	}
 
-	private void PlayPickupSound()
-	{
-		if (PickupSound == null)
-			return;
-
-		AudioStreamPlayer sound = new AudioStreamPlayer { Stream = PickupSound };
-		sound.Finished += sound.QueueFree;
-		GetParent().AddChild(sound);
-		sound.Play();
-	}
+	private void PlayPickupSound() => Sfx.Play(PickupSound);
 }

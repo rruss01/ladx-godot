@@ -27,10 +27,15 @@ public partial class MusicManager : Node
 	[Export] public float FadeSeconds { get; set; } = 0.4f;
 
 	public MusicTrack Current { get; private set; } = MusicTrack.None;
+	public bool JingleActive => _jingleActive;
 
 	private readonly Dictionary<MusicTrack, AudioStream> _streams = new();
 	private AudioStreamPlayer _player;
 	private Tween _fade;
+	private AudioStreamPlayer _jingle;
+	private bool _jingleActive;
+	private AudioStream _queued;
+	private bool _hasQueued;
 
 	// The loaded map's region table (null = this map has a single song) and the room the
 	// table's picture starts at. These replace the old "_overworld" bool: instead of
@@ -46,12 +51,34 @@ public partial class MusicManager : Node
 		foreach (MusicEntry e in Tracks)
 			if (e != null && e.Stream != null)
 				_streams[e.Track] = e.Stream;
-
+		
+		_jingle = new AudioStreamPlayer { Bus = "Music" };
+		_jingle.Finished += OnJingleFinished;
+		AddChild(_jingle);
+		
 		_player = new AudioStreamPlayer { Bus = "Master" };
 		AddChild(_player);
 
 		if (Scroller != null)
 			Scroller.RoomChanged += OnRoomChanged;
+	}
+	
+	public void PlayJingle(AudioStream jingle)
+	{
+		if (jingle == null) return;
+		_fade?.Kill();
+		_player.VolumeDb = 0f;          // a fade might have been mid-way
+		_player.StreamPaused = true;    // remembers the playback position
+		_jingle.Stream = jingle;
+		_jingle.Play();
+		_jingleActive = true;
+	}
+	
+	private void OnJingleFinished()
+	{
+		_jingleActive = false;
+		if (_hasQueued) { _hasQueued = false; Start(_queued); } 
+		else _player.StreamPaused = false; // pick up where we left off
 	}
 
 	public override void _ExitTree()
@@ -105,6 +132,8 @@ public partial class MusicManager : Node
 		if (track != MusicTrack.None && !_streams.TryGetValue(track, out next))
 			GD.PushWarning($"MusicManager: no stream assigned for {track}.");
 
+		if (_jingleActive) { _queued = next; _hasQueued = true; return; }
+		
 		_fade = CreateTween();
 		if (_player.Playing && FadeSeconds > 0f)
 			_fade.TweenProperty(_player, "volume_db", -40f, FadeSeconds);

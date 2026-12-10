@@ -58,3 +58,4 @@ sprite_frames = SubResource("SpriteFrames_7u5we")
 
 [node name="Sound" type="AudioStreamPlayer" parent="." unique_id=788784010]
 stream = ExtResource("4_qljae")
+bus = &"SFX"

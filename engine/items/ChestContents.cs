@@ -40,4 +40,16 @@ public static class ChestContents
 		}
 		return table;
 	}
+	
+	// Anything NOT listed gets the short treasure jingle.
+	private static readonly HashSet<ItemId> LongFanfare = new()
+	{
+		ItemId.PowerBracelet1, ItemId.Shield1, ItemId.Bow, ItemId.Hookshot, ItemId.MagicRod,
+		ItemId.PegasusBoots, ItemId.Ocarina, ItemId.RocsFeather, ItemId.Shovel, ItemId.Sword1,
+		ItemId.Flippers, ItemId.MagnifyingLens, ItemId.TailKey, ItemId.AnglerKey,
+		ItemId.FaceKey, ItemId.BirdKey, ItemId.GoldenLeaf,
+		ItemId.HeartPiece, ItemId.SlimeKey, ItemId.Mushroom,   // floor pickups (toadstool = Mushroom)
+	};
+	
+	public static bool UsesLongFanfare(ItemId item) => LongFanfare.Contains(item);
 }

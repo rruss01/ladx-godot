@@ -21,6 +21,7 @@ public partial class MapManager : Node
 	[Export] public AnimatedTiles Animated { get; set; }
 	[Export] public WarpManager Warps { get; set; }
 	[Export] public TerrainMap Terrain { get; set; }
+	[Export] public PickupSpawner Pickups { get; set; }
 
 	[ExportGroup("Starting point")]
 	[Export(PropertyHint.File, "*.tscn")] public string StartMap { get; set; } = "";
@@ -188,6 +189,7 @@ public partial class MapManager : Node
 			Animated?.SetMap(_current);
 			Terrain?.SetMap(_current);
 			Warps?.SetMap(_current);
+			Pickups?.SetMap(_current);
 
 			// Music: the map decides. A map with a MusicRegions table picks by room, any other map
 			// has one song. Play() ignores a song that is already playing, so e.g. two caves in a
@@ -215,16 +217,7 @@ public partial class MapManager : Node
 	// Fire and forget, like InventoryMenu.PlaySound. The player is a child of this node, which
 	// runs while the tree is paused (see _Ready), so the sound keeps playing through the
 	// transition instead of freezing with everything else.
-	private void PlaySound(AudioStream stream)
-	{
-		if (stream == null)
-			return;
-
-		AudioStreamPlayer player = new AudioStreamPlayer { Stream = stream, Bus = SoundBus };
-		player.Finished += player.QueueFree;
-		AddChild(player);
-		player.Play();
-	}
+	private void PlaySound(AudioStream stream) => Sfx.Play(stream);
 
 	private void SetFade(float alpha)
 	{

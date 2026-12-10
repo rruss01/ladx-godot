@@ -17,7 +17,6 @@ public partial class InventoryMenu : CanvasLayer
 	[Export] public AudioStream MenuClose { get; set; }
 	[Export] public AudioStream CursorMove { get; set; }
 	[Export] public AudioStream CursorSelect { get; set; }
-	[Export] public StringName Bus { get; set; } = "Master";
 
 	[ExportGroup("Fade to white (frames)")]
 	[Export] public int FadeOutFrames { get; set; } = 16;  // screen -> white
@@ -64,15 +63,7 @@ public partial class InventoryMenu : CanvasLayer
 		GetParent().CallDeferred(Node.MethodName.AddChild, fadeLayer);
 	}
 	
-	private void PlaySound(AudioStream stream) {
-		if (stream == null)
-			return;
- 
-		AudioStreamPlayer player = new AudioStreamPlayer { Stream = stream, Bus = Bus };
-		player.Finished += player.QueueFree;
-		AddChild(player);
-		player.Play();
-	}
+	private void PlaySound(AudioStream stream) => Sfx.Play(stream);
 
 	public override void _Process(double delta)
 	{

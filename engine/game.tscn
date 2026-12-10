@@ -4,9 +4,10 @@
 [ext_resource type="TileSet" uid="uid://djhvcdg1wnx27" path="res://assets/maps/collision/solid.tres" id="2_8ri5x"]
 [ext_resource type="PackedScene" uid="uid://20rjv10got0b" path="res://player/player.tscn" id="3_kavxk"]
 [ext_resource type="Script" uid="uid://dah5f1vnf3lhy" path="res://engine/ScreenScroller.cs" id="4_e35ml"]
-[ext_resource type="AudioStream" uid="uid://bspg7a612nblr" path="res://audio/sfx/player/player_run.wav" id="4_ge6t4"]
-[ext_resource type="Shader" uid="uid://il72mqa4jqiu" path="res://shaders/palette_swap.gdshader" id="4_o8vf0"]
+[ext_resource type="AudioStream" uid="uid://b6hqa5sxjwucy" path="res://audio/sfx/player/player_jump.wav" id="4_o8vf0"]
 [ext_resource type="Script" uid="uid://dw7pfqatjxexr" path="res://engine/CollisionLoader.cs" id="5_kefuq"]
+[ext_resource type="AudioStream" uid="uid://xr8c0edjws5t" path="res://audio/sfx/player/events/chest_open.wav" id="5_ptdrr"]
+[ext_resource type="AudioStream" uid="uid://c0wlvojiyjtde" path="res://audio/sfx/player/events/fanfare_item_extended.wav" id="6_2hnnv"]
 [ext_resource type="Script" uid="uid://cs7m75wf7gqab" path="res://engine/InteractiveTiles.cs" id="6_ukri2"]
 [ext_resource type="Texture2D" uid="uid://h1y2esslh1fy" path="res://assets/fx/leaf.png" id="7_2p33s"]
 [ext_resource type="Texture2D" uid="uid://drrj7bxtlt7os" path="res://assets/fx/broken_rock.png" id="8_8ri5x"]
@@ -67,6 +68,7 @@
 [ext_resource type="AudioStream" uid="uid://csui4jyg4n5hg" path="res://audio/music/dungeon/evil_eagle_battle.ogg" id="62_ptdrr"]
 [ext_resource type="AudioStream" uid="uid://byy686sp8n375" path="res://audio/music/dungeon/turtle_rock.ogg" id="63_2hnnv"]
 [ext_resource type="AudioStream" uid="uid://cqq26esxy55ft" path="res://audio/music/overworld/file_select.ogg" id="64_3xoqy"]
+[ext_resource type="Script" uid="uid://dwgjolep06ute" path="res://engine/items/PickupSpawner.cs" id="66_ge6t4"]
 [ext_resource type="Script" uid="uid://d0o0ntqgi3gfu" path="res://engine/TerrainMap.cs" id="66_okfbt"]
 
 [sub_resource type="Resource" id="Resource_7530g"]
@@ -238,9 +240,10 @@ collision_visibility_mode = 2
 [node name="Player" parent="." unique_id=1190535338 node_paths=PackedStringArray("Scroller") instance=ExtResource("3_kavxk")]
 position = Vector2(90, 91)
 motion_mode = 1
-PaletteShader = ExtResource("4_o8vf0")
-LandSound = ExtResource("4_ge6t4")
 Scroller = NodePath("../ScreenScroller")
+JumpSound = ExtResource("4_o8vf0")
+ChestSound = ExtResource("5_ptdrr")
+GotItemFanfare = ExtResource("6_2hnnv")
 
 [node name="ScreenScroller" type="Camera2D" parent="." unique_id=1437178914 node_paths=PackedStringArray("Target", "Warps")]
 script = ExtResource("4_e35ml")
@@ -278,7 +281,7 @@ Scroller = NodePath("../ScreenScroller")
 HeartScene = ExtResource("12_2p33s")
 RupeeScene = ExtResource("12_ukri2")
 
-[node name="MapManager" type="Node" parent="." unique_id=1531493602 node_paths=PackedStringArray("MapRoot", "Scroller", "Collision", "Tiles", "Animated", "Warps", "Terrain")]
+[node name="MapManager" type="Node" parent="." unique_id=1531493602 node_paths=PackedStringArray("MapRoot", "Scroller", "Collision", "Tiles", "Animated", "Warps", "Terrain", "Pickups")]
 script = ExtResource("9_8ri5x")
 MapRoot = NodePath("../CurrentMap")
 Scroller = NodePath("../ScreenScroller")
@@ -287,6 +290,7 @@ Tiles = NodePath("../InteractiveTiles")
 Animated = NodePath("../AnimatedTiles")
 Warps = NodePath("../WarpManager")
 Terrain = NodePath("../TerrainMap")
+Pickups = NodePath("../PickupSpawner")
 StartMap = "uid://ffsh41po7lb3"
 StartRoom = Vector2i(2, 10)
 StartScreenPosition = Vector2i(88, 92)
@@ -310,6 +314,10 @@ Scroller = NodePath("../ScreenScroller")
 [node name="MusicManager" type="Node" parent="." unique_id=681281925 node_paths=PackedStringArray("Scroller")]
 script = ExtResource("31_hpu6b")
 Tracks = Array[ExtResource("32_vae2l")]([SubResource("Resource_7530g"), SubResource("Resource_rjwnk"), SubResource("Resource_wsdf4"), SubResource("Resource_4akcr"), SubResource("Resource_h10dc"), SubResource("Resource_vae2l"), SubResource("Resource_v2ahj"), SubResource("Resource_l5u62"), SubResource("Resource_vw3e5"), SubResource("Resource_ouy2d"), SubResource("Resource_8s3fr"), SubResource("Resource_2g2ts"), SubResource("Resource_q13ld"), SubResource("Resource_jn4kc"), SubResource("Resource_geb6c"), SubResource("Resource_h7c73"), SubResource("Resource_dib8j"), SubResource("Resource_wodsf"), SubResource("Resource_pgd06"), SubResource("Resource_kyirt"), SubResource("Resource_176cm"), SubResource("Resource_0dmh1"), SubResource("Resource_aq0hs"), SubResource("Resource_dkk7e"), SubResource("Resource_hq6fp"), SubResource("Resource_puub1")])
+Scroller = NodePath("../ScreenScroller")
+
+[node name="PickupSpawner" type="Node" parent="." unique_id=964669948 node_paths=PackedStringArray("Scroller")]
+script = ExtResource("66_ge6t4")
 Scroller = NodePath("../ScreenScroller")
 
 [node name="TerrainMap" type="Node" parent="." unique_id=1424888719 node_paths=PackedStringArray("Scroller")]

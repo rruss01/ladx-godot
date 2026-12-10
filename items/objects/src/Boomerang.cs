@@ -27,8 +27,7 @@ public partial class Boomerang : CharacterBody2D
 	private Phase _phase = Phase.Thrown;
 	private Vector2I _velocity;             // 1/16 px per tick
 	private Vector2I _subpixel = Vector2I.Zero;
-	private int _ticksLeft;                 // outbound ticks remaining
-	private int _age;
+	private int _ticksLeft, _age;
 	private bool _hitPlainWall;             // this tick's hit included a wall that isn't an interactive tile
 
 	private AnimatedSprite2D _sprite;
@@ -56,13 +55,13 @@ public partial class Boomerang : CharacterBody2D
 		if (_sprite != null)
 		{
 			_sprite.Animation = "default";
-			_sprite.Pause(); // we pick the frame ourselves so it stays in step with the physics
+			_sprite.Pause();
 		}
 	}
 
 	public override void _PhysicsProcess(double delta)
 	{
-		// fake loop
+		// loop
 		if (SoundEveryTicks > 0 && _age % SoundEveryTicks == 0)
 			_sound?.Play();
 
@@ -79,6 +78,7 @@ public partial class Boomerang : CharacterBody2D
 
 		// Order matches the original: move first, then run the state logic.
 		bool hitWall = Move();
+		GrabDroppables();
 
 		if (_phase == Phase.Thrown)
 			UpdateThrown(hitWall);
@@ -175,11 +175,24 @@ public partial class Boomerang : CharacterBody2D
 		return true;
 	}
 
-	// Cuts whatever slashable tile is under the boomerang's center
-	private void CutTileUnderneath()
+	private void GrabDroppables()
 	{
-		InteractiveTiles.Instance?.TryInteract(GlobalPosition, Interaction.Slash, 0, false);
+		Rect2 rang = HitRect();
+		foreach (Node node in GetTree().GetNodesInGroup("droppable"))
+			if (node is Droppable d && d.TryGrab(this, rang) && _phase == Phase.Thrown)
+				_ticksLeft = 0;
 	}
+
+	private Rect2 HitRect()
+	{	
+		CollisionShape2D cs = GetNode<CollisionShape2D>("CollisionShape2D");
+		Vector2 size = ((RectangleShape2D)cs.Shape).Size;
+		return new Rect2(cs.GlobalPosition - size / 2f, size);
+	}	
+
+	// Cuts whatever slashable tile is under the boomerang's center
+	private void CutTileUnderneath() =>	
+		InteractiveTiles.Instance?.TryInteract(GlobalPosition, Interaction.Slash, 0, false);
 
 	// The LONGER axis gets exactly 'length', the shorter axis gets the proportional share. 
 	// So a diagonal return is faster than a straight one.
@@ -205,11 +218,5 @@ public partial class Boomerang : CharacterBody2D
 		return new Vector2I(sx, sy);
 	}
 
-	private void PlayClink()
-	{
-		AudioStreamPlayer clink = new AudioStreamPlayer { Stream = ClinkSound };
-		clink.Finished += clink.QueueFree;
-		GetParent().AddChild(clink);
-		clink.Play();
-	}
+	private void PlayClink() => Sfx.Play(ClinkSound);
 }

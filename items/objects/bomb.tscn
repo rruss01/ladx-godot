@@ -43,7 +43,6 @@ motion_mode = 1
 script = ExtResource("1_uvpb1")
 BombSound = ExtResource("2_bwkgg")
 ExplosionScene = ExtResource("3_syvda")
-BounceSound = ExtResource("2_bwkgg")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=917842435]
 visible = false

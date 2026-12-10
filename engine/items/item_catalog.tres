@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cyy4fj236l3ru" path="res://engine/items/ItemEntry.cs" id="1_vh15e"]
 [ext_resource type="Script" uid="uid://ceyfrs8n1xclf" path="res://engine/items/ItemCatalog.cs" id="2_icint"]
 [ext_resource type="Texture2D" uid="uid://bkx1jm37sh3v2" path="res://assets/items/textures/bracelet1.tres" id="2_il0jn"]
+[ext_resource type="AudioStream" uid="uid://c0wlvojiyjtde" path="res://audio/sfx/player/events/fanfare_item_extended.wav" id="2_xff72"]
 [ext_resource type="Texture2D" uid="uid://5v34jlboome" path="res://assets/items/textures/shield1.tres" id="3_u2vrk"]
 [ext_resource type="Texture2D" uid="uid://efmswktuv4ox" path="res://assets/items/textures/bow.tres" id="4_fbpb4"]
 [ext_resource type="Texture2D" uid="uid://df5glwyk3h8gd" path="res://assets/items/textures/hookshot.tres" id="5_bwwmx"]
@@ -14,6 +15,7 @@
 [ext_resource type="Texture2D" uid="uid://ca0n3njtg45bp" path="res://assets/items/textures/magic_powder.tres" id="11_o0jkc"]
 [ext_resource type="Texture2D" uid="uid://b6xegvdcbg5e6" path="res://assets/items/textures/bomb.tres" id="12_nb5ko"]
 [ext_resource type="Texture2D" uid="uid://byi8nhdox03v" path="res://assets/items/textures/sword1.tres" id="13_c381h"]
+[ext_resource type="AudioStream" uid="uid://dn2owqsbtu8rw" path="res://audio/sfx/player/events/get_sword.wav" id="14_457qi"]
 [ext_resource type="Texture2D" uid="uid://c37l7gi7nq4l2" path="res://assets/items/textures/flippers.tres" id="14_yr5je"]
 [ext_resource type="Texture2D" uid="uid://ci7q33c6bxxpw" path="res://assets/items/textures/health_potion.tres" id="15_rgmij"]
 [ext_resource type="Texture2D" uid="uid://bnbeppddiui2v" path="res://assets/items/textures/tail_key.tres" id="16_vpwu6"]
@@ -55,60 +57,80 @@
 [sub_resource type="Resource" id="Resource_hffd8"]
 script = ExtResource("1_vh15e")
 WorldSprite = ExtResource("2_il0jn")
+GetSound = ExtResource("2_xff72")
+GetSoundIsFanfare = true
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_0dwdq"]
 script = ExtResource("1_vh15e")
 Id = 1
 WorldSprite = ExtResource("3_u2vrk")
+GetSound = ExtResource("2_xff72")
+GetSoundIsFanfare = true
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_dgfyk"]
 script = ExtResource("1_vh15e")
 Id = 2
 WorldSprite = ExtResource("4_fbpb4")
+GetSound = ExtResource("2_xff72")
+GetSoundIsFanfare = true
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_26tum"]
 script = ExtResource("1_vh15e")
 Id = 3
 WorldSprite = ExtResource("5_bwwmx")
+GetSound = ExtResource("2_xff72")
+GetSoundIsFanfare = true
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_81e5e"]
 script = ExtResource("1_vh15e")
 Id = 4
 WorldSprite = ExtResource("6_wuyn3")
+GetSound = ExtResource("2_xff72")
+GetSoundIsFanfare = true
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_l4cwx"]
 script = ExtResource("1_vh15e")
 Id = 5
 WorldSprite = ExtResource("7_0xs8q")
+GetSound = ExtResource("2_xff72")
+GetSoundIsFanfare = true
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_3m505"]
 script = ExtResource("1_vh15e")
 Id = 6
 WorldSprite = ExtResource("8_q0h7x")
+GetSound = ExtResource("2_xff72")
+GetSoundIsFanfare = true
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_kjd3h"]
 script = ExtResource("1_vh15e")
 Id = 7
 WorldSprite = ExtResource("9_anujx")
+GetSound = ExtResource("2_xff72")
+GetSoundIsFanfare = true
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_ir230"]
 script = ExtResource("1_vh15e")
 Id = 8
 WorldSprite = ExtResource("10_6sr8w")
+GetSound = ExtResource("2_xff72")
+GetSoundIsFanfare = true
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_fxftm"]
 script = ExtResource("1_vh15e")
 Id = 9
 WorldSprite = ExtResource("11_o0jkc")
+GetSound = ExtResource("2_xff72")
+GetSoundIsFanfare = true
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_d8x1g"]
@@ -121,12 +143,16 @@ metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 script = ExtResource("1_vh15e")
 Id = 11
 WorldSprite = ExtResource("13_c381h")
+GetSound = ExtResource("14_457qi")
+GetSoundIsFanfare = true
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_lsywx"]
 script = ExtResource("1_vh15e")
 Id = 12
 WorldSprite = ExtResource("14_yr5je")
+GetSound = ExtResource("2_xff72")
+GetSoundIsFanfare = true
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_wn0dj"]
@@ -251,18 +277,24 @@ metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 script = ExtResource("1_vh15e")
 Id = 66
 WorldSprite = ExtResource("29_t6hfi")
+GetSound = ExtResource("2_xff72")
+GetSoundIsFanfare = true
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_wpwwt"]
 script = ExtResource("1_vh15e")
 Id = 67
 WorldSprite = ExtResource("30_m832a")
+GetSound = ExtResource("2_xff72")
+GetSoundIsFanfare = true
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_qh8y5"]
 script = ExtResource("1_vh15e")
 Id = 68
 WorldSprite = ExtResource("31_28ilx")
+GetSound = ExtResource("2_xff72")
+GetSoundIsFanfare = true
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_l6ypa"]

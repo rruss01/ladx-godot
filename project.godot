@@ -15,10 +15,15 @@ run/main_scene="uid://dtblt8g3o488a"
 config/features=PackedStringArray("4.7", "C#", "Forward Plus")
 config/icon="res://icon.svg"
 
+[audio]
+
+buses/default_bus_layout="uid://c8t76xjhnvljx"
+
 [autoload]
 
 Inventory="*uid://d3bpjpcxdd1w7"
 GameState="*uid://ctv1xiq7d75po"
+Sfx="*uid://bdpgvjgd410ii"
 
 [display]
 
