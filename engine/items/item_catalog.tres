@@ -38,12 +38,15 @@
 [ext_resource type="Texture2D" uid="uid://ymqmrut5ed5r" path="res://assets/items/textures/heart_container.tres" id="33_xxjc0"]
 [ext_resource type="Texture2D" uid="uid://d3p5umg01adbu" path="res://assets/items/textures/piece_of_power.tres" id="34_cnp7r"]
 [ext_resource type="Texture2D" uid="uid://8kbftxc4v83k" path="res://assets/items/textures/guardian_acorn.tres" id="35_dvjtd"]
+[ext_resource type="AudioStream" uid="uid://b30g5no7bqgh3" path="res://audio/sfx/player/events/fanfare_heartcontainer.wav" id="35_wpwwt"]
+[ext_resource type="AudioStream" uid="uid://cutm1154bosv3" path="res://audio/sfx/player/events/get_powerup.wav" id="36_apttj"]
 [ext_resource type="Texture2D" uid="uid://ehds0te3sr7p" path="res://assets/items/textures/slime_key.tres" id="36_nhglh"]
 [ext_resource type="Texture2D" uid="uid://ceohk1u2fle38" path="res://assets/items/textures/trade_yoshi_doll.tres" id="37_ba7pa"]
 [ext_resource type="Texture2D" uid="uid://dsamhh884tas1" path="res://assets/items/textures/trade_ribbon.tres" id="38_xff72"]
 [ext_resource type="Texture2D" uid="uid://b2neivp7642tl" path="res://assets/items/textures/trade_dog_food.tres" id="39_457qi"]
 [ext_resource type="Texture2D" uid="uid://cb31yk8816iy3" path="res://assets/items/textures/trade_bananas.tres" id="40_apttj"]
 [ext_resource type="Texture2D" uid="uid://bmd1l1of5hp01" path="res://assets/items/textures/trade_stick.tres" id="41_iq4bb"]
+[ext_resource type="AudioStream" uid="uid://beox7w7wrpor5" path="res://audio/sfx/player/events/get_sireninstrument.wav" id="41_qh8y5"]
 [ext_resource type="Texture2D" uid="uid://b7ghb0pcchwi" path="res://assets/items/textures/trade_honeycomb.tres" id="42_wpwwt"]
 [ext_resource type="Texture2D" uid="uid://b0exnd13s2y54" path="res://assets/items/textures/trade_pineapple.tres" id="43_qh8y5"]
 [ext_resource type="Texture2D" uid="uid://cbsdie4tucf5m" path="res://assets/items/textures/trade_hibiscus.tres" id="44_l6ypa"]
@@ -158,6 +161,7 @@ metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 [sub_resource type="Resource" id="Resource_wn0dj"]
 script = ExtResource("1_vh15e")
 Id = 13
+GetSound = ExtResource("2_xff72")
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_1fasj"]
@@ -266,6 +270,8 @@ metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 script = ExtResource("1_vh15e")
 Id = 64
 WorldSprite = ExtResource("28_q4a0y")
+GetSound = ExtResource("2_xff72")
+GetSoundIsFanfare = true
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_apttj"]
@@ -301,30 +307,39 @@ metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 script = ExtResource("1_vh15e")
 Id = 73
 WorldSprite = ExtResource("32_tkw8x")
+GetSound = ExtResource("2_xff72")
+GetSoundIsFanfare = true
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_krjib"]
 script = ExtResource("1_vh15e")
 Id = 74
 WorldSprite = ExtResource("33_xxjc0")
+GetSound = ExtResource("35_wpwwt")
+GetSoundIsFanfare = true
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_p1l1k"]
 script = ExtResource("1_vh15e")
 Id = 75
 WorldSprite = ExtResource("34_cnp7r")
+GetSound = ExtResource("36_apttj")
+GetSoundIsFanfare = true
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_lvgj1"]
 script = ExtResource("1_vh15e")
 Id = 76
 WorldSprite = ExtResource("35_dvjtd")
+GetSound = ExtResource("36_apttj")
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_ns26u"]
 script = ExtResource("1_vh15e")
 Id = 77
 WorldSprite = ExtResource("36_nhglh")
+GetSound = ExtResource("2_xff72")
+GetSoundIsFanfare = true
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_7siap"]
@@ -345,41 +360,57 @@ metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 [sub_resource type="Resource" id="Resource_vpwu6"]
 script = ExtResource("1_vh15e")
 Id = 88
+GetSound = ExtResource("41_qh8y5")
+GetSoundIsFanfare = true
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_0juuj"]
 script = ExtResource("1_vh15e")
 Id = 89
+GetSound = ExtResource("41_qh8y5")
+GetSoundIsFanfare = true
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_782c8"]
 script = ExtResource("1_vh15e")
 Id = 90
+GetSound = ExtResource("41_qh8y5")
+GetSoundIsFanfare = true
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_wt7m0"]
 script = ExtResource("1_vh15e")
 Id = 91
+GetSound = ExtResource("41_qh8y5")
+GetSoundIsFanfare = true
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_rb1lf"]
 script = ExtResource("1_vh15e")
 Id = 92
+GetSound = ExtResource("41_qh8y5")
+GetSoundIsFanfare = true
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_q4a0y"]
 script = ExtResource("1_vh15e")
 Id = 93
+GetSound = ExtResource("41_qh8y5")
+GetSoundIsFanfare = true
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_t6hfi"]
 script = ExtResource("1_vh15e")
 Id = 94
+GetSound = ExtResource("41_qh8y5")
+GetSoundIsFanfare = true
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_315a2"]
 script = ExtResource("1_vh15e")
 Id = 95
+GetSound = ExtResource("41_qh8y5")
+GetSoundIsFanfare = true
 metadata/_custom_type_script = "uid://cyy4fj236l3ru"
 
 [sub_resource type="Resource" id="Resource_jwxas"]

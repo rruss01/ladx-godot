@@ -862,6 +862,7 @@ public partial class Player : CharacterBody2D
 	
 	public void BeginGetItem(ItemId item, Texture2D icon, Material material, params string[] messageKeys)
 	{
+		_getItemTick = 1;
 		ItemEntry entry = ItemCatalog.Load()?.Get(item);
 		_getItemSound = entry?.GetSound ?? GotItemSound;
 		_getItemFanfare = entry?.GetSoundIsFanfare ?? false;
