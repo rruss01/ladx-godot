@@ -594,6 +594,7 @@ public partial class Player : CharacterBody2D
 
 		if (!IsCarrying)
 		{
+			if (TryOpenChest())
 			foreach (ItemButton button in Buttons) {
 				if (!Input.IsActionJustPressed(ActionFor(button))) { continue; }
 				Inventory.Instance.GetEquipped(button)?.OnPress(this, button);
@@ -607,6 +608,28 @@ public partial class Player : CharacterBody2D
 		
 		if (!_canMove) { return; }
 		UpdateMovement();
+	}
+	
+	private bool TryOpenChest() {
+		if (InAir || _facing != Vector2I.Up) return false;
+		if (!Input.IsActionJustPressed("button_a") && !Input.IsActionJustPressed("button_b")) return false;
+		
+		Vector2 probe = SwordHitbox.TileProbePoint(_facing, GlobalPosition + SpriteTopLeftOffset);
+
+		// Ask first, change later
+		if (InteractiveTiles.Instance?.CanInteract(probe, Interaction.Open) != true) return false;
+	
+		ItemId? contents = ChestContents.For(
+			MapManager.Instance.CurrentMapId,
+			MapManager.Instance.Scroller.CurrentRoom);
+		if (contents is not ItemId item) return false;      // no entry: leave the chest closed
+		if (!ItemGrants.Give(item)) return false;
+	
+		InteractiveTiles.Instance.TryInteract(probe, Interaction.Open);
+	
+		Texture2D icon = ItemCatalog.Load()?.Get(item)?.WorldSprite;
+		BeginGetItem(icon, null, ItemMessages.KeysFor(item, false));
+		return true;
 	}
 
 	private void UpdateSwordPoke(DPad dpad, bool blocked) {

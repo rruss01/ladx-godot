@@ -4,17 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://bldx51xppb1r8" path="res://assets/maps/tail_cave.png" id="2_70vch"]
 [ext_resource type="Texture2D" uid="uid://khgcdym0tdtm" path="res://assets/maps/collision/tail_cave-collision.png" id="2_tjsqr"]
 [ext_resource type="Texture2D" uid="uid://c0ys67mgfala8" path="res://assets/maps/tiles/tail_cave-tile_ids.png" id="3_tjsqr"]
-[ext_resource type="Script" uid="uid://xmkhe5u77mt4" path="res://engine/WarpData.cs" id="4_0joyu"]
 [ext_resource type="Texture2D" uid="uid://dsyxcl5aystru" path="res://assets/maps/tiles/tail_cave-atlas.png" id="5_0joyu"]
-
-[sub_resource type="Resource" id="Resource_gswwe"]
-script = ExtResource("4_0joyu")
-Room = Vector2i(3, 5)
-Area = Rect2i(64, 112, 32, 16)
-DestinationMap = "uid://ffsh41po7lb3"
-DestinationRoom = Vector2i(3, 13)
-DestinationScreenPosition = Vector2i(104, 34)
-metadata/_custom_type_script = "uid://xmkhe5u77mt4"
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0joyu"]
 texture = ExtResource("2_70vch")
@@ -218,14 +208,14 @@ sources/0 = SubResource("TileSetAtlasSource_71nrd")
 [node name="TailCave" type="Node2D" unique_id=1774674637 node_paths=PackedStringArray("Animated", "Objects")]
 script = ExtResource("1_71cdn")
 MapId = "tail_cave"
-Animated = NodePath("Animated")
 MaxRoom = Vector2i(6, 5)
 CollisionMask = ExtResource("2_tjsqr")
 TileIds = ExtResource("3_tjsqr")
 TileLabels = "res://maps/tail_cave-interactive_tiles.json"
+Animated = NodePath("Animated")
 Objects = NodePath("Objects")
 Music = 13
-Warps = Array[ExtResource("4_0joyu")]([SubResource("Resource_gswwe")])
+WarpTable = "res://maps/data/tail_cave-warps.json"
 
 [node name="Background" type="TileMapLayer" parent="." unique_id=1234633269]
 z_index = -4
