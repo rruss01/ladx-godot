@@ -1,79 +1,1696 @@
 [
-  {"name": "Exit_cave_b_b6", "room": [0, 0], "area": [64, 112, 32, 16], "to": "overworld", "toRoom": [7, 1], "toPos": [56, 50]},
-  {"name": "Exit_cave_b_b7_to_B8", "room": [1, 0], "area": [112, 48, 16, 16], "to": "caves", "toRoom": [2, 0], "toPos": [56, 66]},
-  {"name": "Exit_cave_b_b8_to_B7", "room": [2, 0], "area": [48, 48, 16, 16], "to": "caves", "toRoom": [1, 0], "toPos": [120, 66]},
-  {"name": "Exit_cave_b_b9_to_BA", "room": [3, 0], "area": [96, 64, 16, 16], "to": "caves", "toRoom": [2, 2], "toPos": [136, 66]},
-  {"name": "Exit_cave_b_85_to_84", "room": [4, 0], "area": [64, 48, 16, 16], "to": "caves", "toRoom": [4, 3], "toPos": [72, 112]},
-  {"name": "Exit_cave_b_f3_to_F1", "room": [7, 0], "area": [80, 32, 16, 16], "to": "caves", "toRoom": [6, 1], "toPos": [56, 48]},
-  {"name": "Exit_cave_b_ed_to_EC", "room": [0, 1], "area": [64, 48, 16, 16], "to": "caves", "toRoom": [4, 1], "toPos": [104, 48]},
-  {"name": "Exit_cave_b_ee", "room": [1, 1], "area": [112, 32, 16, 16], "to": "overworld", "toRoom": [7, 0], "toPos": [56, 80]},
-  {"name": "Exit_cave_b_ea", "room": [2, 1], "area": [64, 112, 32, 16], "to": "overworld", "toRoom": [5, 1], "toPos": [136, 64]},
-  {"name": "Exit_cave_b_ec_to_ED", "room": [4, 1], "area": [96, 32, 16, 16], "to": "caves", "toRoom": [0, 1], "toPos": [72, 64]},
-  {"name": "Exit_cave_b_87", "room": [5, 1], "area": [80, 112, 32, 16], "to": "overworld", "toRoom": [15, 1], "toPos": [88, 64]},
-  {"name": "Exit_cave_b_f1_to_F3", "room": [6, 1], "area": [48, 32, 16, 16], "to": "caves", "toRoom": [7, 0], "toPos": [88, 64]},
-  {"name": "Exit_cave_b_f2", "room": [7, 1], "area": [64, 112, 32, 16], "to": "overworld", "toRoom": [13, 0], "toPos": [24, 112]},
-  {"name": "Exit_cave_c_f4", "room": [8, 1], "area": [48, 112, 32, 16], "to": "overworld", "toRoom": [6, 8], "toPos": [24, 64]},
-  {"name": "Exit_cave_b_fe", "room": [0, 2], "area": [64, 112, 32, 16], "to": "overworld", "toRoom": [3, 14], "toPos": [72, 48]},
-  {"name": "Exit_cave_b_ba_to_B9", "room": [2, 2], "area": [128, 48, 16, 16], "to": "caves", "toRoom": [3, 0], "toPos": [104, 82]},
-  {"name": "Exit_cave_b_bb", "room": [3, 2], "area": [64, 112, 32, 16], "to": "overworld", "toRoom": [8, 1], "toPos": [104, 18]},
-  {"name": "Exit_cave_b_bc", "room": [4, 2], "area": [32, 112, 32, 16], "to": "overworld", "toRoom": [8, 1], "toPos": [136, 18]},
-  {"name": "Exit_cave_b_8d_to_9A", "room": [5, 2], "area": [64, 80, 16, 16], "to": "caves", "toRoom": [5, 4], "toPos": [56, 64]},
-  {"name": "Exit_cave_b_f9", "room": [6, 2], "area": [16, 112, 32, 16], "to": "overworld", "toRoom": [13, 1], "toPos": [24, 48]},
-  {"name": "Exit_cave_b_fa", "room": [7, 2], "area": [96, 112, 32, 16], "to": "overworld", "toRoom": [13, 1], "toPos": [120, 80]},
-  {"name": "Exit_cave_b_80", "room": [0, 3], "area": [16, 112, 32, 16], "to": "overworld", "toRoom": [14, 1], "toPos": [56, 16]},
-  {"name": "Exit_cave_b_82", "room": [2, 3], "area": [96, 112, 32, 16], "to": "overworld", "toRoom": [15, 1], "toPos": [40, 16]},
-  {"name": "Exit_cave_b_83", "room": [3, 3], "area": [112, 112, 32, 16], "to": "overworld", "toRoom": [14, 1], "toPos": [120, 16]},
-  {"name": "Exit_cave_b_84_to_85", "room": [4, 3], "area": [64, 96, 16, 16], "to": "caves", "toRoom": [4, 0], "toPos": [72, 64]},
-  {"name": "Exit_cave_b_8c", "room": [5, 3], "area": [80, 112, 32, 16], "to": "overworld", "toRoom": [15, 1], "toPos": [120, 16]},
-  {"name": "Exit_cave_b_88_to_8A", "room": [6, 3], "area": [96, 48, 16, 16], "to": "caves", "toRoom": [7, 3], "toPos": [104, 96]},
-  {"name": "Exit_cave_b_8a_to_88", "room": [7, 3], "area": [96, 80, 16, 16], "to": "caves", "toRoom": [6, 3], "toPos": [104, 64]},
-  {"name": "Exit_cave_water_f4", "room": [8, 3], "area": [80, 96, 16, 16], "to": "overworld", "toRoom": [2, 9], "toPos": [88, 82]},
-  {"name": "Exit_cave_b_90_to_96", "room": [0, 4], "area": [80, 64, 16, 16], "to": "caves", "toRoom": [4, 5], "toPos": [40, 32]},
-  {"name": "Exit_cave_b_92", "room": [2, 4], "area": [32, 112, 32, 16], "to": "overworld", "toRoom": [8, 11], "toPos": [120, 96]},
-  {"name": "Exit_cave_water_e0", "room": [3, 4], "area": [128, 96, 16, 16], "to": "overworld", "toRoom": [6, 14], "toPos": [72, 64]},
-  {"name": "Exit_cave_b_8e", "room": [4, 4], "area": [96, 112, 32, 16], "to": "overworld", "toRoom": [15, 0], "toPos": [72, 80]},
-  {"name": "Exit_cave_b_9a_to_8D", "room": [5, 4], "area": [48, 48, 16, 16], "to": "caves", "toRoom": [5, 2], "toPos": [72, 96]},
-  {"name": "Exit_cave_b_89", "room": [6, 4], "area": [48, 112, 32, 16], "to": "overworld", "toRoom": [9, 1], "toPos": [136, 64]},
-  {"name": "Exit_cave_b_8b", "room": [7, 4], "area": [64, 112, 32, 16], "to": "overworld", "toRoom": [10, 0], "toPos": [24, 112]},
-  {"name": "Exit_cave_water_e7", "room": [8, 4], "area": [64, 0, 16, 16], "to": "overworld", "toRoom": [15, 2], "toPos": [24, 112]},
-  {"name": "Exit_cave_b_93", "room": [1, 5], "area": [32, 112, 32, 16], "to": "overworld", "toRoom": [8, 12], "toPos": [40, 80]},
-  {"name": "Exit_cave_b_95", "room": [3, 5], "area": [96, 112, 32, 16], "to": "overworld", "toRoom": [8, 11], "toPos": [88, 48]},
-  {"name": "Exit_cave_b_96_to_90", "room": [4, 5], "area": [32, 16, 16, 16], "to": "caves", "toRoom": [0, 4], "toPos": [88, 80]},
-  {"name": "Exit_cave_water_e1", "room": [5, 5], "area": [128, 64, 16, 16], "to": "overworld", "toRoom": [2, 5], "toPos": [104, 48]},
-  {"name": "Exit_cave_b_ab", "room": [6, 5], "area": [64, 112, 32, 16], "to": "overworld", "toRoom": [0, 5], "toPos": [136, 50]},
-  {"name": "Exit_cave_water_f7", "room": [8, 5], "area": [128, 80, 16, 16], "to": "overworld", "toRoom": [15, 8], "toPos": [8, 32]},
-  {"name": "Exit_cave_b_98", "room": [0, 6], "area": [96, 80, 16, 16], "to": "overworld", "toRoom": [9, 14], "toPos": [104, 48]},
-  {"name": "Exit_cave_water_e2", "room": [3, 6], "area": [128, 64, 16, 16], "to": "overworld", "toRoom": [4, 0], "toPos": [120, 112]},
-  {"name": "Exit_cave_water_ac", "room": [6, 6], "area": [64, 112, 32, 16], "to": "overworld", "toRoom": [13, 8], "toPos": [56, 32]},
-  {"name": "Exit_cave_b_bd", "room": [7, 6], "area": [64, 112, 32, 16], "to": "overworld", "toRoom": [2, 6], "toPos": [120, 66]},
-  {"name": "Exit_cave_water_ee", "room": [8, 6], "area": [16, 48, 16, 16], "to": "overworld", "toRoom": [3, 0], "toPos": [72, 80]},
-  {"name": "Exit_cave_c_b3", "room": [0, 7], "area": [64, 112, 32, 16], "to": "overworld", "toRoom": [2, 4], "toPos": [56, 66]},
-  {"name": "Exit_cave_b_7e", "room": [3, 7], "area": [80, 112, 32, 16], "to": "overworld", "toRoom": [10, 0], "toPos": [120, 112]},
-  {"name": "Exit_cave_b_f7", "room": [5, 7], "area": [80, 112, 32, 16], "to": "overworld", "toRoom": [13, 12], "toPos": [136, 32]},
-  {"name": "Exit_cave_b_de", "room": [6, 7], "area": [48, 48, 16, 16], "to": "overworld", "toRoom": [5, 7], "toPos": [56, 64]},
-  {"name": "Exit_cave_b_df", "room": [7, 7], "area": [48, 32, 16, 16], "to": "overworld", "toRoom": [6, 7], "toPos": [104, 80]},
-  {"name": "Exit_cave_water_fe", "room": [8, 7], "area": [96, 112, 32, 16], "to": "overworld", "toRoom": [3, 1], "toPos": [88, 16]},
-  {"name": "Exit_cave_c_ae", "room": [0, 8], "area": [64, 112, 32, 16], "to": "overworld", "toRoom": [0, 2], "toPos": [136, 50]},
-  {"name": "Exit_cave_c_af", "room": [1, 8], "area": [64, 112, 32, 16], "to": "overworld", "toRoom": [1, 2], "toPos": [24, 50]},
-  {"name": "Exit_cave_c_c8_to_CA", "room": [2, 8], "area": [128, 16, 16, 16], "to": "caves", "toRoom": [4, 8], "toPos": [40, 32]},
-  {"name": "Exit_cave_c_c9", "room": [3, 8], "area": [112, 112, 32, 16], "to": "overworld", "toRoom": [6, 12], "toPos": [56, 80]},
-  {"name": "Exit_cave_c_ca_to_C8", "room": [4, 8], "area": [32, 16, 16, 16], "to": "caves", "toRoom": [2, 8], "toPos": [136, 32]},
-  {"name": "Exit_cave_c_cd", "room": [5, 8], "area": [64, 112, 32, 16], "to": "overworld", "toRoom": [4, 8], "toPos": [152, 98]},
-  {"name": "Exit_cave_water_fd", "room": [6, 8], "area": [80, 64, 16, 16], "to": "overworld", "toRoom": [8, 7], "toPos": [40, 112]},
-  {"name": "Exit_cave_water_e5", "room": [7, 8], "area": [32, 32, 16, 16], "to": "overworld", "toRoom": [7, 14], "toPos": [104, 32]},
-  {"name": "Exit_cave_c_fb", "room": [0, 9], "area": [128, 96, 16, 16], "to": "overworld", "toRoom": [4, 13], "toPos": [136, 48]},
-  {"name": "Exit_cave_c_fc", "room": [1, 9], "area": [96, 80, 16, 16], "to": "overworld", "toRoom": [14, 10], "toPos": [72, 112]},
-  {"name": "Exit_cave_c_d8_to_C7", "room": [2, 9], "area": [128, 96, 16, 16], "to": "interiors", "toRoom": [2, 3], "toPos": [104, 50]},
-  {"name": "Exit_cave_c_d0", "room": [3, 9], "area": [32, 48, 16, 16], "to": "overworld", "toRoom": [10, 10], "toPos": [136, 64]},
-  {"name": "Exit_cave_c_d1", "room": [4, 9], "area": [112, 48, 16, 16], "to": "overworld", "toRoom": [11, 10], "toPos": [120, 80]},
-  {"name": "Exit_cave_water_f9", "room": [6, 9], "area": [112, 80, 16, 16], "to": "overworld", "toRoom": [15, 12], "toPos": [88, 16]},
-  {"name": "Exit_cave_water_f5", "room": [7, 9], "area": [64, 112, 16, 16], "to": "overworld", "toRoom": [4, 15], "toPos": [24, 32]},
-  {"name": "Exit_cave_water_f6", "room": [8, 9], "area": [128, 96, 16, 16], "to": "overworld", "toRoom": [9, 15], "toPos": [120, 80]},
-  {"name": "Exit_cave_water_f0", "room": [0, 10], "area": [48, 0, 16, 16], "to": "overworld", "toRoom": [12, 9], "toPos": [88, 16]},
-  {"name": "Exit_cave_water_f1", "room": [1, 10], "area": [128, 80, 16, 16], "to": "overworld", "toRoom": [13, 9], "toPos": [56, 48]},
-  {"name": "Exit_cave_water_f2", "room": [2, 10], "area": [64, 112, 16, 16], "to": "overworld", "toRoom": [14, 2], "toPos": [88, 32]},
-  {"name": "Exit_cave_water_f3", "room": [3, 10], "area": [64, 112, 32, 16], "to": "overworld", "toRoom": [7, 8], "toPos": [40, 16]},
-  {"name": "Exit_cave_water_e9", "room": [5, 10], "area": [32, 16, 16, 16], "to": "overworld", "toRoom": [11, 2], "toPos": [104, 48]},
-  {"name": "Exit_cave_water_ea", "room": [6, 10], "area": [128, 96, 16, 16], "to": "overworld", "toRoom": [13, 2], "toPos": [88, 80]},
-  {"name": "Exit_cave_water_fb", "room": [7, 10], "area": [64, 112, 32, 16], "to": "overworld", "toRoom": [15, 1], "toPos": [56, 80]}
+  {
+    "name": "Exit_cave_b_b6",
+    "room": [
+      0,
+      0
+    ],
+    "area": [
+      72,
+      112,
+      16,
+      16
+    ],
+    "to": "overworld",
+    "toRoom": [
+      7,
+      1
+    ],
+    "toPos": [
+      56,
+      50
+    ]
+  },
+  {
+    "name": "Exit_cave_b_b7_to_B8",
+    "room": [
+      1,
+      0
+    ],
+    "area": [
+      116,
+      48,
+      8,
+      8
+    ],
+    "to": "caves",
+    "toRoom": [
+      2,
+      0
+    ],
+    "toPos": [
+      56,
+      66
+    ]
+  },
+  {
+    "name": "Exit_cave_b_b8_to_B7",
+    "room": [
+      2,
+      0
+    ],
+    "area": [
+      52,
+      48,
+      8,
+      8
+    ],
+    "to": "caves",
+    "toRoom": [
+      1,
+      0
+    ],
+    "toPos": [
+      136,
+      56
+    ]
+  },
+  {
+    "name": "Exit_cave_b_b9_to_BA",
+    "room": [
+      3,
+      0
+    ],
+    "area": [
+      100,
+      64,
+      8,
+      8
+    ],
+    "to": "caves",
+    "toRoom": [
+      2,
+      2
+    ],
+    "toPos": [
+      136,
+      72
+    ]
+  },
+  {
+    "name": "Exit_cave_b_85_to_84",
+    "room": [
+      4,
+      0
+    ],
+    "area": [
+      64,
+      48,
+      16,
+      16
+    ],
+    "to": "caves",
+    "toRoom": [
+      4,
+      3
+    ],
+    "toPos": [
+      72,
+      112
+    ]
+  },
+  {
+    "name": "Exit_cave_b_f3_to_F1",
+    "room": [
+      7,
+      0
+    ],
+    "area": [
+      80,
+      32,
+      16,
+      16
+    ],
+    "to": "caves",
+    "toRoom": [
+      6,
+      1
+    ],
+    "toPos": [
+      56,
+      48
+    ]
+  },
+  {
+    "name": "Exit_cave_b_ed_to_EC",
+    "room": [
+      0,
+      1
+    ],
+    "area": [
+      64,
+      48,
+      16,
+      16
+    ],
+    "to": "caves",
+    "toRoom": [
+      4,
+      1
+    ],
+    "toPos": [
+      104,
+      48
+    ]
+  },
+  {
+    "name": "Exit_cave_b_ee",
+    "room": [
+      1,
+      1
+    ],
+    "area": [
+      116,
+      32,
+      8,
+      8
+    ],
+    "to": "overworld",
+    "toRoom": [
+      7,
+      0
+    ],
+    "toPos": [
+      56,
+      88
+    ]
+  },
+  {
+    "name": "Exit_cave_b_ea",
+    "room": [
+      2,
+      1
+    ],
+    "area": [
+      72,
+      112,
+      16,
+      16
+    ],
+    "to": "overworld",
+    "toRoom": [
+      5,
+      1
+    ],
+    "toPos": [
+      136,
+      64
+    ]
+  },
+  {
+    "name": "Exit_cave_b_ec_to_ED",
+    "room": [
+      4,
+      1
+    ],
+    "area": [
+      96,
+      32,
+      16,
+      16
+    ],
+    "to": "caves",
+    "toRoom": [
+      0,
+      1
+    ],
+    "toPos": [
+      72,
+      64
+    ]
+  },
+  {
+    "name": "Exit_cave_b_87",
+    "room": [
+      5,
+      1
+    ],
+    "area": [
+      88,
+      112,
+      16,
+      16
+    ],
+    "to": "overworld",
+    "toRoom": [
+      15,
+      1
+    ],
+    "toPos": [
+      88,
+      64
+    ]
+  },
+  {
+    "name": "Exit_cave_b_f1_to_F3",
+    "room": [
+      6,
+      1
+    ],
+    "area": [
+      48,
+      32,
+      16,
+      16
+    ],
+    "to": "caves",
+    "toRoom": [
+      7,
+      0
+    ],
+    "toPos": [
+      88,
+      64
+    ]
+  },
+  {
+    "name": "Exit_cave_b_f2",
+    "room": [
+      7,
+      1
+    ],
+    "area": [
+      72,
+      112,
+      16,
+      16
+    ],
+    "to": "overworld",
+    "toRoom": [
+      13,
+      0
+    ],
+    "toPos": [
+      24,
+      112
+    ]
+  },
+  {
+    "name": "Exit_cave_c_f4",
+    "room": [
+      8,
+      1
+    ],
+    "area": [
+      56,
+      112,
+      16,
+      16
+    ],
+    "to": "overworld",
+    "toRoom": [
+      6,
+      8
+    ],
+    "toPos": [
+      24,
+      64
+    ]
+  },
+  {
+    "name": "Exit_cave_b_fe",
+    "room": [
+      0,
+      2
+    ],
+    "area": [
+      72,
+      112,
+      16,
+      16
+    ],
+    "to": "overworld",
+    "toRoom": [
+      3,
+      14
+    ],
+    "toPos": [
+      72,
+      48
+    ]
+  },
+  {
+    "name": "Exit_cave_b_ba_to_B9",
+    "room": [
+      2,
+      2
+    ],
+    "area": [
+      132,
+      48,
+      8,
+      8
+    ],
+    "to": "caves",
+    "toRoom": [
+      3,
+      0
+    ],
+    "toPos": [
+      88,
+      72
+    ]
+  },
+  {
+    "name": "Exit_cave_b_bb",
+    "room": [
+      3,
+      2
+    ],
+    "area": [
+      72,
+      112,
+      16,
+      16
+    ],
+    "to": "overworld",
+    "toRoom": [
+      8,
+      1
+    ],
+    "toPos": [
+      104,
+      18
+    ]
+  },
+  {
+    "name": "Exit_cave_b_bc",
+    "room": [
+      4,
+      2
+    ],
+    "area": [
+      40,
+      112,
+      16,
+      16
+    ],
+    "to": "overworld",
+    "toRoom": [
+      8,
+      1
+    ],
+    "toPos": [
+      136,
+      18
+    ]
+  },
+  {
+    "name": "Exit_cave_b_8d_to_9A",
+    "room": [
+      5,
+      2
+    ],
+    "area": [
+      64,
+      80,
+      16,
+      16
+    ],
+    "to": "caves",
+    "toRoom": [
+      5,
+      4
+    ],
+    "toPos": [
+      56,
+      64
+    ]
+  },
+  {
+    "name": "Exit_cave_b_f9",
+    "room": [
+      6,
+      2
+    ],
+    "area": [
+      24,
+      112,
+      16,
+      16
+    ],
+    "to": "overworld",
+    "toRoom": [
+      13,
+      1
+    ],
+    "toPos": [
+      24,
+      48
+    ]
+  },
+  {
+    "name": "Exit_cave_b_fa",
+    "room": [
+      7,
+      2
+    ],
+    "area": [
+      104,
+      112,
+      16,
+      16
+    ],
+    "to": "overworld",
+    "toRoom": [
+      13,
+      1
+    ],
+    "toPos": [
+      120,
+      80
+    ]
+  },
+  {
+    "name": "Exit_cave_b_80",
+    "room": [
+      0,
+      3
+    ],
+    "area": [
+      24,
+      112,
+      16,
+      16
+    ],
+    "to": "overworld",
+    "toRoom": [
+      14,
+      1
+    ],
+    "toPos": [
+      56,
+      16
+    ]
+  },
+  {
+    "name": "Exit_cave_b_82",
+    "room": [
+      2,
+      3
+    ],
+    "area": [
+      104,
+      112,
+      16,
+      16
+    ],
+    "to": "overworld",
+    "toRoom": [
+      15,
+      1
+    ],
+    "toPos": [
+      40,
+      16
+    ]
+  },
+  {
+    "name": "Exit_cave_b_83",
+    "room": [
+      3,
+      3
+    ],
+    "area": [
+      120,
+      112,
+      16,
+      16
+    ],
+    "to": "overworld",
+    "toRoom": [
+      14,
+      1
+    ],
+    "toPos": [
+      120,
+      16
+    ]
+  },
+  {
+    "name": "Exit_cave_b_84_to_85",
+    "room": [
+      4,
+      3
+    ],
+    "area": [
+      64,
+      96,
+      16,
+      16
+    ],
+    "to": "caves",
+    "toRoom": [
+      4,
+      0
+    ],
+    "toPos": [
+      72,
+      64
+    ]
+  },
+  {
+    "name": "Exit_cave_b_8c",
+    "room": [
+      5,
+      3
+    ],
+    "area": [
+      88,
+      112,
+      16,
+      16
+    ],
+    "to": "overworld",
+    "toRoom": [
+      15,
+      1
+    ],
+    "toPos": [
+      120,
+      16
+    ]
+  },
+  {
+    "name": "Exit_cave_b_88_to_8A",
+    "room": [
+      6,
+      3
+    ],
+    "area": [
+      96,
+      48,
+      16,
+      16
+    ],
+    "to": "caves",
+    "toRoom": [
+      7,
+      3
+    ],
+    "toPos": [
+      104,
+      96
+    ]
+  },
+  {
+    "name": "Exit_cave_b_8a_to_88",
+    "room": [
+      7,
+      3
+    ],
+    "area": [
+      96,
+      80,
+      16,
+      16
+    ],
+    "to": "caves",
+    "toRoom": [
+      6,
+      3
+    ],
+    "toPos": [
+      104,
+      64
+    ]
+  },
+  {
+    "name": "Exit_cave_water_f4",
+    "room": [
+      8,
+      3
+    ],
+    "area": [
+      80,
+      96,
+      16,
+      16
+    ],
+    "to": "overworld",
+    "toRoom": [
+      2,
+      9
+    ],
+    "toPos": [
+      88,
+      82
+    ]
+  },
+  {
+    "name": "Exit_cave_b_90_to_96",
+    "room": [
+      0,
+      4
+    ],
+    "area": [
+      80,
+      64,
+      16,
+      16
+    ],
+    "to": "caves",
+    "toRoom": [
+      4,
+      5
+    ],
+    "toPos": [
+      40,
+      32
+    ]
+  },
+  {
+    "name": "Exit_cave_b_92",
+    "room": [
+      2,
+      4
+    ],
+    "area": [
+      40,
+      112,
+      16,
+      16
+    ],
+    "to": "overworld",
+    "toRoom": [
+      8,
+      11
+    ],
+    "toPos": [
+      120,
+      96
+    ]
+  },
+  {
+    "name": "Exit_cave_water_e0",
+    "room": [
+      3,
+      4
+    ],
+    "area": [
+      128,
+      96,
+      16,
+      16
+    ],
+    "to": "overworld",
+    "toRoom": [
+      6,
+      14
+    ],
+    "toPos": [
+      72,
+      64
+    ]
+  },
+  {
+    "name": "Exit_cave_b_8e",
+    "room": [
+      4,
+      4
+    ],
+    "area": [
+      104,
+      112,
+      16,
+      16
+    ],
+    "to": "overworld",
+    "toRoom": [
+      15,
+      0
+    ],
+    "toPos": [
+      72,
+      80
+    ]
+  },
+  {
+    "name": "Exit_cave_b_9a_to_8D",
+    "room": [
+      5,
+      4
+    ],
+    "area": [
+      48,
+      48,
+      16,
+      16
+    ],
+    "to": "caves",
+    "toRoom": [
+      5,
+      2
+    ],
+    "toPos": [
+      72,
+      96
+    ]
+  },
+  {
+    "name": "Exit_cave_b_89",
+    "room": [
+      6,
+      4
+    ],
+    "area": [
+      56,
+      112,
+      16,
+      16
+    ],
+    "to": "overworld",
+    "toRoom": [
+      9,
+      1
+    ],
+    "toPos": [
+      136,
+      64
+    ]
+  },
+  {
+    "name": "Exit_cave_b_8b",
+    "room": [
+      7,
+      4
+    ],
+    "area": [
+      72,
+      112,
+      16,
+      16
+    ],
+    "to": "overworld",
+    "toRoom": [
+      10,
+      0
+    ],
+    "toPos": [
+      24,
+      112
+    ]
+  },
+  {
+    "name": "Exit_cave_water_e7",
+    "room": [
+      8,
+      4
+    ],
+    "area": [
+      64,
+      0,
+      16,
+      16
+    ],
+    "to": "overworld",
+    "toRoom": [
+      15,
+      2
+    ],
+    "toPos": [
+      24,
+      112
+    ]
+  },
+  {
+    "name": "Exit_cave_b_93",
+    "room": [
+      1,
+      5
+    ],
+    "area": [
+      40,
+      112,
+      16,
+      16
+    ],
+    "to": "overworld",
+    "toRoom": [
+      8,
+      12
+    ],
+    "toPos": [
+      40,
+      80
+    ]
+  },
+  {
+    "name": "Exit_cave_b_95",
+    "room": [
+      3,
+      5
+    ],
+    "area": [
+      104,
+      112,
+      16,
+      16
+    ],
+    "to": "overworld",
+    "toRoom": [
+      8,
+      11
+    ],
+    "toPos": [
+      88,
+      48
+    ]
+  },
+  {
+    "name": "Exit_cave_b_96_to_90",
+    "room": [
+      4,
+      5
+    ],
+    "area": [
+      32,
+      16,
+      16,
+      16
+    ],
+    "to": "caves",
+    "toRoom": [
+      0,
+      4
+    ],
+    "toPos": [
+      88,
+      80
+    ]
+  },
+  {
+    "name": "Exit_cave_water_e1",
+    "room": [
+      5,
+      5
+    ],
+    "area": [
+      128,
+      64,
+      16,
+      16
+    ],
+    "to": "overworld",
+    "toRoom": [
+      2,
+      5
+    ],
+    "toPos": [
+      104,
+      48
+    ]
+  },
+  {
+    "name": "Exit_cave_b_ab",
+    "room": [
+      6,
+      5
+    ],
+    "area": [
+      72,
+      112,
+      16,
+      16
+    ],
+    "to": "overworld",
+    "toRoom": [
+      0,
+      5
+    ],
+    "toPos": [
+      136,
+      50
+    ]
+  },
+  {
+    "name": "Exit_cave_water_f7",
+    "room": [
+      8,
+      5
+    ],
+    "area": [
+      128,
+      80,
+      16,
+      16
+    ],
+    "to": "overworld",
+    "toRoom": [
+      15,
+      8
+    ],
+    "toPos": [
+      8,
+      32
+    ]
+  },
+  {
+    "name": "Exit_cave_b_98",
+    "room": [
+      0,
+      6
+    ],
+    "area": [
+      96,
+      80,
+      16,
+      16
+    ],
+    "to": "overworld",
+    "toRoom": [
+      9,
+      14
+    ],
+    "toPos": [
+      104,
+      48
+    ]
+  },
+  {
+    "name": "Exit_cave_water_e2",
+    "room": [
+      3,
+      6
+    ],
+    "area": [
+      128,
+      64,
+      16,
+      16
+    ],
+    "to": "overworld",
+    "toRoom": [
+      4,
+      0
+    ],
+    "toPos": [
+      120,
+      112
+    ]
+  },
+  {
+    "name": "Exit_cave_water_ac",
+    "room": [
+      6,
+      6
+    ],
+    "area": [
+      72,
+      112,
+      16,
+      16
+    ],
+    "to": "overworld",
+    "toRoom": [
+      13,
+      8
+    ],
+    "toPos": [
+      56,
+      32
+    ]
+  },
+  {
+    "name": "Exit_cave_b_bd",
+    "room": [
+      7,
+      6
+    ],
+    "area": [
+      72,
+      112,
+      16,
+      16
+    ],
+    "to": "overworld",
+    "toRoom": [
+      2,
+      6
+    ],
+    "toPos": [
+      120,
+      66
+    ]
+  },
+  {
+    "name": "Exit_cave_water_ee",
+    "room": [
+      8,
+      6
+    ],
+    "area": [
+      16,
+      48,
+      16,
+      16
+    ],
+    "to": "overworld",
+    "toRoom": [
+      3,
+      0
+    ],
+    "toPos": [
+      72,
+      80
+    ]
+  },
+  {
+    "name": "Exit_cave_c_b3",
+    "room": [
+      0,
+      7
+    ],
+    "area": [
+      72,
+      112,
+      16,
+      16
+    ],
+    "to": "overworld",
+    "toRoom": [
+      2,
+      4
+    ],
+    "toPos": [
+      56,
+      66
+    ]
+  },
+  {
+    "name": "Exit_cave_b_7e",
+    "room": [
+      3,
+      7
+    ],
+    "area": [
+      88,
+      112,
+      16,
+      16
+    ],
+    "to": "overworld",
+    "toRoom": [
+      10,
+      0
+    ],
+    "toPos": [
+      120,
+      112
+    ]
+  },
+  {
+    "name": "Exit_cave_b_f7",
+    "room": [
+      5,
+      7
+    ],
+    "area": [
+      88,
+      112,
+      16,
+      16
+    ],
+    "to": "overworld",
+    "toRoom": [
+      13,
+      12
+    ],
+    "toPos": [
+      136,
+      32
+    ]
+  },
+  {
+    "name": "Exit_cave_b_de",
+    "room": [
+      6,
+      7
+    ],
+    "area": [
+      48,
+      48,
+      16,
+      16
+    ],
+    "to": "overworld",
+    "toRoom": [
+      5,
+      7
+    ],
+    "toPos": [
+      56,
+      64
+    ]
+  },
+  {
+    "name": "Exit_cave_b_df",
+    "room": [
+      7,
+      7
+    ],
+    "area": [
+      48,
+      32,
+      16,
+      16
+    ],
+    "to": "overworld",
+    "toRoom": [
+      6,
+      7
+    ],
+    "toPos": [
+      104,
+      80
+    ]
+  },
+  {
+    "name": "Exit_cave_water_fe",
+    "room": [
+      8,
+      7
+    ],
+    "area": [
+      104,
+      112,
+      16,
+      16
+    ],
+    "to": "overworld",
+    "toRoom": [
+      3,
+      1
+    ],
+    "toPos": [
+      88,
+      16
+    ]
+  },
+  {
+    "name": "Exit_cave_c_ae",
+    "room": [
+      0,
+      8
+    ],
+    "area": [
+      72,
+      112,
+      16,
+      16
+    ],
+    "to": "overworld",
+    "toRoom": [
+      0,
+      2
+    ],
+    "toPos": [
+      136,
+      50
+    ]
+  },
+  {
+    "name": "Exit_cave_c_af",
+    "room": [
+      1,
+      8
+    ],
+    "area": [
+      72,
+      112,
+      16,
+      16
+    ],
+    "to": "overworld",
+    "toRoom": [
+      1,
+      2
+    ],
+    "toPos": [
+      24,
+      50
+    ]
+  },
+  {
+    "name": "Exit_cave_c_c8_to_CA",
+    "room": [
+      2,
+      8
+    ],
+    "area": [
+      128,
+      16,
+      16,
+      16
+    ],
+    "to": "caves",
+    "toRoom": [
+      4,
+      8
+    ],
+    "toPos": [
+      40,
+      32
+    ]
+  },
+  {
+    "name": "Exit_cave_c_c9",
+    "room": [
+      3,
+      8
+    ],
+    "area": [
+      120,
+      112,
+      16,
+      16
+    ],
+    "to": "overworld",
+    "toRoom": [
+      6,
+      12
+    ],
+    "toPos": [
+      56,
+      80
+    ]
+  },
+  {
+    "name": "Exit_cave_c_ca_to_C8",
+    "room": [
+      4,
+      8
+    ],
+    "area": [
+      32,
+      16,
+      16,
+      16
+    ],
+    "to": "caves",
+    "toRoom": [
+      2,
+      8
+    ],
+    "toPos": [
+      136,
+      32
+    ]
+  },
+  {
+    "name": "Exit_cave_c_cd",
+    "room": [
+      5,
+      8
+    ],
+    "area": [
+      72,
+      112,
+      16,
+      16
+    ],
+    "to": "overworld",
+    "toRoom": [
+      4,
+      8
+    ],
+    "toPos": [
+      152,
+      98
+    ]
+  },
+  {
+    "name": "Exit_cave_water_fd",
+    "room": [
+      6,
+      8
+    ],
+    "area": [
+      80,
+      64,
+      16,
+      16
+    ],
+    "to": "overworld",
+    "toRoom": [
+      8,
+      7
+    ],
+    "toPos": [
+      40,
+      112
+    ]
+  },
+  {
+    "name": "Exit_cave_water_e5",
+    "room": [
+      7,
+      8
+    ],
+    "area": [
+      32,
+      32,
+      16,
+      16
+    ],
+    "to": "overworld",
+    "toRoom": [
+      7,
+      14
+    ],
+    "toPos": [
+      104,
+      32
+    ]
+  },
+  {
+    "name": "Exit_cave_c_fb",
+    "room": [
+      0,
+      9
+    ],
+    "area": [
+      128,
+      96,
+      16,
+      16
+    ],
+    "to": "overworld",
+    "toRoom": [
+      4,
+      13
+    ],
+    "toPos": [
+      136,
+      48
+    ]
+  },
+  {
+    "name": "Exit_cave_c_fc",
+    "room": [
+      1,
+      9
+    ],
+    "area": [
+      100,
+      80,
+      8,
+      8
+    ],
+    "to": "overworld",
+    "toRoom": [
+      14,
+      10
+    ],
+    "toPos": [
+      72,
+      104
+    ]
+  },
+  {
+    "name": "Exit_cave_c_d8_to_C7",
+    "room": [
+      2,
+      9
+    ],
+    "area": [
+      128,
+      96,
+      16,
+      16
+    ],
+    "to": "interiors",
+    "toRoom": [
+      2,
+      3
+    ],
+    "toPos": [
+      104,
+      50
+    ]
+  },
+  {
+    "name": "Exit_cave_c_d0",
+    "room": [
+      3,
+      9
+    ],
+    "area": [
+      36,
+      48,
+      8,
+      8
+    ],
+    "to": "overworld",
+    "toRoom": [
+      10,
+      10
+    ],
+    "toPos": [
+      136,
+      56
+    ]
+  },
+  {
+    "name": "Exit_cave_c_d1",
+    "room": [
+      4,
+      9
+    ],
+    "area": [
+      116,
+      48,
+      8,
+      8
+    ],
+    "to": "overworld",
+    "toRoom": [
+      11,
+      10
+    ],
+    "toPos": [
+      120,
+      88
+    ]
+  },
+  {
+    "name": "Exit_cave_water_f9",
+    "room": [
+      6,
+      9
+    ],
+    "area": [
+      112,
+      80,
+      16,
+      16
+    ],
+    "to": "overworld",
+    "toRoom": [
+      15,
+      12
+    ],
+    "toPos": [
+      88,
+      16
+    ]
+  },
+  {
+    "name": "Exit_cave_water_f5",
+    "room": [
+      7,
+      9
+    ],
+    "area": [
+      64,
+      112,
+      16,
+      16
+    ],
+    "to": "overworld",
+    "toRoom": [
+      4,
+      15
+    ],
+    "toPos": [
+      24,
+      32
+    ]
+  },
+  {
+    "name": "Exit_cave_water_f6",
+    "room": [
+      8,
+      9
+    ],
+    "area": [
+      128,
+      96,
+      16,
+      16
+    ],
+    "to": "overworld",
+    "toRoom": [
+      9,
+      15
+    ],
+    "toPos": [
+      120,
+      80
+    ]
+  },
+  {
+    "name": "Exit_cave_water_f0",
+    "room": [
+      0,
+      10
+    ],
+    "area": [
+      48,
+      0,
+      16,
+      16
+    ],
+    "to": "overworld",
+    "toRoom": [
+      12,
+      9
+    ],
+    "toPos": [
+      88,
+      16
+    ]
+  },
+  {
+    "name": "Exit_cave_water_f1",
+    "room": [
+      1,
+      10
+    ],
+    "area": [
+      128,
+      80,
+      16,
+      16
+    ],
+    "to": "overworld",
+    "toRoom": [
+      13,
+      9
+    ],
+    "toPos": [
+      56,
+      48
+    ]
+  },
+  {
+    "name": "Exit_cave_water_f2",
+    "room": [
+      2,
+      10
+    ],
+    "area": [
+      64,
+      112,
+      16,
+      16
+    ],
+    "to": "overworld",
+    "toRoom": [
+      14,
+      2
+    ],
+    "toPos": [
+      88,
+      32
+    ]
+  },
+  {
+    "name": "Exit_cave_water_f3",
+    "room": [
+      3,
+      10
+    ],
+    "area": [
+      72,
+      112,
+      16,
+      16
+    ],
+    "to": "overworld",
+    "toRoom": [
+      7,
+      8
+    ],
+    "toPos": [
+      40,
+      16
+    ]
+  },
+  {
+    "name": "Exit_cave_water_e9",
+    "room": [
+      5,
+      10
+    ],
+    "area": [
+      36,
+      16,
+      8,
+      8
+    ],
+    "to": "overworld",
+    "toRoom": [
+      11,
+      2
+    ],
+    "toPos": [
+      104,
+      55
+    ]
+  },
+  {
+    "name": "Exit_cave_water_ea",
+    "room": [
+      6,
+      10
+    ],
+    "area": [
+      132,
+      96,
+      8,
+      8
+    ],
+    "to": "overworld",
+    "toRoom": [
+      13,
+      2
+    ],
+    "toPos": [
+      88,
+      88
+    ]
+  },
+  {
+    "name": "Exit_cave_water_fb",
+    "room": [
+      7,
+      10
+    ],
+    "area": [
+      72,
+      112,
+      16,
+      16
+    ],
+    "to": "overworld",
+    "toRoom": [
+      15,
+      1
+    ],
+    "toPos": [
+      56,
+      80
+    ]
+  }
 ]

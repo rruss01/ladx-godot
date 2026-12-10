@@ -18,8 +18,10 @@
 [ext_resource type="Script" uid="uid://bwkt506kx88bi" path="res://items/SwordAudio.cs" id="7_yllr7"]
 [ext_resource type="AudioStream" uid="uid://bt4274cidynqw" path="res://audio/sfx/player/items/sword/sword_slash1.wav" id="8_kb6p2"]
 [ext_resource type="AudioStream" uid="uid://cex27crbsbxt0" path="res://audio/sfx/player/player_fall.wav" id="9_7pqkx"]
+[ext_resource type="Texture2D" uid="uid://f3klpmjhoeou" path="res://assets/fx/terrain/tgb-0.png" id="9_b8hi5"]
 [ext_resource type="AudioStream" uid="uid://d2du6dvsg35ve" path="res://audio/sfx/player/player_wade1.wav" id="9_uw77l"]
 [ext_resource type="AudioStream" uid="uid://dfrkuag33g7a" path="res://audio/sfx/player/items/sword/sword_slash2.wav" id="9_wodsf"]
+[ext_resource type="Texture2D" uid="uid://eupydd56g26t" path="res://assets/fx/terrain/tgb-1.png" id="10_2uvqg"]
 [ext_resource type="AudioStream" uid="uid://c4stre3n21m8k" path="res://audio/sfx/player/items/sword/sword_slash3.wav" id="10_32hag"]
 [ext_resource type="Texture2D" uid="uid://ck03xikwcd73e" path="res://assets/player/roy_fall.png" id="10_s7qer"]
 [ext_resource type="AudioStream" uid="uid://iko4jxvh0lfb" path="res://audio/sfx/player/player_wade2.wav" id="10_uw77l"]
@@ -28,6 +30,163 @@
 [ext_resource type="AudioStream" uid="uid://p3bk8sy24irh" path="res://audio/sfx/player/items/sword/sword_charge.wav" id="12_e7oew"]
 [ext_resource type="AudioStream" uid="uid://b4830qxdie0ul" path="res://audio/sfx/player/items/sword/sword_spin.wav" id="13_c35mf"]
 [ext_resource type="AudioStream" uid="uid://dh0ltk7prq6ub" path="res://audio/sfx/player/items/sword/sword_tap.wav" id="15_wodsf"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gi7ib"]
+shader = ExtResource("3_qjkh3")
+shader_parameter/key_color = Vector3(0, 0.22353, 0.45098)
+shader_parameter/tolerance = 0.01
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_boad6"]
+atlas = ExtResource("3_g1dw6")
+region = Rect2(311, 99, 16, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rgyib"]
+atlas = ExtResource("3_g1dw6")
+region = Rect2(302, 91, 8, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_d6d7a"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_boad6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rgyib")
+}],
+"loop": 1,
+"name": &"wand-down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rgyib")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_boad6")
+}],
+"loop": 1,
+"name": &"wand-right",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_boad6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rgyib")
+}],
+"loop": 1,
+"name": &"wand-up",
+"speed": 5.0
+}]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qjkh3"]
+shader = ExtResource("3_qjkh3")
+shader_parameter/key_color = Vector3(0, 0.22353, 0.45098)
+shader_parameter/tolerance = 0.01
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yw30f"]
+atlas = ExtResource("3_g1dw6")
+region = Rect2(175, 78, 16, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qjkh3"]
+atlas = ExtResource("3_g1dw6")
+region = Rect2(192, 70, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g6k8r"]
+atlas = ExtResource("3_g1dw6")
+region = Rect2(166, 70, 8, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a2xo5"]
+atlas = ExtResource("3_g1dw6")
+region = Rect2(209, 70, 8, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_art4l"]
+atlas = ExtResource("3_g1dw6")
+region = Rect2(218, 78, 16, 8)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vgjww"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yw30f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qjkh3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g6k8r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a2xo5")
+}],
+"loop": 1,
+"name": &"sword-down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g6k8r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qjkh3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yw30f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_art4l")
+}],
+"loop": 1,
+"name": &"sword-right",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qjkh3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yw30f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qjkh3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g6k8r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qjkh3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yw30f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qjkh3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g6k8r")
+}],
+"loop": 1,
+"name": &"sword-spin-attack",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yw30f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qjkh3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g6k8r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a2xo5")
+}],
+"loop": 1,
+"name": &"sword-up",
+"speed": 5.0
+}]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_kb6p2"]
 atlas = ExtResource("2_yllr7")
@@ -1009,163 +1168,6 @@ animations = [{
 "speed": 7.5
 }]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_qjkh3"]
-shader = ExtResource("3_qjkh3")
-shader_parameter/key_color = Vector3(0, 0.22353, 0.45098)
-shader_parameter/tolerance = 0.01
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_yw30f"]
-atlas = ExtResource("3_g1dw6")
-region = Rect2(175, 78, 16, 8)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_qjkh3"]
-atlas = ExtResource("3_g1dw6")
-region = Rect2(192, 70, 16, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_g6k8r"]
-atlas = ExtResource("3_g1dw6")
-region = Rect2(166, 70, 8, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_a2xo5"]
-atlas = ExtResource("3_g1dw6")
-region = Rect2(209, 70, 8, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_art4l"]
-atlas = ExtResource("3_g1dw6")
-region = Rect2(218, 78, 16, 8)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_vgjww"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_yw30f")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_qjkh3")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_g6k8r")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_a2xo5")
-}],
-"loop": 1,
-"name": &"sword-down",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_g6k8r")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_qjkh3")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_yw30f")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_art4l")
-}],
-"loop": 1,
-"name": &"sword-right",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_qjkh3")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_yw30f")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_qjkh3")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_g6k8r")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_qjkh3")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_yw30f")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_qjkh3")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_g6k8r")
-}],
-"loop": 1,
-"name": &"sword-spin-attack",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_yw30f")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_qjkh3")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_g6k8r")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_a2xo5")
-}],
-"loop": 1,
-"name": &"sword-up",
-"speed": 5.0
-}]
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_gi7ib"]
-shader = ExtResource("3_qjkh3")
-shader_parameter/key_color = Vector3(0, 0.22353, 0.45098)
-shader_parameter/tolerance = 0.01
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_boad6"]
-atlas = ExtResource("3_g1dw6")
-region = Rect2(311, 99, 16, 8)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_rgyib"]
-atlas = ExtResource("3_g1dw6")
-region = Rect2(302, 91, 8, 16)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_d6d7a"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_boad6")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_rgyib")
-}],
-"loop": 1,
-"name": &"wand-down",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_rgyib")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_boad6")
-}],
-"loop": 1,
-"name": &"wand-right",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_boad6")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_rgyib")
-}],
-"loop": 1,
-"name": &"wand-up",
-"speed": 5.0
-}]
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vgjww"]
 size = Vector2(9, 5)
 
@@ -1179,15 +1181,19 @@ BootsBumpSound = ExtResource("3_32hag")
 GotItemSound = ExtResource("4_e7oew")
 ItemIconMaterial = ExtResource("6_rptt4")
 GrassFrames = Array[Texture2D]([ExtResource("5_s7qer"), ExtResource("6_g4c7l")])
+BrownGrassFrames = Array[Texture2D]([ExtResource("9_b8hi5"), ExtResource("10_2uvqg")])
 RippleFrame = ExtResource("7_knn7v")
 WadeSound = ExtResource("9_uw77l")
 FallSound = ExtResource("9_7pqkx")
 DrownSound = ExtResource("10_uw77l")
 LedgeHopSound = ExtResource("11_rptt4")
 
-[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1967307610]
-sprite_frames = SubResource("SpriteFrames_i3pqv")
-animation = &"dive"
+[node name="Wand" type="AnimatedSprite2D" parent="." unique_id=1872088591]
+z_index = -1
+material = SubResource("ShaderMaterial_gi7ib")
+sprite_frames = SubResource("SpriteFrames_d6d7a")
+animation = &"wand-up"
+script = ExtResource("6_g6k8r")
 
 [node name="Sword" type="AnimatedSprite2D" parent="." unique_id=1581256795]
 material = SubResource("ShaderMaterial_qjkh3")
@@ -1199,12 +1205,9 @@ flip_h = true
 flip_v = true
 script = ExtResource("4_yw30f")
 
-[node name="Wand" type="AnimatedSprite2D" parent="." unique_id=1872088591]
-z_index = -1
-material = SubResource("ShaderMaterial_gi7ib")
-sprite_frames = SubResource("SpriteFrames_d6d7a")
-animation = &"wand-up"
-script = ExtResource("6_g6k8r")
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1967307610]
+sprite_frames = SubResource("SpriteFrames_i3pqv")
+animation = &"dive"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=480050085]
 physics_interpolation_mode = 1

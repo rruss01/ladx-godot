@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System.Text.Json;
 using Godot;
 
-public enum TerrainType { Floor, TallGrass, ShallowWater, DeepWater, Pit, Ledge }
+public enum TerrainType { Floor, TallGrass, ShallowWater, DeepWater, Pit, Ledge, TallGrassYellow }
 
 public partial class TerrainMap : Node
 {

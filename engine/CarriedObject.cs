@@ -144,7 +144,7 @@ public partial class CarriedObject : CharacterBody2D
 	{
 		var (x, y, z) = Stages[_direction][Stage() - 1];
 		GlobalPosition = _player.GlobalPosition + new Vector2(x, y);
-		SetHeight(z + _player.Height);
+		SetHeight(z + _player.Height -_player.Sink);
 	}
 
 	// The sprite is drawn higher up the screen the higher the object is; the node itself

@@ -46,9 +46,7 @@ public partial class Player : CharacterBody2D
 	// -- Sword Poke --
 	private const int PokeBlockedTicks = 12; // $0C
 	private const int PokeDuration = 12;
-	private int _blockedTicks;
-	private int _pokeTicks;
-	private int _pokeFrames;
+	private int _blockedTicks, _pokeTicks, _pokeFrames;
 	private bool IsPoking => _pokeFrames > 0;
 
 	// --- Shield ---
@@ -71,17 +69,14 @@ public partial class Player : CharacterBody2D
 	// --- Roc's Feather ---
 	private const int JumpVelocity = 32; // $20
 	private const int Gravity = 2;
-	private int _z;
-	private int _vz;
-	private int _airTicks;
-	private Vector2 _spriteBase, _swordBase;
+	private int _z, _vz, _airTicks;
+	private Vector2 _spriteBase, _swordBase, _wandBase;
 	public bool InAir { get; private set; }
 	public float Height => _z / 16f;
 	[Export] public AudioStream LandSound { get; set; }
 
 	// --- Shovel ---
-	private int _shovelTicks;
-	private int _shovelTotal;
+	private int _shovelTicks, _shovelTotal;
 	private System.Action<int> _onShovelTick;
 	public bool IsShoveling => _shovelTicks > 0;
 	
@@ -133,12 +128,12 @@ public partial class Player : CharacterBody2D
 	private bool _getItemBoxOpen;
 	private AudioStreamPlayer _jingle;
 	private bool JingleStillPlaying() => IsInstanceValid(_jingle) && _jingle.Playing;
-
 	public bool IsGettingItem => _getItemTick > 0;
 
 	// --- Terrain ---
 	[ExportGroup("Terrain")]
-	[Export] public Texture2D[] GrassFrames { get; set; }    // tall_grass_0, tall_grass_1
+	[Export] public Texture2D[] GrassFrames { get; set; }
+	[Export] public Texture2D[] BrownGrassFrames { get; set; }
 	[Export] public Texture2D RippleFrame { get; set; }
 	[Export] public AudioStream WadeSound { get; set; }
 	[Export] public bool DebugTerrain { get; set; }
@@ -146,6 +141,8 @@ public partial class Player : CharacterBody2D
 	private static readonly Vector2[] LedgeProbes = [new(-4, 8), new(4, 8)];
 	private static readonly Vector2 GrassOverlayPos = new(-9, 0);
 	private static readonly Vector2 RippleOverlayPos = new(-8, 4);
+	private const float ShallowWaterSink = 2f;
+	public float Sink => _terrain == TerrainType.ShallowWater ? ShallowWaterSink : 0f;
 	private TerrainType _terrain = TerrainType.Floor;
 	private bool _terrainSlowed;
 	private int _steps = 7;   // the original's wConsecutiveStepsCount: +1 per tick with a direction held
@@ -193,6 +190,7 @@ public partial class Player : CharacterBody2D
 		_swordAudio = GetNode<SwordAudio>("SwordAudio");
 		_spriteBase = _sprite.Offset;
 		_swordBase = _sword.Offset;
+		_wandBase = _wand.Offset;
 		_grassFx = MakeOverlay(GrassOverlayPos);
 		_rippleFx = MakeOverlay(RippleOverlayPos);
 		SetupPalette();
@@ -520,14 +518,16 @@ public partial class Player : CharacterBody2D
 			if (!wasBouncing)
 				PlayOneShot(LandSound);
 		}
-		ApplyAirLift();
+		ApplySpriteOffset();
 	}
 
-	private void ApplyAirLift()
+	private void ApplySpriteOffset()
 	{
 		Vector2 lift = new Vector2(0, -Mathf.Round(_z / 16f));
-		_sprite.Offset = _spriteBase + lift;
-		_sword.Offset = _swordBase + lift;
+		Vector2 sink = new(0, Sink);
+		_sprite.Offset = _spriteBase + lift + sink;
+		_sword.Offset = _swordBase + lift + sink;
+		_wand.Offset = _wandBase + lift + sink;
 	}
 
 	private void UpdateButtonEdges() {
@@ -857,7 +857,7 @@ public partial class Player : CharacterBody2D
 	
 		// Rise for 16 ticks, then hold.
 		float t = Mathf.Min(_getItemTick, GetItemRiseTicks) / (float)GetItemRiseTicks;
-		_heldIcon.Position = HeldItemTop * t;
+		_heldIcon.Position = HeldItemTop * t + new Vector2(0, Sink);
 	
 		if (_getItemTick == GetItemJingleTick)
 			_jingle = PlayOneShot(GotItemSound);
@@ -921,7 +921,7 @@ public partial class Player : CharacterBody2D
 		_terrain = terrain;
 
 		// Both tall grass and shallow water are GROUND_STATUS_SLOW in the original.
-		_terrainSlowed = terrain is TerrainType.TallGrass or TerrainType.ShallowWater;
+		_terrainSlowed = terrain is TerrainType.TallGrass or TerrainType.TallGrassYellow or TerrainType.ShallowWater;
 
 		DPad dpad = ReadDpad();
 		if (dpad.Count > 0)
@@ -931,9 +931,9 @@ public partial class Player : CharacterBody2D
 		
 		ulong frame = Engine.GetPhysicsFrames();
 
-		_grassFx.Visible = terrain == TerrainType.TallGrass;
-		if (_grassFx.Visible && GrassFrames is { Length: >= 2 })
-			_grassFx.Texture = GrassFrames[(_steps >> 3) & 1];
+		_grassFx.Visible = terrain is TerrainType.TallGrass or TerrainType.TallGrassYellow;
+		if (_grassFx.Visible)
+			_grassFx.Texture = terrain is TerrainType.TallGrass ? GrassFrames[(_steps >> 3) & 1] : BrownGrassFrames[(_steps >> 3) & 1];
 
 		_rippleFx.Visible = terrain == TerrainType.ShallowWater;
 		if (_rippleFx.Visible)
@@ -941,8 +941,8 @@ public partial class Player : CharacterBody2D
 			
 		float rippleShift = _facing.X switch
 		{
-			< 0 => 1,    // facing left  -> ripple 1 px right
-			> 0 => -1,   // facing right -> ripple 1 px left
+			< 0 => 1,    // facing left  -> 1 px right
+			> 0 => -1,   // facing right -> 1 px left
 			_ => 0       // facing up/down -> no shift
 		};
 		_rippleFx.Position = RippleOverlayPos + new Vector2(rippleShift, 0);
@@ -951,6 +951,8 @@ public partial class Player : CharacterBody2D
 		if (terrain == TerrainType.ShallowWater && dpad.Count > 0 && !IsGettingItem
 			&& (frame & 0x0F) == 0 && WadeSound != null)
 			PlayOneShot(WadeSound);
+			
+		ApplySpriteOffset();
 	}
 
 	private bool UpdateHazards()
@@ -1012,7 +1014,7 @@ public partial class Player : CharacterBody2D
 		_z = drop * 16;   // _z is in 1/16 px
 		_vz = 0;
 		_airTicks = 0;
-		ApplyAirLift();   // don't wait for UpdateAir, or the sprite pops for one tick
+		ApplySpriteOffset();   // don't wait for UpdateAir, or the sprite pops for one tick
 
 		PlayOneShot(LedgeHopSound);
 	}

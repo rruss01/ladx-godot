@@ -1084,6 +1084,8 @@ texture = ExtResource("3_tmk0e")
 3:14/0 = 0
 4:14/0 = 0
 5:14/0 = 0
+6:14/0 = 0
+7:14/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_jexs8"]
 sources/0 = SubResource("TileSetAtlasSource_v48ge")
