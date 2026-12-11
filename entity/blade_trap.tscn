@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://bwcmawoaokmk4"]
+
+[ext_resource type="Script" uid="uid://bsmtxg2r5bkrp" path="res://entity/BladeTrap.cs" id="1_kbf12"]
+[ext_resource type="Texture2D" uid="uid://c86m06md5wpjo" path="res://assets/entity/enemies.png" id="1_sm73g"]
+[ext_resource type="AudioStream" uid="uid://cu8j1pbal5qea" path="res://audio/sfx/enemies/bladetrap.wav" id="2_7yk4g"]
+[ext_resource type="AudioStream" uid="uid://dh0ltk7prq6ub" path="res://audio/sfx/player/items/sword/sword_tap.wav" id="3_sa1gg"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vgjww"]
+atlas = ExtResource("1_sm73g")
+region = Rect2(144, 256, 16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sm73g"]
+size = Vector2(10, 10)
+
+[node name="Blade Trap" type="CharacterBody2D" unique_id=2037664870]
+script = ExtResource("1_kbf12")
+LaunchSound = ExtResource("2_7yk4g")
+StopSound = ExtResource("3_sa1gg")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1369611651]
+texture = SubResource("AtlasTexture_vgjww")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2055310889]
+visible = false
+shape = SubResource("RectangleShape2D_sm73g")

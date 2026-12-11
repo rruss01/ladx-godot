@@ -1,192 +1,192 @@
 {
   "caves:22": [
-    {
-      "item": "HeartPiece",
-      "tile": [3, 3],
-      "kind": "visible"
-    }
+	{
+	  "item": "HeartPiece",
+	  "tile": [3, 3],
+	  "kind": "visible"
+	}
   ],
   "caves:65": [
-    {
-      "item": "HeartPiece",
-      "tile": [3, 3],
-      "kind": "visible"
-    }
+	{
+	  "item": "HeartPiece",
+	  "tile": [3, 3],
+	  "kind": "visible"
+	}
   ],
   "caves:46": [
-    {
-      "item": "HeartPiece",
-      "tile": [3, 1],
-      "kind": "visible"
-    }
+	{
+	  "item": "HeartPiece",
+	  "tile": [3, 1],
+	  "kind": "visible"
+	}
   ],
   "caves:77": [
-    {
-      "item": "HeartPiece",
-      "tile": [6, 1],
-      "kind": "visible"
-    }
+	{
+	  "item": "HeartPiece",
+	  "tile": [6, 1],
+	  "kind": "visible"
+	}
   ],
   "caves:4A": [
-    {
-      "item": "HeartPiece",
-      "tile": [4, 1],
-      "kind": "visible"
+	{
+	  "item": "HeartPiece",
+	  "tile": [4, 1],
+	  "kind": "visible"
 
-    }
+	}
   ],
   "interiors:20": [
-    {
-      "item": "Seashell",
-      "tile": [6, 6],
-      "kind": "hidden"
-    }
+	{
+	  "item": "Seashell",
+	  "tile": [6, 6],
+	  "kind": "hidden"
+	}
   ],
   "interiors:41": [
-    {
-      "item": "HeartPiece",
-      "tile": [4, 4],
-      "kind": "visible"
-    }
+	{
+	  "item": "HeartPiece",
+	  "tile": [4, 4],
+	  "kind": "visible"
+	}
   ],
   "interiors:13": [
-    {
-      "item": "Seashell",
-      "tile": [8, 6],
-      "kind": "hidden"
-    }
+	{
+	  "item": "Seashell",
+	  "tile": [8, 6],
+	  "kind": "hidden"
+	}
   ],
   "overworld:00": [
-    {
-      "item": "HeartPiece",
-      "tile": [4, 2],
-      "kind": "visible"
-    }
+	{
+	  "item": "HeartPiece",
+	  "tile": [4, 2],
+	  "kind": "visible"
+	}
   ],
   "overworld:C0": [
-    {
-      "item": "Seashell",
-      "tile": [8, 2],
-      "kind": "hidden"
-    }
+	{
+	  "item": "Seashell",
+	  "tile": [8, 2],
+	  "kind": "hidden"
+	}
   ],
   "overworld:44": [
-    {
-      "item": "HeartPiece",
-      "tile": [4, 4],
-      "kind": "visible"
-    }
+	{
+	  "item": "HeartPiece",
+	  "tile": [4, 4],
+	  "kind": "visible"
+	}
   ],
   "overworld:05": [
-    {
-      "item": "Mushroom",
-      "tile": [2, 3],
-      "kind": "visible"
-    }
+	{
+	  "item": "Mushroom",
+	  "tile": [2, 3],
+	  "kind": "visible"
+	}
   ],
   "overworld:47": [
-    {
-      "item": "Seashell",
-      "tile": [6, 3],
-      "kind": "hidden"
-    }
+	{
+	  "item": "Seashell",
+	  "tile": [6, 3],
+	  "kind": "hidden"
+	}
   ],
   "overworld:B8": [
-    {
-      "item": "Seashell",
-      "tile": [4, 4],
-      "kind": "hidden"
-    }
+	{
+	  "item": "Seashell",
+	  "tile": [4, 4],
+	  "kind": "hidden"
+	}
   ],
   "overworld:3A": [
-    {
-      "item": "Seashell",
-      "tile": [5, 3],
-      "kind": "hidden"
-    }
+	{
+	  "item": "Seashell",
+	  "tile": [5, 3],
+	  "kind": "hidden"
+	}
   ],
   "overworld:4A": [
-    {
-      "item": "Seashell",
-      "tile": [6, 2],
-      "kind": "hidden"
-    }
+	{
+	  "item": "Seashell",
+	  "tile": [6, 2],
+	  "kind": "hidden"
+	}
   ],
   "overworld:5A": [
-    {
-      "item": "Seashell",
-      "tile": [5, 4],
-      "kind": "hidden"
-    }
+	{
+	  "item": "Seashell",
+	  "tile": [5, 4],
+	  "kind": "hidden"
+	}
   ],
   "overworld:6A": [
-    {
-      "item": "Seashell",
-      "tile": [6, 4],
-      "kind": "hidden"
-    }
+	{
+	  "item": "Seashell",
+	  "tile": [6, 4],
+	  "kind": "hidden"
+	}
   ],
   "overworld:8A": [
-    {
-      "item": "Seashell",
-      "tile": [3, 5],
-      "kind": "hidden"
-    }
+	{
+	  "item": "Seashell",
+	  "tile": [3, 5],
+	  "kind": "hidden"
+	}
   ],
   "overworld:9B": [
-    {
-      "item": "Seashell",
-      "tile": [4, 3],
-      "kind": "hidden"
-    }
+	{
+	  "item": "Seashell",
+	  "tile": [4, 3],
+	  "kind": "hidden"
+	}
   ],
   "overworld:6C": [
-    {
-      "item": "SlimeKey",
-      "tile": [7, 2],
-      "kind": "hidden"
-    }
+	{
+	  "item": "SlimeKey",
+	  "tile": [7, 2],
+	  "kind": "hidden"
+	}
   ],
   "overworld:2D": [
-    {
-      "item": "Seashell",
-      "tile": [3, 4],
-      "kind": "hidden"
-    }
+	{
+	  "item": "Seashell",
+	  "tile": [3, 4],
+	  "kind": "hidden"
+	}
   ],
   "overworld:AD": [
-    {
-      "item": "Seashell",
-      "tile": [3, 3],
-      "kind": "hidden"
-    }
+	{
+	  "item": "Seashell",
+	  "tile": [3, 3],
+	  "kind": "hidden"
+	}
   ],
   "overworld:9E": [
-    {
-      "item": "Seashell",
-      "tile": [2, 6],
-      "kind": "hidden"
-    }
+	{
+	  "item": "Seashell",
+	  "tile": [2, 6],
+	  "kind": "hidden"
+	}
   ],
   "overworld:2F": [
-    {
-      "item": "Sword1",
-      "tile": [5, 5],
-      "kind": "visible"
-      }
+	{
+	  "item": "Sword1",
+	  "tile": [5, 5],
+	  "kind": "visible"
+	  }
   ],
   "overworld:8F": [
-    {
-      "item": "Seashell",
-      "tile": [4, 4],
-      "kind": "hidden"
-    }
+	{
+	  "item": "Seashell",
+	  "tile": [4, 4],
+	  "kind": "hidden"
+	}
   ],
   "overworld:FF": [
-    {
-      "item": "Seashell",
-      "tile": [5, 4],
-      "kind": "hidden"
-    }
+	{
+	  "item": "Seashell",
+	  "tile": [5, 4],
+	  "kind": "hidden"
+	}
   ]
 }

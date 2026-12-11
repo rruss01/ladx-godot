@@ -38,7 +38,10 @@ public partial class Player : CharacterBody2D
 	public bool IsSpinning => _spinCounter > 0;
 	public int Charge { get; set; } = 0;
 	public bool Charged { get; set; }
-	public bool ShowSwordHitbox { get; set; } = false;
+	[Export] public bool ShowSwordHitbox { get; set; } = false;
+	private Node2D _swordDebug;
+	private Vector2 _lastSlashProbe;
+	private ulong _lastSlashFrame;
 	public Vector2 SpriteTopLeftOffset { get; set; } = new Vector2(-8, -8);
 	public bool SwordOut { get; private set; }
 	private bool IsSwordEquipped() =>
@@ -247,6 +250,9 @@ public partial class Player : CharacterBody2D
 		AddChild(_shadow);
 		MoveChild(_shadow, 0);
 		_shadow.Draw += DrawShadow;
+		_swordDebug = new Node2D { TopLevel = true, ZIndex = 100 };
+		AddChild(_swordDebug);
+		_swordDebug.Draw += DrawSwordDebug;
 		SetupPalette();
 		if (Inventory.Instance != null)
 		{
@@ -393,7 +399,7 @@ public partial class Player : CharacterBody2D
 		if (IsDashing && SwordForward)
 		{
 			Vector2 probe = SwordHitbox.TileProbePoint(_facing, GlobalPosition + SpriteTopLeftOffset);
-			slashed = InteractiveTiles.Instance?.TryInteract(probe, Interaction.Slash) == true;
+			slashed = SlashAt(probe);
 		}
 
 		if (TryDirectionalLedge(dpad)) 
@@ -778,6 +784,9 @@ public partial class Player : CharacterBody2D
 
 	public override void _PhysicsProcess(double delta)
 	{
+		_swordDebug.Visible = ShowSwordHitbox;
+		if (ShowSwordHitbox) _swordDebug.QueueRedraw();
+
 		IsShielding = false;
 		_canMove = true;
 		UpdateButtonEdges();
@@ -845,7 +854,7 @@ public partial class Player : CharacterBody2D
 			if (_pokeFrames == PokeDuration)
 			{
 				Charge = 0; Charged = false;
-				if (InteractiveTiles.Instance?.TryInteract(probe, Interaction.Slash) != true && IsSolidAt(probe))
+				if (!SlashAt(probe) && IsSolidAt(probe))
 					Clink(probe);
 			}
 			LockMovement();
@@ -951,18 +960,40 @@ public partial class Player : CharacterBody2D
 	public bool TryGetSwordHitbox(out Rect2 hitbox)
 	{
 		// While spinning, the sword hurts everything in a 48x48 box around Link.
+		Vector2 topLeft = GlobalPosition + SpriteTopLeftOffset - new Vector2(0, Mathf.Round(Height));
+
 		if (_spinCounter > 0)
 		{
-			hitbox = SwordHitbox.SpinBox(GlobalPosition + SpriteTopLeftOffset);
+			hitbox = SwordHitbox.SpinBox(topLeft);
 			return true;
 		}
 
-		return SwordHitbox.TryGetBox(_facing, SwordState(), GlobalPosition + SpriteTopLeftOffset, out hitbox);
+		return SwordHitbox.TryGetBox(_facing, SwordState(), topLeft, out hitbox);
+	}
+
+	private bool SlashAt(Vector2 probe)
+	{
+		_lastSlashProbe = probe;
+		_lastSlashFrame = Engine.GetPhysicsFrames();
+		return InteractiveTiles.Instance?.TryInteract(probe, Interaction.Slash) == true;
+	}
+
+	private void DrawSwordDebug()
+	{
+		if (TryGetSwordHitbox(out Rect2 box))
+			_swordDebug.DrawRect(box, new Color(1, 0, 0, 0.35f));
+
+		if (Engine.GetPhysicsFrames() - _lastSlashFrame <= 1)
+		{
+			Vector2 cell = (_lastSlashProbe / 16).Floor() * 16;
+			_swordDebug.DrawRect(new Rect2(cell, new Vector2(16, 16)), Colors.Yellow, false);
+			_swordDebug.DrawCircle(_lastSlashProbe, 1.5f, Colors.Yellow);
+		}
 	}
 
 	private void ProbeSword() {
 		Vector2 probe = SwordHitbox.TileProbePoint(_facing, GlobalPosition + SpriteTopLeftOffset);
-		InteractiveTiles.Instance?.TryInteract(probe, Interaction.Slash);
+		SlashAt(probe);
 	}
 
 	public void StartSpin()
@@ -993,7 +1024,7 @@ public partial class Player : CharacterBody2D
 
 		// Cut whatever is in the tile the sword tip is touching, every tick, like a normal swing.
 		Vector2 probe = GlobalPosition + SpriteTopLeftOffset + SpinAttack.TileProbe[swordDirection];
-		InteractiveTiles.Instance?.TryInteract(probe, Interaction.Slash);
+		SlashAt(probe);
 
 		// The extra frames drop.
 		if ((Engine.GetPhysicsFrames() & 3) == 0)

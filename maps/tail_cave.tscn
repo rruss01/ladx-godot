@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://khgcdym0tdtm" path="res://assets/maps/collision/tail_cave-collision.png" id="2_tjsqr"]
 [ext_resource type="Texture2D" uid="uid://c0ys67mgfala8" path="res://assets/maps/tiles/tail_cave-tile_ids.png" id="3_tjsqr"]
 [ext_resource type="Texture2D" uid="uid://dsyxcl5aystru" path="res://assets/maps/tiles/tail_cave-atlas.png" id="5_0joyu"]
+[ext_resource type="TileSet" uid="uid://c0o8ao4fyy724" path="res://maps/candles.tres" id="5_71nrd"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0joyu"]
 texture = ExtResource("2_70vch")
@@ -96,8 +97,6 @@ texture_region_size = Vector2i(160, 128)
 
 [sub_resource type="TileSet" id="TileSet_vgjww"]
 sources/0 = SubResource("TileSetAtlasSource_0joyu")
-
-[sub_resource type="TileSet" id="TileSet_o7mvb"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_71nrd"]
 texture = ExtResource("5_0joyu")
@@ -211,7 +210,9 @@ MapId = "tail_cave"
 MaxRoom = Vector2i(6, 5)
 CollisionMask = ExtResource("2_tjsqr")
 TileIds = ExtResource("3_tjsqr")
-TileLabels = "res://maps/tail_cave-interactive_tiles.json"
+TileLabels = "res://maps/data/tail_cave-interactive_tiles.json"
+AnimatedTilesTable = "res://maps/data/tail_cave-animated_tiles.json"
+TerrainTable = "res://maps/data/tail_cave-terrain.json"
 Animated = NodePath("Animated")
 Objects = NodePath("Objects")
 Music = 13
@@ -223,7 +224,7 @@ tile_map_data = PackedByteArray("AAAEAAMAAAAAAAAAAAAOAAMAAAABAAAAAAAYAAMAAAACAAA
 tile_set = SubResource("TileSet_vgjww")
 
 [node name="Animated" type="TileMapLayer" parent="." unique_id=1037214397]
-tile_set = SubResource("TileSet_o7mvb")
+tile_set = ExtResource("5_71nrd")
 
 [node name="Objects" type="TileMapLayer" parent="." unique_id=426762110]
 z_index = -2

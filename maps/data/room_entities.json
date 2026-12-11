@@ -3,22 +3,22 @@
   {
    "type": "MiniMoldorm",
    "tile": [
-    7,
-    6
+	7,
+	6
    ]
   },
   {
    "type": "HeartPiece",
    "tile": [
-    4,
-    2
+	4,
+	2
    ]
   },
   {
    "type": "Crow",
    "tile": [
-    6,
-    2
+	6,
+	2
    ]
   }
  ],
@@ -26,15 +26,15 @@
   {
    "type": "Warp",
    "tile": [
-    6,
-    4
+	6,
+	4
    ]
   },
   {
    "type": "Crow",
    "tile": [
-    3,
-    5
+	3,
+	5
    ]
   }
  ],
@@ -42,8 +42,8 @@
   {
    "type": "Moblin",
    "tile": [
-    4,
-    6
+	4,
+	6
    ]
   }
  ],
@@ -51,8 +51,8 @@
   {
    "type": "Leever",
    "tile": [
-    3,
-    6
+	3,
+	6
    ]
   }
  ],
@@ -60,8 +60,8 @@
   {
    "type": "MiniMoldorm",
    "tile": [
-    3,
-    5
+	3,
+	5
    ]
   }
  ],
@@ -69,8 +69,8 @@
   {
    "type": "MiniMoldorm",
    "tile": [
-    5,
-    4
+	5,
+	4
    ]
   }
  ],
@@ -78,15 +78,15 @@
   {
    "type": "EggSongEvent",
    "tile": [
-    0,
-    0
+	0,
+	0
    ]
   },
   {
    "type": "OwlEvent",
    "tile": [
-    0,
-    15
+	0,
+	15
    ]
   }
  ],
@@ -94,15 +94,15 @@
   {
    "type": "OwlEvent",
    "tile": [
-    0,
-    0
+	0,
+	0
    ]
   },
   {
    "type": "MarinAtTalTalHeights",
    "tile": [
-    4,
-    2
+	4,
+	2
    ]
   }
  ],
@@ -110,15 +110,15 @@
   {
    "type": "Tektite",
    "tile": [
-    2,
-    3
+	2,
+	3
    ]
   },
   {
    "type": "Tektite",
    "tile": [
-    6,
-    3
+	6,
+	3
    ]
   }
  ],
@@ -126,15 +126,15 @@
   {
    "type": "Tektite",
    "tile": [
-    2,
-    1
+	2,
+	1
    ]
   },
   {
    "type": "Tektite",
    "tile": [
-    6,
-    5
+	6,
+	5
    ]
   }
  ],
@@ -142,15 +142,15 @@
   {
    "type": "DroppableSecretSeashell",
    "tile": [
-    8,
-    2
+	8,
+	2
    ]
   },
   {
    "type": "BushCrawler",
    "tile": [
-    7,
-    3
+	7,
+	3
    ]
   }
  ],
@@ -158,15 +158,15 @@
   {
    "type": "BushCrawler",
    "tile": [
-    6,
-    4
+	6,
+	4
    ]
   },
   {
    "type": "Photographer",
    "tile": [
-    9,
-    4
+	9,
+	4
    ]
   }
  ],
@@ -174,15 +174,15 @@
   {
    "type": "Tektite",
    "tile": [
-    2,
-    5
+	2,
+	5
    ]
   },
   {
    "type": "Tektite",
    "tile": [
-    7,
-    5
+	7,
+	5
    ]
   }
  ],
@@ -190,22 +190,22 @@
   {
    "type": "TurtleRockHead",
    "tile": [
-    5,
-    1
+	5,
+	1
    ]
   },
   {
    "type": "Crow",
    "tile": [
-    3,
-    1
+	3,
+	1
    ]
   },
   {
    "type": "Crow",
    "tile": [
-    7,
-    1
+	7,
+	1
    ]
   }
  ],
@@ -213,8 +213,8 @@
   {
    "type": "Moblin",
    "tile": [
-    3,
-    3
+	3,
+	3
    ]
   }
  ],
@@ -222,22 +222,22 @@
   {
    "type": "Leever",
    "tile": [
-    3,
-    1
+	3,
+	1
    ]
   },
   {
    "type": "LikeLike",
    "tile": [
-    5,
-    2
+	5,
+	2
    ]
   },
   {
    "type": "Leever",
    "tile": [
-    2,
-    3
+	2,
+	3
    ]
   }
  ],
@@ -245,15 +245,15 @@
   {
    "type": "Moblin",
    "tile": [
-    4,
-    4
+	4,
+	4
    ]
   },
   {
    "type": "LikeLike",
    "tile": [
-    5,
-    5
+	5,
+	5
    ]
   }
  ],
@@ -261,15 +261,15 @@
   {
    "type": "MiniMoldorm",
    "tile": [
-    3,
-    5
+	3,
+	5
    ]
   },
   {
    "type": "Boulders",
    "tile": [
-    0,
-    0
+	0,
+	0
    ]
   }
  ],
@@ -277,8 +277,8 @@
   {
    "type": "Boulders",
    "tile": [
-    0,
-    0
+	0,
+	0
    ]
   }
  ],
@@ -286,8 +286,8 @@
   {
    "type": "OwlEvent",
    "tile": [
-    5,
-    3
+	5,
+	3
    ]
   }
  ],
@@ -295,8 +295,8 @@
   {
    "type": "OwlEvent",
    "tile": [
-    0,
-    0
+	0,
+	0
    ]
   }
  ],
@@ -304,8 +304,8 @@
   {
    "type": "Papahl",
    "tile": [
-    6,
-    2
+	6,
+	2
    ]
   }
  ],
@@ -313,8 +313,8 @@
   {
    "type": "Tektite",
    "tile": [
-    3,
-    2
+	3,
+	2
    ]
   }
  ],
@@ -322,8 +322,8 @@
   {
    "type": "Tektite",
    "tile": [
-    6,
-    5
+	6,
+	5
    ]
   }
  ],
@@ -331,8 +331,8 @@
   {
    "type": "Tektite",
    "tile": [
-    7,
-    5
+	7,
+	5
    ]
   }
  ],
@@ -340,22 +340,22 @@
   {
    "type": "Moblin",
    "tile": [
-    5,
-    2
+	5,
+	2
    ]
   },
   {
    "type": "LikeLike",
    "tile": [
-    2,
-    3
+	2,
+	3
    ]
   },
   {
    "type": "LikeLike",
    "tile": [
-    5,
-    4
+	5,
+	4
    ]
   }
  ],
@@ -363,22 +363,22 @@
   {
    "type": "LikeLike",
    "tile": [
-    6,
-    3
+	6,
+	3
    ]
   },
   {
    "type": "Moblin",
    "tile": [
-    3,
-    5
+	3,
+	5
    ]
   },
   {
    "type": "Moblin",
    "tile": [
-    6,
-    5
+	6,
+	5
    ]
   }
  ],
@@ -386,22 +386,22 @@
   {
    "type": "GopongaFlower",
    "tile": [
-    8,
-    3
+	8,
+	3
    ]
   },
   {
    "type": "GopongaFlower",
    "tile": [
-    7,
-    6
+	7,
+	6
    ]
   },
   {
    "type": "Fish",
    "tile": [
-    3,
-    5
+	3,
+	5
    ]
   }
  ],
@@ -409,15 +409,15 @@
   {
    "type": "GiantGopongaFlower",
    "tile": [
-    5,
-    3
+	5,
+	3
    ]
   },
   {
    "type": "Fish",
    "tile": [
-    4,
-    5
+	4,
+	5
    ]
   }
  ],
@@ -425,36 +425,36 @@
   {
    "type": "GopongaFlower",
    "tile": [
-    2,
-    2
+	2,
+	2
    ]
   },
   {
    "type": "GopongaFlower",
    "tile": [
-    4,
-    2
+	4,
+	2
    ]
   },
   {
    "type": "GopongaFlower",
    "tile": [
-    2,
-    3
+	2,
+	3
    ]
   },
   {
    "type": "GopongaFlower",
    "tile": [
-    4,
-    3
+	4,
+	3
    ]
   },
   {
    "type": "GopongaFlower",
    "tile": [
-    3,
-    4
+	3,
+	4
    ]
   }
  ],
@@ -462,15 +462,15 @@
   {
    "type": "Moblin",
    "tile": [
-    3,
-    4
+	3,
+	4
    ]
   },
   {
    "type": "Moblin",
    "tile": [
-    5,
-    5
+	5,
+	5
    ]
   }
  ],
@@ -478,15 +478,15 @@
   {
    "type": "Moblin",
    "tile": [
-    3,
-    3
+	3,
+	3
    ]
   },
   {
    "type": "Moblin",
    "tile": [
-    3,
-    5
+	3,
+	5
    ]
   }
  ],
@@ -494,8 +494,8 @@
   {
    "type": "Moblin",
    "tile": [
-    5,
-    5
+	5,
+	5
    ]
   }
  ],
@@ -503,15 +503,15 @@
   {
    "type": "Tektite",
    "tile": [
-    4,
-    6
+	4,
+	6
    ]
   },
   {
    "type": "Tektite",
    "tile": [
-    7,
-    6
+	7,
+	6
    ]
   }
  ],
@@ -519,15 +519,15 @@
   {
    "type": "Warp",
    "tile": [
-    6,
-    4
+	6,
+	4
    ]
   },
   {
    "type": "Tektite",
    "tile": [
-    4,
-    5
+	4,
+	5
    ]
   }
  ],
@@ -535,8 +535,8 @@
   {
    "type": "LikeLike",
    "tile": [
-    3,
-    5
+	3,
+	5
    ]
   }
  ],
@@ -544,8 +544,8 @@
   {
    "type": "LikeLike",
    "tile": [
-    7,
-    4
+	7,
+	4
    ]
   }
  ],
@@ -553,15 +553,15 @@
   {
    "type": "Octorok",
    "tile": [
-    3,
-    4
+	3,
+	4
    ]
   },
   {
    "type": "Octorok",
    "tile": [
-    4,
-    5
+	4,
+	5
    ]
   }
  ],
@@ -569,8 +569,8 @@
   {
    "type": "Moblin",
    "tile": [
-    3,
-    4
+	3,
+	4
    ]
   }
  ],
@@ -578,22 +578,22 @@
   {
    "type": "Moblin",
    "tile": [
-    2,
-    2
+	2,
+	2
    ]
   },
   {
    "type": "LikeLike",
    "tile": [
-    2,
-    5
+	2,
+	5
    ]
   },
   {
    "type": "Moblin",
    "tile": [
-    3,
-    6
+	3,
+	6
    ]
   }
  ],
@@ -601,8 +601,8 @@
   {
    "type": "Fish",
    "tile": [
-    7,
-    2
+	7,
+	2
    ]
   }
  ],
@@ -610,22 +610,22 @@
   {
    "type": "GiantGopongaFlower",
    "tile": [
-    7,
-    1
+	7,
+	1
    ]
   },
   {
    "type": "GopongaFlower",
    "tile": [
-    5,
-    2
+	5,
+	2
    ]
   },
   {
    "type": "Fish",
    "tile": [
-    2,
-    3
+	2,
+	3
    ]
   }
  ],
@@ -633,8 +633,8 @@
   {
    "type": "Fish",
    "tile": [
-    5,
-    1
+	5,
+	1
    ]
   }
  ],
@@ -642,8 +642,8 @@
   {
    "type": "OwlEvent",
    "tile": [
-    5,
-    4
+	5,
+	4
    ]
   }
  ],
@@ -651,8 +651,8 @@
   {
    "type": "Moblin",
    "tile": [
-    2,
-    4
+	2,
+	4
    ]
   }
  ],
@@ -660,15 +660,15 @@
   {
    "type": "Moblin",
    "tile": [
-    5,
-    3
+	5,
+	3
    ]
   },
   {
    "type": "Moblin",
    "tile": [
-    6,
-    4
+	6,
+	4
    ]
   }
  ],
@@ -676,15 +676,15 @@
   {
    "type": "Moblin",
    "tile": [
-    4,
-    2
+	4,
+	2
    ]
   },
   {
    "type": "Tektite",
    "tile": [
-    4,
-    4
+	4,
+	4
    ]
   }
  ],
@@ -692,8 +692,8 @@
   {
    "type": "Bomber",
    "tile": [
-    7,
-    3
+	7,
+	3
    ]
   }
  ],
@@ -701,15 +701,15 @@
   {
    "type": "Tektite",
    "tile": [
-    4,
-    2
+	4,
+	2
    ]
   },
   {
    "type": "Tektite",
    "tile": [
-    6,
-    3
+	6,
+	3
    ]
   }
  ],
@@ -717,8 +717,8 @@
   {
    "type": "Tektite",
    "tile": [
-    6,
-    3
+	6,
+	3
    ]
   }
  ],
@@ -726,15 +726,15 @@
   {
    "type": "LikeLike",
    "tile": [
-    6,
-    2
+	6,
+	2
    ]
   },
   {
    "type": "LikeLike",
    "tile": [
-    7,
-    3
+	7,
+	3
    ]
   }
  ],
@@ -742,8 +742,8 @@
   {
    "type": "RaftRaftOwner",
    "tile": [
-    4,
-    5
+	4,
+	5
    ]
   }
  ],
@@ -751,15 +751,15 @@
   {
    "type": "Moblin",
    "tile": [
-    4,
-    2
+	4,
+	2
    ]
   },
   {
    "type": "Moblin",
    "tile": [
-    6,
-    5
+	6,
+	5
    ]
   }
  ],
@@ -767,8 +767,8 @@
   {
    "type": "OwlEvent",
    "tile": [
-    0,
-    0
+	0,
+	0
    ]
   }
  ],
@@ -776,22 +776,22 @@
   {
    "type": "Zol",
    "tile": [
-    5,
-    4
+	5,
+	4
    ]
   },
   {
    "type": "Zol",
    "tile": [
-    4,
-    5
+	4,
+	5
    ]
   },
   {
    "type": "Moblin",
    "tile": [
-    7,
-    4
+	7,
+	4
    ]
   }
  ],
@@ -799,15 +799,15 @@
   {
    "type": "Moblin",
    "tile": [
-    3,
-    3
+	3,
+	3
    ]
   },
   {
    "type": "Moblin",
    "tile": [
-    5,
-    5
+	5,
+	5
    ]
   }
  ],
@@ -815,8 +815,8 @@
   {
    "type": "HeartPiece",
    "tile": [
-    4,
-    4
+	4,
+	4
    ]
   }
  ],
@@ -824,15 +824,15 @@
   {
    "type": "Crow",
    "tile": [
-    7,
-    3
+	7,
+	3
    ]
   },
   {
    "type": "Crow",
    "tile": [
-    4,
-    5
+	4,
+	5
    ]
   }
  ],
@@ -840,15 +840,15 @@
   {
    "type": "Crow",
    "tile": [
-    6,
-    2
+	6,
+	2
    ]
   },
   {
    "type": "Crow",
    "tile": [
-    3,
-    5
+	3,
+	5
    ]
   }
  ],
@@ -856,8 +856,8 @@
   {
    "type": "Moblin",
    "tile": [
-    6,
-    3
+	6,
+	3
    ]
   }
  ],
@@ -865,8 +865,8 @@
   {
    "type": "MoblinSword",
    "tile": [
-    5,
-    3
+	5,
+	3
    ]
   }
  ],
@@ -874,8 +874,8 @@
   {
    "type": "FloatingItem",
    "tile": [
-    4,
-    4
+	4,
+	4
    ]
   }
  ],
@@ -883,8 +883,8 @@
   {
    "type": "FloatingItem",
    "tile": [
-    5,
-    3
+	5,
+	3
    ]
   }
  ],
@@ -892,8 +892,8 @@
   {
    "type": "FloatingItem",
    "tile": [
-    6,
-    6
+	6,
+	6
    ]
   }
  ],
@@ -901,22 +901,22 @@
   {
    "type": "FloatingItem",
    "tile": [
-    6,
-    2
+	6,
+	2
    ]
   },
   {
    "type": "FloatingItem",
    "tile": [
-    5,
-    3
+	5,
+	3
    ]
   },
   {
    "type": "FloatingItem",
    "tile": [
-    8,
-    4
+	8,
+	4
    ]
   }
  ],
@@ -924,8 +924,8 @@
   {
    "type": "SleepyToadstool",
    "tile": [
-    2,
-    3
+	2,
+	3
    ]
   }
  ],
@@ -933,8 +933,8 @@
   {
    "type": "Tarin",
    "tile": [
-    7,
-    3
+	7,
+	3
    ]
   }
  ],
@@ -942,15 +942,15 @@
   {
    "type": "MoblinSword",
    "tile": [
-    2,
-    4
+	2,
+	4
    ]
   },
   {
    "type": "Moblin",
    "tile": [
-    5,
-    4
+	5,
+	4
    ]
   }
  ],
@@ -958,8 +958,8 @@
   {
    "type": "BigFairy",
    "tile": [
-    4,
-    3
+	4,
+	3
    ]
   }
  ],
@@ -967,15 +967,15 @@
   {
    "type": "BuzzBlob",
    "tile": [
-    7,
-    3
+	7,
+	3
    ]
   },
   {
    "type": "Zora",
    "tile": [
-    3,
-    4
+	3,
+	4
    ]
   }
  ],
@@ -983,15 +983,15 @@
   {
    "type": "Crow",
    "tile": [
-    3,
-    2
+	3,
+	2
    ]
   },
   {
    "type": "Crow",
    "tile": [
-    5,
-    3
+	5,
+	3
    ]
   }
  ],
@@ -999,15 +999,15 @@
   {
    "type": "Crow",
    "tile": [
-    3,
-    2
+	3,
+	2
    ]
   },
   {
    "type": "Crow",
    "tile": [
-    6,
-    4
+	6,
+	4
    ]
   }
  ],
@@ -1015,15 +1015,15 @@
   {
    "type": "Crow",
    "tile": [
-    4,
-    1
+	4,
+	1
    ]
   },
   {
    "type": "MoblinSword",
    "tile": [
-    7,
-    4
+	7,
+	4
    ]
   }
  ],
@@ -1031,8 +1031,8 @@
   {
    "type": "MadBomber",
    "tile": [
-    4,
-    3
+	4,
+	3
    ]
   }
  ],
@@ -1040,22 +1040,22 @@
   {
    "type": "FloatingItem2",
    "tile": [
-    1,
-    3
+	1,
+	3
    ]
   },
   {
    "type": "FloatingItem",
    "tile": [
-    1,
-    4
+	1,
+	4
    ]
   },
   {
    "type": "FloatingItem",
    "tile": [
-    2,
-    5
+	2,
+	5
    ]
   }
  ],
@@ -1063,15 +1063,15 @@
   {
    "type": "FloatingItem",
    "tile": [
-    7,
-    6
+	7,
+	6
    ]
   },
   {
    "type": "FloatingItem2",
    "tile": [
-    4,
-    5
+	4,
+	5
    ]
   }
  ],
@@ -1079,15 +1079,15 @@
   {
    "type": "FloatingItem",
    "tile": [
-    6,
-    1
+	6,
+	1
    ]
   },
   {
    "type": "FloatingItem2",
    "tile": [
-    5,
-    5
+	5,
+	5
    ]
   }
  ],
@@ -1095,15 +1095,15 @@
   {
    "type": "FloatingItem",
    "tile": [
-    8,
-    4
+	8,
+	4
    ]
   },
   {
    "type": "FloatingItem2",
    "tile": [
-    2,
-    6
+	2,
+	6
    ]
   }
  ],
@@ -1111,15 +1111,15 @@
   {
    "type": "Moblin",
    "tile": [
-    5,
-    3
+	5,
+	3
    ]
   },
   {
    "type": "Moblin",
    "tile": [
-    5,
-    5
+	5,
+	5
    ]
   }
  ],
@@ -1127,15 +1127,15 @@
   {
    "type": "Moblin",
    "tile": [
-    3,
-    2
+	3,
+	2
    ]
   },
   {
    "type": "Moblin",
    "tile": [
-    4,
-    3
+	4,
+	3
    ]
   }
  ],
@@ -1143,8 +1143,8 @@
   {
    "type": "Moblin",
    "tile": [
-    5,
-    6
+	5,
+	6
    ]
   }
  ],
@@ -1152,8 +1152,8 @@
   {
    "type": "Moblin",
    "tile": [
-    7,
-    3
+	7,
+	3
    ]
   }
  ],
@@ -1161,15 +1161,15 @@
   {
    "type": "OwlEvent",
    "tile": [
-    13,
-    2
+	13,
+	2
    ]
   },
   {
    "type": "YarnaTalkingBones",
    "tile": [
-    2,
-    5
+	2,
+	5
    ]
   }
  ],
@@ -1177,8 +1177,8 @@
   {
    "type": "DroppableFairy",
    "tile": [
-    9,
-    1
+	9,
+	1
    ]
   }
  ],
@@ -1186,29 +1186,29 @@
   {
    "type": "HidingGhini",
    "tile": [
-    7,
-    3
+	7,
+	3
    ]
   },
   {
    "type": "HidingGhini",
    "tile": [
-    3,
-    5
+	3,
+	5
    ]
   },
   {
    "type": "HidingGhini",
    "tile": [
-    7,
-    5
+	7,
+	5
    ]
   },
   {
    "type": "Ghini",
    "tile": [
-    5,
-    4
+	5,
+	4
    ]
   }
  ],
@@ -1216,29 +1216,29 @@
   {
    "type": "HidingGhini",
    "tile": [
-    3,
-    3
+	3,
+	3
    ]
   },
   {
    "type": "HidingGhini",
    "tile": [
-    3,
-    5
+	3,
+	5
    ]
   },
   {
    "type": "Ghini",
    "tile": [
-    5,
-    4
+	5,
+	4
    ]
   },
   {
    "type": "GiantGhini",
    "tile": [
-    7,
-    5
+	7,
+	5
    ]
   }
  ],
@@ -1246,8 +1246,8 @@
   {
    "type": "MoblinSword",
    "tile": [
-    4,
-    6
+	4,
+	6
    ]
   }
  ],
@@ -1255,22 +1255,22 @@
   {
    "type": "MoblinSword",
    "tile": [
-    2,
-    3
+	2,
+	3
    ]
   },
   {
    "type": "MoblinSword",
    "tile": [
-    6,
-    6
+	6,
+	6
    ]
   },
   {
    "type": "DroppableFairy",
    "tile": [
-    2,
-    1
+	2,
+	1
    ]
   }
  ],
@@ -1278,8 +1278,8 @@
   {
    "type": "FloatingItem",
    "tile": [
-    6,
-    6
+	6,
+	6
    ]
   }
  ],
@@ -1287,29 +1287,29 @@
   {
    "type": "FloatingItem2",
    "tile": [
-    7,
-    5
+	7,
+	5
    ]
   },
   {
    "type": "FloatingItem2",
    "tile": [
-    8,
-    5
+	8,
+	5
    ]
   },
   {
    "type": "FloatingItem",
    "tile": [
-    7,
-    6
+	7,
+	6
    ]
   },
   {
    "type": "FloatingItem",
    "tile": [
-    8,
-    6
+	8,
+	6
    ]
   }
  ],
@@ -1317,8 +1317,8 @@
   {
    "type": "FloatingItem",
    "tile": [
-    4,
-    2
+	4,
+	2
    ]
   }
  ],
@@ -1326,36 +1326,36 @@
   {
    "type": "FloatingItem",
    "tile": [
-    6,
-    2
+	6,
+	2
    ]
   },
   {
    "type": "FloatingItem",
    "tile": [
-    8,
-    2
+	8,
+	2
    ]
   },
   {
    "type": "FloatingItem",
    "tile": [
-    8,
-    4
+	8,
+	4
    ]
   },
   {
    "type": "FloatingItem",
    "tile": [
-    1,
-    5
+	1,
+	5
    ]
   },
   {
    "type": "FloatingItem",
    "tile": [
-    8,
-    6
+	8,
+	6
    ]
   }
  ],
@@ -1363,15 +1363,15 @@
   {
    "type": "Moblin",
    "tile": [
-    7,
-    2
+	7,
+	2
    ]
   },
   {
    "type": "Moblin",
    "tile": [
-    6,
-    3
+	6,
+	3
    ]
   }
  ],
@@ -1379,22 +1379,22 @@
   {
    "type": "Zol",
    "tile": [
-    2,
-    4
+	2,
+	4
    ]
   },
   {
    "type": "Zol",
    "tile": [
-    6,
-    6
+	6,
+	6
    ]
   },
   {
    "type": "Moblin",
    "tile": [
-    2,
-    2
+	2,
+	2
    ]
   }
  ],
@@ -1402,22 +1402,22 @@
   {
    "type": "Moblin",
    "tile": [
-    2,
-    4
+	2,
+	4
    ]
   },
   {
    "type": "Moblin",
    "tile": [
-    6,
-    4
+	6,
+	4
    ]
   },
   {
    "type": "Zol",
    "tile": [
-    2,
-    3
+	2,
+	3
    ]
   }
  ],
@@ -1425,22 +1425,22 @@
   {
    "type": "Moblin",
    "tile": [
-    4,
-    2
+	4,
+	2
    ]
   },
   {
    "type": "Moblin",
    "tile": [
-    5,
-    3
+	5,
+	3
    ]
   },
   {
    "type": "Zol",
    "tile": [
-    7,
-    5
+	7,
+	5
    ]
   }
  ],
@@ -1448,15 +1448,15 @@
   {
    "type": "DroppableSecretSeashell",
    "tile": [
-    6,
-    3
+	6,
+	3
    ]
   },
   {
    "type": "Zombie",
    "tile": [
-    0,
-    0
+	0,
+	0
    ]
   }
  ],
@@ -1464,8 +1464,8 @@
   {
    "type": "Zombie",
    "tile": [
-    0,
-    0
+	0,
+	0
    ]
   }
  ],
@@ -1473,36 +1473,36 @@
   {
    "type": "Zombie",
    "tile": [
-    0,
-    0
+	0,
+	0
    ]
   },
   {
    "type": "HidingGhini",
    "tile": [
-    4,
-    1
+	4,
+	1
    ]
   },
   {
    "type": "HidingGhini",
    "tile": [
-    6,
-    1
+	6,
+	1
    ]
   },
   {
    "type": "HidingGhini",
    "tile": [
-    4,
-    3
+	4,
+	3
    ]
   },
   {
    "type": "Ghini",
    "tile": [
-    5,
-    2
+	5,
+	2
    ]
   }
  ],
@@ -1510,29 +1510,29 @@
   {
    "type": "HidingGhini",
    "tile": [
-    3,
-    1
+	3,
+	1
    ]
   },
   {
    "type": "HidingGhini",
    "tile": [
-    7,
-    1
+	7,
+	1
    ]
   },
   {
    "type": "HidingGhini",
    "tile": [
-    5,
-    3
+	5,
+	3
    ]
   },
   {
    "type": "Ghini",
    "tile": [
-    4,
-    2
+	4,
+	2
    ]
   }
  ],
@@ -1540,15 +1540,15 @@
   {
    "type": "TradingItem",
    "tile": [
-    4,
-    2
+	4,
+	2
    ]
   },
   {
    "type": "KikiTheMonkey",
    "tile": [
-    4,
-    5
+	4,
+	5
    ]
   }
  ],
@@ -1556,22 +1556,22 @@
   {
    "type": "FloatingItem2",
    "tile": [
-    1,
-    2
+	1,
+	2
    ]
   },
   {
    "type": "FloatingItem",
    "tile": [
-    8,
-    2
+	8,
+	2
    ]
   },
   {
    "type": "FloatingItem",
    "tile": [
-    1,
-    3
+	1,
+	3
    ]
   }
  ],
@@ -1579,15 +1579,15 @@
   {
    "type": "FloatingItem",
    "tile": [
-    4,
-    2
+	4,
+	2
    ]
   },
   {
    "type": "FloatingItem",
    "tile": [
-    8,
-    4
+	8,
+	4
    ]
   }
  ],
@@ -1595,22 +1595,22 @@
   {
    "type": "FloatingItem",
    "tile": [
-    2,
-    2
+	2,
+	2
    ]
   },
   {
    "type": "FloatingItem",
    "tile": [
-    4,
-    2
+	4,
+	2
    ]
   },
   {
    "type": "FloatingItem",
    "tile": [
-    6,
-    2
+	6,
+	2
    ]
   }
  ],
@@ -1618,29 +1618,29 @@
   {
    "type": "FloatingItem",
    "tile": [
-    2,
-    2
+	2,
+	2
    ]
   },
   {
    "type": "FloatingItem",
    "tile": [
-    4,
-    3
+	4,
+	3
    ]
   },
   {
    "type": "FloatingItem2",
    "tile": [
-    3,
-    4
+	3,
+	4
    ]
   },
   {
    "type": "FloatingItem",
    "tile": [
-    5,
-    4
+	5,
+	4
    ]
   }
  ],
@@ -1648,8 +1648,8 @@
   {
    "type": "OwlEvent",
    "tile": [
-    1,
-    1
+	1,
+	1
    ]
   }
  ],
@@ -1657,8 +1657,8 @@
   {
    "type": "FishermanFishingGame",
    "tile": [
-    6,
-    4
+	6,
+	4
    ]
   }
  ],
@@ -1666,22 +1666,22 @@
   {
    "type": "Butterfly",
    "tile": [
-    6,
-    2
+	6,
+	2
    ]
   },
   {
    "type": "Butterfly",
    "tile": [
-    2,
-    3
+	2,
+	3
    ]
   },
   {
    "type": "Butterfly",
    "tile": [
-    5,
-    5
+	5,
+	5
    ]
   }
  ],
@@ -1689,22 +1689,22 @@
   {
    "type": "Kid70",
    "tile": [
-    5,
-    2
+	5,
+	2
    ]
   },
   {
    "type": "Butterfly",
    "tile": [
-    2,
-    2
+	2,
+	2
    ]
   },
   {
    "type": "Butterfly",
    "tile": [
-    6,
-    5
+	6,
+	5
    ]
   }
  ],
@@ -1712,15 +1712,15 @@
   {
    "type": "Butterfly",
    "tile": [
-    3,
-    2
+	3,
+	2
    ]
   },
   {
    "type": "Butterfly",
    "tile": [
-    1,
-    4
+	1,
+	4
    ]
   }
  ],
@@ -1728,22 +1728,22 @@
   {
    "type": "Pincer",
    "tile": [
-    7,
-    2
+	7,
+	2
    ]
   },
   {
    "type": "Pincer",
    "tile": [
-    4,
-    3
+	4,
+	3
    ]
   },
   {
    "type": "Pincer",
    "tile": [
-    4,
-    5
+	4,
+	5
    ]
   }
  ],
@@ -1751,15 +1751,15 @@
   {
    "type": "Honeycomb",
    "tile": [
-    4,
-    2
+	4,
+	2
    ]
   },
   {
    "type": "TarinBeekeeper",
    "tile": [
-    5,
-    4
+	5,
+	4
    ]
   }
  ],
@@ -1767,15 +1767,15 @@
   {
    "type": "WingedOctorok",
    "tile": [
-    7,
-    2
+	7,
+	2
    ]
   },
   {
    "type": "WingedOctorok",
    "tile": [
-    2,
-    3
+	2,
+	3
    ]
   }
  ],
@@ -1783,15 +1783,15 @@
   {
    "type": "Pincer",
    "tile": [
-    4,
-    3
+	4,
+	3
    ]
   },
   {
    "type": "BeetleSpawner",
    "tile": [
-    6,
-    5
+	6,
+	5
    ]
   }
  ],
@@ -1799,29 +1799,29 @@
   {
    "type": "Moblin",
    "tile": [
-    4,
-    5
+	4,
+	5
    ]
   },
   {
    "type": "Moblin",
    "tile": [
-    6,
-    5
+	6,
+	5
    ]
   },
   {
    "type": "SeashellMansionTrees",
    "tile": [
-    2,
-    5
+	2,
+	5
    ]
   },
   {
    "type": "SeashellMansionTrees",
    "tile": [
-    7,
-    5
+	7,
+	5
    ]
   }
  ],
@@ -1829,15 +1829,15 @@
   {
    "type": "DroppableSecretSeashell",
    "tile": [
-    4,
-    4
+	4,
+	4
    ]
   },
   {
    "type": "Zora",
    "tile": [
-    8,
-    3
+	8,
+	3
    ]
   }
  ],
@@ -1845,15 +1845,15 @@
   {
    "type": "Bomber",
    "tile": [
-    5,
-    2
+	5,
+	2
    ]
   },
   {
    "type": "Bomber",
    "tile": [
-    3,
-    4
+	3,
+	4
    ]
   }
  ],
@@ -1861,8 +1861,8 @@
   {
    "type": "DroppableFairy",
    "tile": [
-    6,
-    2
+	6,
+	2
    ]
   }
  ],
@@ -1870,29 +1870,29 @@
   {
    "type": "DroppableBombs",
    "tile": [
-    2,
-    2
+	2,
+	2
    ]
   },
   {
    "type": "Cucco",
    "tile": [
-    4,
-    4
+	4,
+	4
    ]
   },
   {
    "type": "Butterfly",
    "tile": [
-    6,
-    2
+	6,
+	2
    ]
   },
   {
    "type": "Butterfly",
    "tile": [
-    2,
-    3
+	2,
+	3
    ]
   }
  ],
@@ -1900,50 +1900,50 @@
   {
    "type": "Kid73",
    "tile": [
-    7,
-    5
+	7,
+	5
    ]
   },
   {
    "type": "Marin",
    "tile": [
-    2,
-    4
+	2,
+	4
    ]
   },
   {
    "type": "Dog",
    "tile": [
-    3,
-    6
+	3,
+	6
    ]
   },
   {
    "type": "Butterfly",
    "tile": [
-    1,
-    1
+	1,
+	1
    ]
   },
   {
    "type": "Butterfly",
    "tile": [
-    7,
-    1
+	7,
+	1
    ]
   },
   {
    "type": "Butterfly",
    "tile": [
-    3,
-    2
+	3,
+	2
    ]
   },
   {
    "type": "FlyingRoosterEvents",
    "tile": [
-    5,
-    4
+	5,
+	4
    ]
   }
  ],
@@ -1951,15 +1951,15 @@
   {
    "type": "Cucco",
    "tile": [
-    2,
-    2
+	2,
+	2
    ]
   },
   {
    "type": "Butterfly",
    "tile": [
-    6,
-    4
+	6,
+	4
    ]
   }
  ],
@@ -1967,22 +1967,22 @@
   {
    "type": "Warp",
    "tile": [
-    6,
-    4
+	6,
+	4
    ]
   },
   {
    "type": "WingedOctorok",
    "tile": [
-    5,
-    2
+	5,
+	2
    ]
   },
   {
    "type": "DroppableFairy",
    "tile": [
-    3,
-    2
+	3,
+	2
    ]
   }
  ],
@@ -1990,15 +1990,15 @@
   {
    "type": "Pincer",
    "tile": [
-    3,
-    2
+	3,
+	2
    ]
   },
   {
    "type": "Pincer",
    "tile": [
-    6,
-    5
+	6,
+	5
    ]
   }
  ],
@@ -2006,8 +2006,8 @@
   {
    "type": "Pincer",
    "tile": [
-    2,
-    2
+	2,
+	2
    ]
   }
  ],
@@ -2015,22 +2015,22 @@
   {
    "type": "WingedOctorok",
    "tile": [
-    2,
-    1
+	2,
+	1
    ]
   },
   {
    "type": "WingedOctorok",
    "tile": [
-    5,
-    3
+	5,
+	3
    ]
   },
   {
    "type": "Bomber",
    "tile": [
-    8,
-    5
+	8,
+	5
    ]
   }
  ],
@@ -2038,15 +2038,15 @@
   {
    "type": "WingedOctorok",
    "tile": [
-    3,
-    3
+	3,
+	3
    ]
   },
   {
    "type": "WingedOctorok",
    "tile": [
-    6,
-    5
+	6,
+	5
    ]
   }
  ],
@@ -2054,22 +2054,22 @@
   {
    "type": "Moblin",
    "tile": [
-    6,
-    4
+	6,
+	4
    ]
   },
   {
    "type": "MoblinSword",
    "tile": [
-    4,
-    5
+	4,
+	5
    ]
   },
   {
    "type": "Moblin",
    "tile": [
-    7,
-    5
+	7,
+	5
    ]
   }
  ],
@@ -2077,15 +2077,15 @@
   {
    "type": "Bomber",
    "tile": [
-    4,
-    4
+	4,
+	4
    ]
   },
   {
    "type": "Zora",
    "tile": [
-    8,
-    3
+	8,
+	3
    ]
   }
  ],
@@ -2093,8 +2093,8 @@
   {
    "type": "OwlEvent",
    "tile": [
-    0,
-    15
+	0,
+	15
    ]
   }
  ],
@@ -2102,22 +2102,22 @@
   {
    "type": "OwlEvent",
    "tile": [
-    15,
-    0
+	15,
+	0
    ]
   },
   {
    "type": "ArmosStatue",
    "tile": [
-    2,
-    2
+	2,
+	2
    ]
   },
   {
    "type": "Bomber",
    "tile": [
-    4,
-    6
+	4,
+	6
    ]
   }
  ],
@@ -2125,15 +2125,15 @@
   {
    "type": "Tektite",
    "tile": [
-    3,
-    4
+	3,
+	4
    ]
   },
   {
    "type": "Tektite",
    "tile": [
-    6,
-    5
+	6,
+	5
    ]
   }
  ],
@@ -2141,15 +2141,15 @@
   {
    "type": "Bomber",
    "tile": [
-    4,
-    4
+	4,
+	4
    ]
   },
   {
    "type": "Tektite",
    "tile": [
-    7,
-    3
+	7,
+	3
    ]
   }
  ],
@@ -2157,43 +2157,43 @@
   {
    "type": "Butterfly",
    "tile": [
-    3,
-    1
+	3,
+	1
    ]
   },
   {
    "type": "Butterfly",
    "tile": [
-    6,
-    2
+	6,
+	2
    ]
   },
   {
    "type": "Butterfly",
    "tile": [
-    2,
-    5
+	2,
+	5
    ]
   },
   {
    "type": "DroppableHeart",
    "tile": [
-    4,
-    2
+	4,
+	2
    ]
   },
   {
    "type": "DroppableHeart",
    "tile": [
-    5,
-    2
+	5,
+	2
    ]
   },
   {
    "type": "DroppableHeart",
    "tile": [
-    6,
-    2
+	6,
+	2
    ]
   }
  ],
@@ -2201,29 +2201,29 @@
   {
    "type": "Dog",
    "tile": [
-    7,
-    1
+	7,
+	1
    ]
   },
   {
    "type": "Butterfly",
    "tile": [
-    3,
-    2
+	3,
+	2
    ]
   },
   {
    "type": "Butterfly",
    "tile": [
-    8,
-    5
+	8,
+	5
    ]
   },
   {
    "type": "BowWow",
    "tile": [
-    4,
-    4
+	4,
+	4
    ]
   }
  ],
@@ -2231,15 +2231,15 @@
   {
    "type": "DroppableFairy",
    "tile": [
-    7,
-    2
+	7,
+	2
    ]
   },
   {
    "type": "Cucco",
    "tile": [
-    3,
-    5
+	3,
+	5
    ]
   }
  ],
@@ -2247,29 +2247,29 @@
   {
    "type": "DroppableSecretSeashell",
    "tile": [
-    5,
-    3
+	5,
+	3
    ]
   },
   {
    "type": "Butterfly",
    "tile": [
-    3,
-    1
+	3,
+	1
    ]
   },
   {
    "type": "Butterfly",
    "tile": [
-    2,
-    3
+	2,
+	3
    ]
   },
   {
    "type": "Butterfly",
    "tile": [
-    7,
-    5
+	7,
+	5
    ]
   }
  ],
@@ -2277,22 +2277,22 @@
   {
    "type": "DroppableSecretSeashell",
    "tile": [
-    6,
-    2
+	6,
+	2
    ]
   },
   {
    "type": "WingedOctorok",
    "tile": [
-    1,
-    5
+	1,
+	5
    ]
   },
   {
    "type": "WingedOctorok",
    "tile": [
-    6,
-    4
+	6,
+	4
    ]
   }
  ],
@@ -2300,22 +2300,22 @@
   {
    "type": "WingedOctorok",
    "tile": [
-    4,
-    3
+	4,
+	3
    ]
   },
   {
    "type": "WingedOctorok",
    "tile": [
-    5,
-    6
+	5,
+	6
    ]
   },
   {
    "type": "DroppableSecretSeashell",
    "tile": [
-    5,
-    4
+	5,
+	4
    ]
   }
  ],
@@ -2323,8 +2323,8 @@
   {
    "type": "DroppableSecretSeashell",
    "tile": [
-    6,
-    4
+	6,
+	4
    ]
   }
  ],
@@ -2332,22 +2332,22 @@
   {
    "type": "DroppableSecretSeashell",
    "tile": [
-    3,
-    5
+	3,
+	5
    ]
   },
   {
    "type": "WingedOctorok",
    "tile": [
-    6,
-    4
+	6,
+	4
    ]
   },
   {
    "type": "WingedOctorok",
    "tile": [
-    4,
-    6
+	4,
+	6
    ]
   }
  ],
@@ -2355,22 +2355,22 @@
   {
    "type": "Moblin",
    "tile": [
-    3,
-    3
+	3,
+	3
    ]
   },
   {
    "type": "Moblin",
    "tile": [
-    6,
-    4
+	6,
+	4
    ]
   },
   {
    "type": "Moblin",
    "tile": [
-    4,
-    5
+	4,
+	5
    ]
   }
  ],
@@ -2378,22 +2378,22 @@
   {
    "type": "BuzzBlob",
    "tile": [
-    8,
-    2
+	8,
+	2
    ]
   },
   {
    "type": "Bomber",
    "tile": [
-    4,
-    3
+	4,
+	3
    ]
   },
   {
    "type": "BuzzBlob",
    "tile": [
-    2,
-    4
+	2,
+	4
    ]
   }
  ],
@@ -2401,22 +2401,22 @@
   {
    "type": "OwlEvent",
    "tile": [
-    1,
-    4
+	1,
+	4
    ]
   },
   {
    "type": "ArmosStatue",
    "tile": [
-    3,
-    6
+	3,
+	6
    ]
   },
   {
    "type": "ArmosStatue",
    "tile": [
-    7,
-    6
+	7,
+	6
    ]
   }
  ],
@@ -2424,43 +2424,43 @@
   {
    "type": "ArmosStatue",
    "tile": [
-    3,
-    2
+	3,
+	2
    ]
   },
   {
    "type": "ArmosStatue",
    "tile": [
-    7,
-    2
+	7,
+	2
    ]
   },
   {
    "type": "HidingZol",
    "tile": [
-    4,
-    2
+	4,
+	2
    ]
   },
   {
    "type": "HidingZol",
    "tile": [
-    6,
-    2
+	6,
+	2
    ]
   },
   {
    "type": "HidingZol",
    "tile": [
-    4,
-    4
+	4,
+	4
    ]
   },
   {
    "type": "HidingZol",
    "tile": [
-    6,
-    4
+	6,
+	4
    ]
   }
  ],
@@ -2468,29 +2468,29 @@
   {
    "type": "ArmosStatue",
    "tile": [
-    4,
-    3
+	4,
+	3
    ]
   },
   {
    "type": "ArmosStatue",
    "tile": [
-    6,
-    3
+	6,
+	3
    ]
   },
   {
    "type": "ArmosStatue",
    "tile": [
-    4,
-    5
+	4,
+	5
    ]
   },
   {
    "type": "ArmosStatue",
    "tile": [
-    6,
-    5
+	6,
+	5
    ]
   }
  ],
@@ -2498,29 +2498,29 @@
   {
    "type": "Kid71",
    "tile": [
-    4,
-    4
+	4,
+	4
    ]
   },
   {
    "type": "Kid72",
    "tile": [
-    7,
-    4
+	7,
+	4
    ]
   },
   {
    "type": "Butterfly",
    "tile": [
-    5,
-    1
+	5,
+	1
    ]
   },
   {
    "type": "Butterfly",
    "tile": [
-    7,
-    1
+	7,
+	1
    ]
   }
  ],
@@ -2528,15 +2528,15 @@
   {
    "type": "Cucco",
    "tile": [
-    3,
-    0
+	3,
+	0
    ]
   },
   {
    "type": "GrandmaUlrira",
    "tile": [
-    7,
-    5
+	7,
+	5
    ]
   }
  ],
@@ -2544,15 +2544,15 @@
   {
    "type": "Butterfly",
    "tile": [
-    3,
-    2
+	3,
+	2
    ]
   },
   {
    "type": "Cucco",
    "tile": [
-    7,
-    2
+	7,
+	2
    ]
   }
  ],
@@ -2560,36 +2560,36 @@
   {
    "type": "Butterfly",
    "tile": [
-    6,
-    2
+	6,
+	2
    ]
   },
   {
    "type": "Butterfly",
    "tile": [
-    3,
-    3
+	3,
+	3
    ]
   },
   {
    "type": "Butterfly",
    "tile": [
-    7,
-    4
+	7,
+	4
    ]
   },
   {
    "type": "Dog",
    "tile": [
-    2,
-    2
+	2,
+	2
    ]
   },
   {
    "type": "Kid73",
    "tile": [
-    2,
-    5
+	2,
+	5
    ]
   }
  ],
@@ -2597,15 +2597,15 @@
   {
    "type": "MazeSignpost",
    "tile": [
-    0,
-    0
+	0,
+	0
    ]
   },
   {
    "type": "MoblinSword",
    "tile": [
-    2,
-    4
+	2,
+	4
    ]
   }
  ],
@@ -2613,8 +2613,8 @@
   {
    "type": "OwlEvent",
    "tile": [
-    1,
-    15
+	1,
+	15
    ]
   }
  ],
@@ -2622,15 +2622,15 @@
   {
    "type": "Bomber",
    "tile": [
-    7,
-    3
+	7,
+	3
    ]
   },
   {
    "type": "Bomber",
    "tile": [
-    2,
-    4
+	2,
+	4
    ]
   }
  ],
@@ -2638,29 +2638,29 @@
   {
    "type": "DroppableSecretSeashell",
    "tile": [
-    4,
-    3
+	4,
+	3
    ]
   },
   {
    "type": "Moblin",
    "tile": [
-    2,
-    2
+	2,
+	2
    ]
   },
   {
    "type": "Moblin",
    "tile": [
-    6,
-    2
+	6,
+	2
    ]
   },
   {
    "type": "Moblin",
    "tile": [
-    2,
-    4
+	2,
+	4
    ]
   }
  ],
@@ -2668,15 +2668,15 @@
   {
    "type": "Bomber",
    "tile": [
-    2,
-    2
+	2,
+	2
    ]
   },
   {
    "type": "Zora",
    "tile": [
-    5,
-    5
+	5,
+	5
    ]
   }
  ],
@@ -2684,15 +2684,15 @@
   {
    "type": "BuzzBlob",
    "tile": [
-    6,
-    4
+	6,
+	4
    ]
   },
   {
    "type": "BuzzBlob",
    "tile": [
-    3,
-    5
+	3,
+	5
    ]
   }
  ],
@@ -2700,36 +2700,36 @@
   {
    "type": "ArmosStatue",
    "tile": [
-    2,
-    1
+	2,
+	1
    ]
   },
   {
    "type": "ArmosStatue",
    "tile": [
-    4,
-    6
+	4,
+	6
    ]
   },
   {
    "type": "HidingZol",
    "tile": [
-    3,
-    1
+	3,
+	1
    ]
   },
   {
    "type": "HidingZol",
    "tile": [
-    2,
-    4
+	2,
+	4
    ]
   },
   {
    "type": "HidingZol",
    "tile": [
-    6,
-    6
+	6,
+	6
    ]
   }
  ],
@@ -2737,43 +2737,43 @@
   {
    "type": "ArmosStatue",
    "tile": [
-    2,
-    2
+	2,
+	2
    ]
   },
   {
    "type": "ArmosStatue",
    "tile": [
-    6,
-    2
+	6,
+	2
    ]
   },
   {
    "type": "ArmosStatue",
    "tile": [
-    4,
-    4
+	4,
+	4
    ]
   },
   {
    "type": "ArmosStatue",
    "tile": [
-    7,
-    5
+	7,
+	5
    ]
   },
   {
    "type": "HidingZol",
    "tile": [
-    5,
-    2
+	5,
+	2
    ]
   },
   {
    "type": "HidingZol",
    "tile": [
-    2,
-    3
+	2,
+	3
    ]
   }
  ],
@@ -2781,43 +2781,43 @@
   {
    "type": "ArmosStatue",
    "tile": [
-    2,
-    1
+	2,
+	1
    ]
   },
   {
    "type": "ArmosStatue",
    "tile": [
-    4,
-    1
+	4,
+	1
    ]
   },
   {
    "type": "ArmosStatue",
    "tile": [
-    6,
-    4
+	6,
+	4
    ]
   },
   {
    "type": "HidingZol",
    "tile": [
-    1,
-    4
+	1,
+	4
    ]
   },
   {
    "type": "HidingZol",
    "tile": [
-    3,
-    5
+	3,
+	5
    ]
   },
   {
    "type": "HidingZol",
    "tile": [
-    6,
-    5
+	6,
+	5
    ]
   }
  ],
@@ -2825,36 +2825,36 @@
   {
    "type": "ArmosStatue",
    "tile": [
-    1,
-    3
+	1,
+	3
    ]
   },
   {
    "type": "ArmosStatue",
    "tile": [
-    5,
-    3
+	5,
+	3
    ]
   },
   {
    "type": "ArmosStatue",
    "tile": [
-    3,
-    5
+	3,
+	5
    ]
   },
   {
    "type": "Zol",
    "tile": [
-    3,
-    2
+	3,
+	2
    ]
   },
   {
    "type": "HidingZol",
    "tile": [
-    6,
-    2
+	6,
+	2
    ]
   }
  ],
@@ -2862,15 +2862,15 @@
   {
    "type": "Octorok",
    "tile": [
-    3,
-    3
+	3,
+	3
    ]
   },
   {
    "type": "Octorok",
    "tile": [
-    4,
-    5
+	4,
+	5
    ]
   }
  ],
@@ -2878,22 +2878,22 @@
   {
    "type": "Octorok",
    "tile": [
-    3,
-    1
+	3,
+	1
    ]
   },
   {
    "type": "Octorok",
    "tile": [
-    6,
-    2
+	6,
+	2
    ]
   },
   {
    "type": "Octorok",
    "tile": [
-    6,
-    5
+	6,
+	5
    ]
   }
  ],
@@ -2901,22 +2901,22 @@
   {
    "type": "Octorok",
    "tile": [
-    4,
-    2
+	4,
+	2
    ]
   },
   {
    "type": "Octorok",
    "tile": [
-    7,
-    4
+	7,
+	4
    ]
   },
   {
    "type": "Octorok",
    "tile": [
-    2,
-    5
+	2,
+	5
    ]
   }
  ],
@@ -2924,29 +2924,29 @@
   {
    "type": "MazeSignpost",
    "tile": [
-    0,
-    0
+	0,
+	0
    ]
   },
   {
    "type": "HidingZol",
    "tile": [
-    3,
-    2
+	3,
+	2
    ]
   },
   {
    "type": "HidingZol",
    "tile": [
-    4,
-    4
+	4,
+	4
    ]
   },
   {
    "type": "Zol",
    "tile": [
-    6,
-    5
+	6,
+	5
    ]
   }
  ],
@@ -2954,22 +2954,22 @@
   {
    "type": "MazeSignpost",
    "tile": [
-    0,
-    0
+	0,
+	0
    ]
   },
   {
    "type": "HidingZol",
    "tile": [
-    3,
-    4
+	3,
+	4
    ]
   },
   {
    "type": "HidingZol",
    "tile": [
-    8,
-    5
+	8,
+	5
    ]
   }
  ],
@@ -2977,8 +2977,8 @@
   {
    "type": "HidingSlimeKey",
    "tile": [
-    7,
-    2
+	7,
+	2
    ]
   }
  ],
@@ -2986,15 +2986,15 @@
   {
    "type": "Moblin",
    "tile": [
-    5,
-    3
+	5,
+	3
    ]
   },
   {
    "type": "Moblin",
    "tile": [
-    4,
-    4
+	4,
+	4
    ]
   }
  ],
@@ -3002,8 +3002,8 @@
   {
    "type": "Mermaid",
    "tile": [
-    7,
-    4
+	7,
+	4
    ]
   }
  ],
@@ -3011,22 +3011,22 @@
   {
    "type": "Zora",
    "tile": [
-    2,
-    2
+	2,
+	2
    ]
   },
   {
    "type": "Zora",
    "tile": [
-    6,
-    3
+	6,
+	3
    ]
   },
   {
    "type": "Zora",
    "tile": [
-    4,
-    5
+	4,
+	5
    ]
   }
  ],
@@ -3034,22 +3034,22 @@
   {
    "type": "Butterfly",
    "tile": [
-    2,
-    2
+	2,
+	2
    ]
   },
   {
    "type": "Butterfly",
    "tile": [
-    7,
-    3
+	7,
+	3
    ]
   },
   {
    "type": "Butterfly",
    "tile": [
-    4,
-    5
+	4,
+	5
    ]
   }
  ],
@@ -3057,29 +3057,29 @@
   {
    "type": "BunnyD3",
    "tile": [
-    4,
-    5
+	4,
+	5
    ]
   },
   {
    "type": "Butterfly",
    "tile": [
-    2,
-    2
+	2,
+	2
    ]
   },
   {
    "type": "Butterfly",
    "tile": [
-    3,
-    4
+	3,
+	4
    ]
   },
   {
    "type": "Butterfly",
    "tile": [
-    8,
-    5
+	8,
+	5
    ]
   }
  ],
@@ -3087,29 +3087,29 @@
   {
    "type": "BunnyD3",
    "tile": [
-    3,
-    5
+	3,
+	5
    ]
   },
   {
    "type": "GrandmaUlrira",
    "tile": [
-    6,
-    5
+	6,
+	5
    ]
   },
   {
    "type": "Butterfly",
    "tile": [
-    4,
-    5
+	4,
+	5
    ]
   },
   {
    "type": "Butterfly",
    "tile": [
-    2,
-    6
+	2,
+	6
    ]
   }
  ],
@@ -3117,15 +3117,15 @@
   {
    "type": "DesertLanmola",
    "tile": [
-    3,
-    4
+	3,
+	4
    ]
   },
   {
    "type": "Warp",
    "tile": [
-    0,
-    0
+	0,
+	0
    ]
   }
  ],
@@ -3133,15 +3133,15 @@
   {
    "type": "Leever",
    "tile": [
-    5,
-    2
+	5,
+	2
    ]
   },
   {
    "type": "Leever",
    "tile": [
-    3,
-    3
+	3,
+	3
    ]
   }
  ],
@@ -3149,8 +3149,8 @@
   {
    "type": "Octorok",
    "tile": [
-    7,
-    1
+	7,
+	1
    ]
   }
  ],
@@ -3158,15 +3158,15 @@
   {
    "type": "Octorok",
    "tile": [
-    7,
-    3
+	7,
+	3
    ]
   },
   {
    "type": "Octorok",
    "tile": [
-    3,
-    4
+	3,
+	4
    ]
   }
  ],
@@ -3174,15 +3174,15 @@
   {
    "type": "OwlEvent",
    "tile": [
-    5,
-    4
+	5,
+	4
    ]
   },
   {
    "type": "DroppableSecretSeashell",
    "tile": [
-    3,
-    4
+	3,
+	4
    ]
   }
  ],
@@ -3190,22 +3190,22 @@
   {
    "type": "MazeSignpost",
    "tile": [
-    0,
-    0
+	0,
+	0
    ]
   },
   {
    "type": "HidingZol",
    "tile": [
-    2,
-    2
+	2,
+	2
    ]
   },
   {
    "type": "BushCrawler",
    "tile": [
-    6,
-    3
+	6,
+	3
    ]
   }
  ],
@@ -3213,36 +3213,36 @@
   {
    "type": "MazeSignpost",
    "tile": [
-    0,
-    0
+	0,
+	0
    ]
   },
   {
    "type": "HidingZol",
    "tile": [
-    4,
-    2
+	4,
+	2
    ]
   },
   {
    "type": "HidingZol",
    "tile": [
-    3,
-    3
+	3,
+	3
    ]
   },
   {
    "type": "HidingZol",
    "tile": [
-    7,
-    4
+	7,
+	4
    ]
   },
   {
    "type": "BushCrawler",
    "tile": [
-    4,
-    6
+	4,
+	6
    ]
   }
  ],
@@ -3250,15 +3250,15 @@
   {
    "type": "Bomber",
    "tile": [
-    2,
-    3
+	2,
+	3
    ]
   },
   {
    "type": "Zora",
    "tile": [
-    8,
-    3
+	8,
+	3
    ]
   }
  ],
@@ -3266,15 +3266,15 @@
   {
    "type": "DivableWater",
    "tile": [
-    2,
-    5
+	2,
+	5
    ]
   },
   {
    "type": "DivableWater",
    "tile": [
-    4,
-    5
+	4,
+	5
    ]
   }
  ],
@@ -3282,22 +3282,22 @@
   {
    "type": "DroppableSecretSeashell",
    "tile": [
-    3,
-    3
+	3,
+	3
    ]
   },
   {
    "type": "Zora",
    "tile": [
-    6,
-    2
+	6,
+	2
    ]
   },
   {
    "type": "Zora",
    "tile": [
-    2,
-    6
+	2,
+	6
    ]
   }
  ],
@@ -3305,22 +3305,22 @@
   {
    "type": "Bomber",
    "tile": [
-    2,
-    3
+	2,
+	3
    ]
   },
   {
    "type": "BushCrawler",
    "tile": [
-    4,
-    3
+	4,
+	3
    ]
   },
   {
    "type": "BushCrawler",
    "tile": [
-    5,
-    5
+	5,
+	5
    ]
   }
  ],
@@ -3328,50 +3328,50 @@
   {
    "type": "Marin",
    "tile": [
-    5,
-    3
+	5,
+	3
    ]
   },
   {
    "type": "Butterfly",
    "tile": [
-    8,
-    3
+	8,
+	3
    ]
   },
   {
    "type": "AnimalD0",
    "tile": [
-    6,
-    2
+	6,
+	2
    ]
   },
   {
    "type": "AnimalD2",
    "tile": [
-    3,
-    2
+	3,
+	2
    ]
   },
   {
    "type": "AnimalD0",
    "tile": [
-    3,
-    5
+	3,
+	5
    ]
   },
   {
    "type": "AnimalD1",
    "tile": [
-    7,
-    5
+	7,
+	5
    ]
   },
   {
    "type": "AnimalD0",
    "tile": [
-    5,
-    6
+	5,
+	6
    ]
   }
  ],
@@ -3379,29 +3379,29 @@
   {
    "type": "BunnyD3",
    "tile": [
-    2,
-    4
+	2,
+	4
    ]
   },
   {
    "type": "Butterfly",
    "tile": [
-    8,
-    1
+	8,
+	1
    ]
   },
   {
    "type": "Butterfly",
    "tile": [
-    3,
-    3
+	3,
+	3
    ]
   },
   {
    "type": "Butterfly",
    "tile": [
-    7,
-    4
+	7,
+	4
    ]
   }
  ],
@@ -3409,22 +3409,22 @@
   {
    "type": "Leever",
    "tile": [
-    7,
-    2
+	7,
+	2
    ]
   },
   {
    "type": "Leever",
    "tile": [
-    4,
-    3
+	4,
+	3
    ]
   },
   {
    "type": "Leever",
    "tile": [
-    7,
-    5
+	7,
+	5
    ]
   }
  ],
@@ -3432,36 +3432,36 @@
   {
    "type": "Pokey",
    "tile": [
-    7,
-    3
+	7,
+	3
    ]
   },
   {
    "type": "Pokey",
    "tile": [
-    3,
-    6
+	3,
+	6
    ]
   },
   {
    "type": "Leever",
    "tile": [
-    2,
-    3
+	2,
+	3
    ]
   },
   {
    "type": "Leever",
    "tile": [
-    5,
-    6
+	5,
+	6
    ]
   },
   {
    "type": "YarnaTalkingBones",
    "tile": [
-    6,
-    6
+	6,
+	6
    ]
   }
  ],
@@ -3469,15 +3469,15 @@
   {
    "type": "Octorok",
    "tile": [
-    4,
-    1
+	4,
+	1
    ]
   },
   {
    "type": "Octorok",
    "tile": [
-    2,
-    4
+	2,
+	4
    ]
   }
  ],
@@ -3485,22 +3485,22 @@
   {
    "type": "Urchin",
    "tile": [
-    3,
-    2
+	3,
+	2
    ]
   },
   {
    "type": "Urchin",
    "tile": [
-    6,
-    4
+	6,
+	4
    ]
   },
   {
    "type": "Urchin",
    "tile": [
-    7,
-    4
+	7,
+	4
    ]
   }
  ],
@@ -3508,29 +3508,29 @@
   {
    "type": "Octorok",
    "tile": [
-    6,
-    2
+	6,
+	2
    ]
   },
   {
    "type": "Octorok",
    "tile": [
-    5,
-    5
+	5,
+	5
    ]
   },
   {
    "type": "Urchin",
    "tile": [
-    2,
-    5
+	2,
+	5
    ]
   },
   {
    "type": "Urchin",
    "tile": [
-    2,
-    6
+	2,
+	6
    ]
   }
  ],
@@ -3538,29 +3538,29 @@
   {
    "type": "BananasSchuleSale",
    "tile": [
-    0,
-    1
+	0,
+	1
    ]
   },
   {
    "type": "BananasSchuleSale",
    "tile": [
-    6,
-    1
+	6,
+	1
    ]
   },
   {
    "type": "BananasSchuleSale",
    "tile": [
-    0,
-    5
+	0,
+	5
    ]
   },
   {
    "type": "BananasSchuleSale",
    "tile": [
-    6,
-    5
+	6,
+	5
    ]
   }
  ],
@@ -3568,8 +3568,8 @@
   {
    "type": "Monkey",
    "tile": [
-    4,
-    1
+	4,
+	1
    ]
   }
  ],
@@ -3577,8 +3577,8 @@
   {
    "type": "BuzzBlob",
    "tile": [
-    4,
-    3
+	4,
+	3
    ]
   }
  ],
@@ -3586,15 +3586,15 @@
   {
    "type": "BuzzBlob",
    "tile": [
-    3,
-    3
+	3,
+	3
    ]
   },
   {
    "type": "BuzzBlob",
    "tile": [
-    6,
-    4
+	6,
+	4
    ]
   }
  ],
@@ -3602,15 +3602,15 @@
   {
    "type": "MermaidStatue",
    "tile": [
-    6,
-    2
+	6,
+	2
    ]
   },
   {
    "type": "DroppableSecretSeashell",
    "tile": [
-    2,
-    6
+	2,
+	6
    ]
   }
  ],
@@ -3618,15 +3618,15 @@
   {
    "type": "DivableWater",
    "tile": [
-    6,
-    2
+	6,
+	2
    ]
   },
   {
    "type": "BuzzBlob",
    "tile": [
-    6,
-    6
+	6,
+	6
    ]
   }
  ],
@@ -3634,22 +3634,22 @@
   {
    "type": "BuzzBlob",
    "tile": [
-    2,
-    3
+	2,
+	3
    ]
   },
   {
    "type": "Bomber",
    "tile": [
-    3,
-    3
+	3,
+	3
    ]
   },
   {
    "type": "BuzzBlob",
    "tile": [
-    6,
-    4
+	6,
+	4
    ]
   }
  ],
@@ -3657,8 +3657,8 @@
   {
    "type": "Warp",
    "tile": [
-    6,
-    4
+	6,
+	4
    ]
   }
  ],
@@ -3666,8 +3666,8 @@
   {
    "type": "OwlEvent",
    "tile": [
-    1,
-    0
+	1,
+	0
    ]
   }
  ],
@@ -3675,15 +3675,15 @@
   {
    "type": "Pokey",
    "tile": [
-    6,
-    4
+	6,
+	4
    ]
   },
   {
    "type": "Pokey",
    "tile": [
-    3,
-    5
+	3,
+	5
    ]
   }
  ],
@@ -3691,22 +3691,22 @@
   {
    "type": "Leever",
    "tile": [
-    4,
-    4
+	4,
+	4
    ]
   },
   {
    "type": "Leever",
    "tile": [
-    7,
-    4
+	7,
+	4
    ]
   },
   {
    "type": "Octorok",
    "tile": [
-    2,
-    2
+	2,
+	2
    ]
   }
  ],
@@ -3714,22 +3714,22 @@
   {
    "type": "Octorok",
    "tile": [
-    3,
-    1
+	3,
+	1
    ]
   },
   {
    "type": "Leever",
    "tile": [
-    3,
-    2
+	3,
+	2
    ]
   },
   {
    "type": "Leever",
    "tile": [
-    5,
-    4
+	5,
+	4
    ]
   }
  ],
@@ -3737,22 +3737,22 @@
   {
    "type": "OwlEvent",
    "tile": [
-    0,
-    0
+	0,
+	0
    ]
   },
   {
    "type": "SwordShieldPickup",
    "tile": [
-    5,
-    5
+	5,
+	5
    ]
   },
   {
    "type": "Urchin",
    "tile": [
-    2,
-    3
+	2,
+	3
    ]
   }
  ],
@@ -3760,15 +3760,15 @@
   {
    "type": "SandCrab",
    "tile": [
-    2,
-    3
+	2,
+	3
    ]
   },
   {
    "type": "SandCrab",
    "tile": [
-    6,
-    4
+	6,
+	4
    ]
   }
  ],
@@ -3776,22 +3776,22 @@
   {
    "type": "Leever",
    "tile": [
-    4,
-    2
+	4,
+	2
    ]
   },
   {
    "type": "Leever",
    "tile": [
-    6,
-    2
+	6,
+	2
    ]
   },
   {
    "type": "SandCrab",
    "tile": [
-    8,
-    2
+	8,
+	2
    ]
   }
  ],
@@ -3799,8 +3799,8 @@
   {
    "type": "MarinAtTheShore",
    "tile": [
-    5,
-    4
+	5,
+	4
    ]
   }
  ],
@@ -3808,15 +3808,15 @@
   {
    "type": "DroppableSecretSeashell",
    "tile": [
-    4,
-    4
+	4,
+	4
    ]
   },
   {
    "type": "Zora",
    "tile": [
-    1,
-    2
+	1,
+	2
    ]
   }
  ],
@@ -3824,15 +3824,15 @@
   {
    "type": "BuzzBlob",
    "tile": [
-    2,
-    2
+	2,
+	2
    ]
   },
   {
    "type": "Zora",
    "tile": [
-    1,
-    5
+	1,
+	5
    ]
   }
  ],
@@ -3840,15 +3840,15 @@
   {
    "type": "BuzzBlob",
    "tile": [
-    4,
-    2
+	4,
+	2
    ]
   },
   {
    "type": "BushCrawler",
    "tile": [
-    2,
-    2
+	2,
+	2
    ]
   }
  ],
@@ -3856,8 +3856,8 @@
   {
    "type": "Walrus",
    "tile": [
-    8,
-    3
+	8,
+	3
    ]
   }
  ],
@@ -3865,22 +3865,22 @@
   {
    "type": "DroppableSecretSeashell",
    "tile": [
-    5,
-    4
+	5,
+	4
    ]
   },
   {
    "type": "Leever",
    "tile": [
-    3,
-    2
+	3,
+	2
    ]
   },
   {
    "type": "Leever",
    "tile": [
-    2,
-    4
+	2,
+	4
    ]
   }
  ],
@@ -3888,8 +3888,8 @@
   {
    "type": "InstrumentOfTheSirens",
    "tile": [
-    4,
-    2
+	4,
+	2
    ]
   }
  ],
@@ -3897,22 +3897,22 @@
   {
    "type": "OwlStatue",
    "tile": [
-    5,
-    0
+	5,
+	0
    ]
   },
   {
    "type": "SpikedBeetle",
    "tile": [
-    2,
-    3
+	2,
+	3
    ]
   },
   {
    "type": "SpikedBeetle",
    "tile": [
-    5,
-    5
+	5,
+	5
    ]
   }
  ],
@@ -3920,15 +3920,15 @@
   {
    "type": "SparkClockwise",
    "tile": [
-    4,
-    1
+	4,
+	1
    ]
   },
   {
    "type": "OwlStatue",
    "tile": [
-    3,
-    0
+	3,
+	0
    ]
   }
  ],
@@ -3936,29 +3936,29 @@
   {
    "type": "SparkClockwise",
    "tile": [
-    3,
-    1
+	3,
+	1
    ]
   },
   {
    "type": "SparkCounterClockwise",
    "tile": [
-    6,
-    6
+	6,
+	6
    ]
   },
   {
    "type": "Gel",
    "tile": [
-    5,
-    1
+	5,
+	1
    ]
   },
   {
    "type": "Gel",
    "tile": [
-    3,
-    3
+	3,
+	3
    ]
   }
  ],
@@ -3966,8 +3966,8 @@
   {
    "type": "Moldorm",
    "tile": [
-    3,
-    2
+	3,
+	2
    ]
   }
  ],
@@ -3975,15 +3975,15 @@
   {
    "type": "SpikeTrap",
    "tile": [
-    1,
-    5
+	1,
+	5
    ]
   },
   {
    "type": "SpikeTrap",
    "tile": [
-    8,
-    5
+	8,
+	5
    ]
   }
  ],
@@ -3991,15 +3991,15 @@
   {
    "type": "SpikeTrap",
    "tile": [
-    1,
-    3
+	1,
+	3
    ]
   },
   {
    "type": "Keese",
    "tile": [
-    5,
-    4
+	5,
+	4
    ]
   }
  ],
@@ -4007,8 +4007,8 @@
   {
    "type": "HardhatBeetle",
    "tile": [
-    7,
-    2
+	7,
+	2
    ]
   }
  ],
@@ -4016,29 +4016,29 @@
   {
    "type": "ThreeOfAKind",
    "tile": [
-    2,
-    2
+	2,
+	2
    ]
   },
   {
    "type": "ThreeOfAKind",
    "tile": [
-    7,
-    2
+	7,
+	2
    ]
   },
   {
    "type": "ThreeOfAKind",
    "tile": [
-    4,
-    3
+	4,
+	3
    ]
   },
   {
    "type": "OwlStatue",
    "tile": [
-    5,
-    0
+	5,
+	0
    ]
   }
  ],
@@ -4046,29 +4046,29 @@
   {
    "type": "SpikeTrap",
    "tile": [
-    1,
-    1
+	1,
+	1
    ]
   },
   {
    "type": "SpikeTrap",
    "tile": [
-    8,
-    1
+	8,
+	1
    ]
   },
   {
    "type": "SpikeTrap",
    "tile": [
-    1,
-    6
+	1,
+	6
    ]
   },
   {
    "type": "SpikeTrap",
    "tile": [
-    8,
-    6
+	8,
+	6
    ]
   }
  ],
@@ -4076,8 +4076,8 @@
   {
    "type": "FloatingItem2",
    "tile": [
-    4,
-    4
+	4,
+	4
    ]
   }
  ],
@@ -4085,8 +4085,8 @@
   {
    "type": "MiniMoldorm",
    "tile": [
-    4,
-    2
+	4,
+	2
    ]
   }
  ],
@@ -4094,22 +4094,22 @@
   {
    "type": "MiniMoldorm",
    "tile": [
-    5,
-    3
+	5,
+	3
    ]
   },
   {
    "type": "SparkClockwise",
    "tile": [
-    4,
-    1
+	4,
+	1
    ]
   },
   {
    "type": "SparkCounterClockwise",
    "tile": [
-    7,
-    6
+	7,
+	6
    ]
   }
  ],
@@ -4117,22 +4117,22 @@
   {
    "type": "StalfosEvasive",
    "tile": [
-    4,
-    4
+	4,
+	4
    ]
   },
   {
    "type": "Keese",
    "tile": [
-    6,
-    2
+	6,
+	2
    ]
   },
   {
    "type": "Keese",
    "tile": [
-    5,
-    3
+	5,
+	3
    ]
   }
  ],
@@ -4140,22 +4140,22 @@
   {
    "type": "SparkClockwise",
    "tile": [
-    7,
-    6
+	7,
+	6
    ]
   },
   {
    "type": "SparkCounterClockwise",
    "tile": [
-    5,
-    5
+	5,
+	5
    ]
   },
   {
    "type": "StalfosEvasive",
    "tile": [
-    3,
-    2
+	3,
+	2
    ]
   }
  ],
@@ -4163,22 +4163,22 @@
   {
    "type": "Warp",
    "tile": [
-    4,
-    3
+	4,
+	3
    ]
   },
   {
    "type": "RollingBones",
    "tile": [
-    8,
-    3
+	8,
+	3
    ]
   },
   {
    "type": "RollingBonesBar",
    "tile": [
-    6,
-    3
+	6,
+	3
    ]
   }
  ],
@@ -4186,29 +4186,29 @@
   {
    "type": "Keese",
    "tile": [
-    4,
-    3
+	4,
+	3
    ]
   },
   {
    "type": "Keese",
    "tile": [
-    5,
-    3
+	5,
+	3
    ]
   },
   {
    "type": "Keese",
    "tile": [
-    4,
-    4
+	4,
+	4
    ]
   },
   {
    "type": "Keese",
    "tile": [
-    5,
-    4
+	5,
+	4
    ]
   }
  ],
@@ -4216,22 +4216,22 @@
   {
    "type": "HardhatBeetle",
    "tile": [
-    4,
-    1
+	4,
+	1
    ]
   },
   {
    "type": "Gel",
    "tile": [
-    2,
-    5
+	2,
+	5
    ]
   },
   {
    "type": "Gel",
    "tile": [
-    7,
-    5
+	7,
+	5
    ]
   }
  ],
@@ -4239,29 +4239,29 @@
   {
    "type": "StalfosEvasive",
    "tile": [
-    3,
-    4
+	3,
+	4
    ]
   },
   {
    "type": "StalfosEvasive",
    "tile": [
-    6,
-    4
+	6,
+	4
    ]
   },
   {
    "type": "Keese",
    "tile": [
-    4,
-    5
+	4,
+	5
    ]
   },
   {
    "type": "Keese",
    "tile": [
-    5,
-    5
+	5,
+	5
    ]
   }
  ],
@@ -4269,43 +4269,43 @@
   {
    "type": "HidingZol",
    "tile": [
-    2,
-    4
+	2,
+	4
    ]
   },
   {
    "type": "HidingZol",
    "tile": [
-    2,
-    3
+	2,
+	3
    ]
   },
   {
    "type": "HidingZol",
    "tile": [
-    4,
-    3
+	4,
+	3
    ]
   },
   {
    "type": "HidingZol",
    "tile": [
-    4,
-    4
+	4,
+	4
    ]
   },
   {
    "type": "FireballShooter",
    "tile": [
-    1,
-    1
+	1,
+	1
    ]
   },
   {
    "type": "FireballShooter",
    "tile": [
-    5,
-    1
+	5,
+	1
    ]
   }
  ],
@@ -4313,15 +4313,15 @@
   {
    "type": "HardhatBeetle",
    "tile": [
-    3,
-    2
+	3,
+	2
    ]
   },
   {
    "type": "HardhatBeetle",
    "tile": [
-    6,
-    2
+	6,
+	2
    ]
   }
  ],
@@ -4329,8 +4329,1287 @@
   {
    "type": "Warp",
    "tile": [
-    4,
-    3
+	4,
+	3
+   ]
+  }
+ ],
+ "caves_interiors:00": [
+  {
+   "type": "Keese",
+   "tile": [
+	7,
+	2
+   ]
+  },
+  {
+   "type": "Keese",
+   "tile": [
+	4,
+	3
+   ]
+  },
+  {
+   "type": "HardhatBeetle",
+   "tile": [
+	5,
+	3
+   ]
+  },
+  {
+   "type": "Keese",
+   "tile": [
+	8,
+	5
+   ]
+  }
+ ],
+ "caves_interiors:10": [
+  {
+   "type": "HidingZol",
+   "tile": [
+	4,
+	1
+   ]
+  },
+  {
+   "type": "FireballShooter",
+   "tile": [
+	0,
+	2
+   ]
+  },
+  {
+   "type": "HidingZol",
+   "tile": [
+	5,
+	5
+   ]
+  }
+ ],
+ "caves_interiors:20": [
+  {
+   "type": "Keese",
+   "tile": [
+	6,
+	2
+   ]
+  },
+  {
+   "type": "Keese",
+   "tile": [
+	7,
+	2
+   ]
+  },
+  {
+   "type": "HidingZol",
+   "tile": [
+	6,
+	4
+   ]
+  }
+ ],
+ "caves_interiors:30": [
+  {
+   "type": "Keese",
+   "tile": [
+	2,
+	2
+   ]
+  },
+  {
+   "type": "Keese",
+   "tile": [
+	4,
+	2
+   ]
+  },
+  {
+   "type": "HidingZol",
+   "tile": [
+	3,
+	3
+   ]
+  }
+ ],
+ "caves_interiors:40": [
+  {
+   "type": "HidingZol",
+   "tile": [
+	8,
+	4
+   ]
+  }
+ ],
+ "caves_interiors:50": [
+  {
+   "type": "HardhatBeetle",
+   "tile": [
+	6,
+	3
+   ]
+  },
+  {
+   "type": "HidingZol",
+   "tile": [
+	4,
+	3
+   ]
+  },
+  {
+   "type": "HidingZol",
+   "tile": [
+	7,
+	4
+   ]
+  },
+  {
+   "type": "HardhatBeetle",
+   "tile": [
+	2,
+	4
+   ]
+  }
+ ],
+ "caves_interiors:80": [
+  {
+   "type": "SparkCounterClockwise",
+   "tile": [
+	3,
+	1
+   ]
+  }
+ ],
+ "caves_interiors:11": [
+  {
+   "type": "BushCrawler",
+   "tile": [
+	3,
+	1
+   ]
+  },
+  {
+   "type": "Keese",
+   "tile": [
+	2,
+	4
+   ]
+  },
+  {
+   "type": "Keese",
+   "tile": [
+	5,
+	5
+   ]
+  }
+ ],
+ "caves_interiors:21": [
+  {
+   "type": "Keese",
+   "tile": [
+	6,
+	3
+   ]
+  },
+  {
+   "type": "Keese",
+   "tile": [
+	4,
+	4
+   ]
+  }
+ ],
+ "caves_interiors:51": [
+  {
+   "type": "HidingZol",
+   "tile": [
+	1,
+	4
+   ]
+  },
+  {
+   "type": "HidingZol",
+   "tile": [
+	1,
+	5
+   ]
+  }
+ ],
+ "caves_interiors:61": [
+  {
+   "type": "Fish",
+   "tile": [
+	7,
+	3
+   ]
+  },
+  {
+   "type": "Fish",
+   "tile": [
+	4,
+	5
+   ]
+  }
+ ],
+ "caves_interiors:81": [
+  {
+   "type": "SparkCounterClockwise",
+   "tile": [
+	1,
+	5
+   ]
+  }
+ ],
+ "caves_interiors:02": [
+  {
+   "type": "BananasSchuleSale",
+   "tile": [
+	7,
+	3
+   ]
+  }
+ ],
+ "caves_interiors:12": [
+  {
+   "type": "BushCrawler",
+   "tile": [
+	1,
+	3
+   ]
+  },
+  {
+   "type": "HidingZol",
+   "tile": [
+	5,
+	3
+   ]
+  },
+  {
+   "type": "BushCrawler",
+   "tile": [
+	5,
+	5
+   ]
+  },
+  {
+   "type": "HidingZol",
+   "tile": [
+	3,
+	5
+   ]
+  }
+ ],
+ "caves_interiors:22": [
+  {
+   "type": "HeartPiece",
+   "tile": [
+	3,
+	3
+   ]
+  }
+ ],
+ "caves_interiors:32": [
+  {
+   "type": "HidingZol",
+   "tile": [
+	7,
+	3
+   ]
+  },
+  {
+   "type": "HidingZol",
+   "tile": [
+	2,
+	4
+   ]
+  }
+ ],
+ "caves_interiors:42": [
+  {
+   "type": "HidingZol",
+   "tile": [
+	7,
+	3
+   ]
+  },
+  {
+   "type": "HidingZol",
+   "tile": [
+	5,
+	4
+   ]
+  },
+  {
+   "type": "HidingZol",
+   "tile": [
+	8,
+	6
+   ]
+  }
+ ],
+ "caves_interiors:62": [
+  {
+   "type": "Keese",
+   "tile": [
+	2,
+	2
+   ]
+  },
+  {
+   "type": "Fish",
+   "tile": [
+	5,
+	2
+   ]
+  }
+ ],
+ "caves_interiors:72": [
+  {
+   "type": "BushCrawler",
+   "tile": [
+	5,
+	2
+   ]
+  },
+  {
+   "type": "Keese",
+   "tile": [
+	6,
+	1
+   ]
+  },
+  {
+   "type": "Keese",
+   "tile": [
+	4,
+	4
+   ]
+  }
+ ],
+ "caves_interiors:82": [
+  {
+   "type": "FlyingRoosterEvents",
+   "tile": [
+	4,
+	3
+   ]
+  }
+ ],
+ "caves_interiors:03": [
+  {
+   "type": "Keese",
+   "tile": [
+	5,
+	0
+   ]
+  },
+  {
+   "type": "Keese",
+   "tile": [
+	3,
+	1
+   ]
+  },
+  {
+   "type": "Keese",
+   "tile": [
+	2,
+	2
+   ]
+  },
+  {
+   "type": "Keese",
+   "tile": [
+	4,
+	3
+   ]
+  }
+ ],
+ "caves_interiors:13": [
+  {
+   "type": "HidingZol",
+   "tile": [
+	3,
+	1
+   ]
+  },
+  {
+   "type": "HidingZol",
+   "tile": [
+	4,
+	1
+   ]
+  },
+  {
+   "type": "HidingZol",
+   "tile": [
+	5,
+	1
+   ]
+  }
+ ],
+ "caves_interiors:23": [
+  {
+   "type": "Keese",
+   "tile": [
+	4,
+	0
+   ]
+  },
+  {
+   "type": "Keese",
+   "tile": [
+	6,
+	1
+   ]
+  },
+  {
+   "type": "Keese",
+   "tile": [
+	4,
+	3
+   ]
+  },
+  {
+   "type": "Keese",
+   "tile": [
+	7,
+	3
+   ]
+  }
+ ],
+ "caves_interiors:53": [
+  {
+   "type": "HidingZol",
+   "tile": [
+	4,
+	4
+   ]
+  },
+  {
+   "type": "HidingZol",
+   "tile": [
+	5,
+	4
+   ]
+  }
+ ],
+ "caves_interiors:63": [
+  {
+   "type": "HidingZol",
+   "tile": [
+	5,
+	2
+   ]
+  },
+  {
+   "type": "HidingZol",
+   "tile": [
+	7,
+	2
+   ]
+  },
+  {
+   "type": "HidingZol",
+   "tile": [
+	5,
+	4
+   ]
+  },
+  {
+   "type": "HidingZol",
+   "tile": [
+	7,
+	4
+   ]
+  }
+ ],
+ "caves_interiors:14": [
+  {
+   "type": "Keese",
+   "tile": [
+	6,
+	1
+   ]
+  },
+  {
+   "type": "BushCrawler",
+   "tile": [
+	5,
+	2
+   ]
+  },
+  {
+   "type": "BushCrawler",
+   "tile": [
+	3,
+	5
+   ]
+  },
+  {
+   "type": "HidingZol",
+   "tile": [
+	6,
+	6
+   ]
+  }
+ ],
+ "caves_interiors:24": [
+  {
+   "type": "HidingZol",
+   "tile": [
+	2,
+	3
+   ]
+  },
+  {
+   "type": "BushCrawler",
+   "tile": [
+	5,
+	4
+   ]
+  }
+ ],
+ "caves_interiors:44": [
+  {
+   "type": "BushCrawler",
+   "tile": [
+	7,
+	1
+   ]
+  },
+  {
+   "type": "HardhatBeetle",
+   "tile": [
+	2,
+	4
+   ]
+  },
+  {
+   "type": "Keese",
+   "tile": [
+	6,
+	3
+   ]
+  },
+  {
+   "type": "Keese",
+   "tile": [
+	8,
+	3
+   ]
+  }
+ ],
+ "caves_interiors:54": [
+  {
+   "type": "HardhatBeetle",
+   "tile": [
+	1,
+	2
+   ]
+  }
+ ],
+ "caves_interiors:64": [
+  {
+   "type": "Keese",
+   "tile": [
+	3,
+	3
+   ]
+  },
+  {
+   "type": "HidingZol",
+   "tile": [
+	5,
+	3
+   ]
+  }
+ ],
+ "caves_interiors:74": [
+  {
+   "type": "Keese",
+   "tile": [
+	3,
+	2
+   ]
+  },
+  {
+   "type": "Keese",
+   "tile": [
+	6,
+	2
+   ]
+  },
+  {
+   "type": "Keese",
+   "tile": [
+	3,
+	4
+   ]
+  },
+  {
+   "type": "Keese",
+   "tile": [
+	6,
+	4
+   ]
+  }
+ ],
+ "caves_interiors:05": [
+  {
+   "type": "TradingItem",
+   "tile": [
+	4,
+	1
+   ]
+  },
+  {
+   "type": "DroppableHeart",
+   "tile": [
+	1,
+	1
+   ]
+  },
+  {
+   "type": "DroppableHeart",
+   "tile": [
+	1,
+	2
+   ]
+  },
+  {
+   "type": "DroppableHeart",
+   "tile": [
+	1,
+	3
+   ]
+  },
+  {
+   "type": "DroppableHeart",
+   "tile": [
+	8,
+	1
+   ]
+  },
+  {
+   "type": "DroppableHeart",
+   "tile": [
+	8,
+	2
+   ]
+  },
+  {
+   "type": "DroppableHeart",
+   "tile": [
+	8,
+	3
+   ]
+  }
+ ],
+ "caves_interiors:15": [
+  {
+   "type": "BushCrawler",
+   "tile": [
+	1,
+	2
+   ]
+  },
+  {
+   "type": "HidingZol",
+   "tile": [
+	4,
+	2
+   ]
+  },
+  {
+   "type": "BushCrawler",
+   "tile": [
+	7,
+	3
+   ]
+  },
+  {
+   "type": "HidingZol",
+   "tile": [
+	3,
+	4
+   ]
+  }
+ ],
+ "caves_interiors:25": [
+  {
+   "type": "HidingZol",
+   "tile": [
+	7,
+	2
+   ]
+  }
+ ],
+ "caves_interiors:35": [
+  {
+   "type": "HidingZol",
+   "tile": [
+	5,
+	1
+   ]
+  },
+  {
+   "type": "HidingZol",
+   "tile": [
+	5,
+	4
+   ]
+  },
+  {
+   "type": "HidingZol",
+   "tile": [
+	2,
+	5
+   ]
+  }
+ ],
+ "caves_interiors:45": [
+  {
+   "type": "HidingZol",
+   "tile": [
+	2,
+	5
+   ]
+  }
+ ],
+ "caves_interiors:65": [
+  {
+   "type": "HeartPiece",
+   "tile": [
+	3,
+	3
+   ]
+  }
+ ],
+ "caves_interiors:75": [
+  {
+   "type": "HidingZol",
+   "tile": [
+	3,
+	3
+   ]
+  },
+  {
+   "type": "HidingZol",
+   "tile": [
+	4,
+	4
+   ]
+  }
+ ],
+ "caves_interiors:06": [
+  {
+   "type": "Zol",
+   "tile": [
+	2,
+	2
+   ]
+  },
+  {
+   "type": "Zol",
+   "tile": [
+	8,
+	4
+   ]
+  },
+  {
+   "type": "Zol",
+   "tile": [
+	3,
+	5
+   ]
+  },
+  {
+   "type": "Mimic",
+   "tile": [
+	5,
+	2
+   ]
+  },
+  {
+   "type": "Mimic",
+   "tile": [
+	1,
+	4
+   ]
+  }
+ ],
+ "caves_interiors:16": [
+  {
+   "type": "KeyDropPoint",
+   "tile": [
+	4,
+	2
+   ]
+  }
+ ],
+ "caves_interiors:36": [
+  {
+   "type": "MadBatter",
+   "tile": [
+	4,
+	3
+   ]
+  }
+ ],
+ "caves_interiors:46": [
+  {
+   "type": "HeartPiece",
+   "tile": [
+	3,
+	1
+   ]
+  },
+  {
+   "type": "HidingZol",
+   "tile": [
+	4,
+	3
+   ]
+  },
+  {
+   "type": "HidingZol",
+   "tile": [
+	5,
+	3
+   ]
+  },
+  {
+   "type": "HidingZol",
+   "tile": [
+	6,
+	3
+   ]
+  }
+ ],
+ "caves_interiors:56": [
+  {
+   "type": "Keese",
+   "tile": [
+	2,
+	2
+   ]
+  },
+  {
+   "type": "Keese",
+   "tile": [
+	5,
+	3
+   ]
+  },
+  {
+   "type": "Keese",
+   "tile": [
+	3,
+	4
+   ]
+  }
+ ],
+ "caves_interiors:66": [
+  {
+   "type": "BigFairy",
+   "tile": [
+	4,
+	2
+   ]
+  }
+ ],
+ "caves_interiors:76": [
+  {
+   "type": "Keese",
+   "tile": [
+	5,
+	2
+   ]
+  },
+  {
+   "type": "Keese",
+   "tile": [
+	6,
+	2
+   ]
+  },
+  {
+   "type": "Keese",
+   "tile": [
+	2,
+	2
+   ]
+  },
+  {
+   "type": "Keese",
+   "tile": [
+	2,
+	5
+   ]
+  }
+ ],
+ "caves_interiors:86": [
+  {
+   "type": "FlameShooter",
+   "tile": [
+	8,
+	0
+   ]
+  }
+ ],
+ "caves_interiors:47": [
+  {
+   "type": "HardhatBeetle",
+   "tile": [
+	3,
+	1
+   ]
+  },
+  {
+   "type": "SparkCounterClockwise",
+   "tile": [
+	3,
+	4
+   ]
+  }
+ ],
+ "caves_interiors:57": [
+  {
+   "type": "HardhatBeetle",
+   "tile": [
+	3,
+	2
+   ]
+  }
+ ],
+ "caves_interiors:67": [
+  {
+   "type": "Keese",
+   "tile": [
+	6,
+	2
+   ]
+  },
+  {
+   "type": "Keese",
+   "tile": [
+	1,
+	5
+   ]
+  },
+  {
+   "type": "HardhatBeetle",
+   "tile": [
+	6,
+	5
+   ]
+  }
+ ],
+ "caves_interiors:77": [
+  {
+   "type": "HeartPiece",
+   "tile": [
+	6,
+	1
+   ]
+  },
+  {
+   "type": "Keese",
+   "tile": [
+	5,
+	3
+   ]
+  }
+ ],
+ "caves_interiors:08": [
+  {
+   "type": "HidingZol",
+   "tile": [
+	1,
+	3
+   ]
+  },
+  {
+   "type": "HidingZol",
+   "tile": [
+	3,
+	5
+   ]
+  }
+ ],
+ "caves_interiors:18": [
+  {
+   "type": "HidingZol",
+   "tile": [
+	4,
+	5
+   ]
+  },
+  {
+   "type": "HidingZol",
+   "tile": [
+	5,
+	5
+   ]
+  },
+  {
+   "type": "HidingZol",
+   "tile": [
+	6,
+	5
+   ]
+  }
+ ],
+ "caves_interiors:28": [
+  {
+   "type": "HidingZol",
+   "tile": [
+	2,
+	3
+   ]
+  },
+  {
+   "type": "HidingZol",
+   "tile": [
+	7,
+	3
+   ]
+  }
+ ],
+ "caves_interiors:38": [
+  {
+   "type": "HidingZol",
+   "tile": [
+	3,
+	3
+   ]
+  }
+ ],
+ "caves_interiors:48": [
+  {
+   "type": "BushCrawler",
+   "tile": [
+	5,
+	4
+   ]
+  },
+  {
+   "type": "HidingZol",
+   "tile": [
+	2,
+	6
+   ]
+  },
+  {
+   "type": "HidingZol",
+   "tile": [
+	4,
+	6
+   ]
+  }
+ ],
+ "caves_interiors:58": [
+  {
+   "type": "HidingZol",
+   "tile": [
+	1,
+	2
+   ]
+  },
+  {
+   "type": "HidingZol",
+   "tile": [
+	7,
+	2
+   ]
+  },
+  {
+   "type": "HidingZol",
+   "tile": [
+	3,
+	4
+   ]
+  },
+  {
+   "type": "HidingZol",
+   "tile": [
+	8,
+	4
+   ]
+  }
+ ],
+ "caves_interiors:78": [
+  {
+   "type": "Fish",
+   "tile": [
+	5,
+	5
+   ]
+  }
+ ],
+ "caves_interiors:88": [
+  {
+   "type": "Fish",
+   "tile": [
+	3,
+	5
+   ]
+  }
+ ],
+ "caves_interiors:09": [
+  {
+   "type": "MamuAndFrogs",
+   "tile": [
+	4,
+	1
+   ]
+  },
+  {
+   "type": "MamuAndFrogs",
+   "tile": [
+	2,
+	4
+   ]
+  },
+  {
+   "type": "MamuAndFrogs",
+   "tile": [
+	7,
+	4
+   ]
+  }
+ ],
+ "caves_interiors:29": [
+  {
+   "type": "HidingZol",
+   "tile": [
+	3,
+	1
+   ]
+  },
+  {
+   "type": "HidingZol",
+   "tile": [
+	6,
+	2
+   ]
+  }
+ ],
+ "caves_interiors:39": [
+  {
+   "type": "Fish",
+   "tile": [
+	6,
+	4
+   ]
+  }
+ ],
+ "caves_interiors:49": [
+  {
+   "type": "Fish",
+   "tile": [
+	4,
+	3
+   ]
+  },
+  {
+   "type": "Fish",
+   "tile": [
+	5,
+	5
+   ]
+  }
+ ],
+ "caves_interiors:59": [
+  {
+   "type": "KeyDropPoint",
+   "tile": [
+	4,
+	3
+   ]
+  },
+  {
+   "type": "Pincer",
+   "tile": [
+	8,
+	3
+   ]
+  },
+  {
+   "type": "Pincer",
+   "tile": [
+	2,
+	4
+   ]
+  },
+  {
+   "type": "Pincer",
+   "tile": [
+	2,
+	6
+   ]
+  }
+ ],
+ "caves_interiors:79": [
+  {
+   "type": "MaskedMimicGoriya",
+   "tile": [
+	4,
+	1
+   ]
+  }
+ ],
+ "caves_interiors:89": [
+  {
+   "type": "Fish",
+   "tile": [
+	5,
+	1
+   ]
+  }
+ ],
+ "caves_interiors:1A": [
+  {
+   "type": "Fish",
+   "tile": [
+	3,
+	5
+   ]
+  },
+  {
+   "type": "Fish",
+   "tile": [
+	4,
+	6
+   ]
+  }
+ ],
+ "caves_interiors:3A": [
+  {
+   "type": "BigFairy",
+   "tile": [
+	4,
+	2
+   ]
+  }
+ ],
+ "caves_interiors:4A": [
+  {
+   "type": "HeartPiece",
+   "tile": [
+	4,
+	1
+   ]
+  }
+ ],
+ "caves_interiors:7A": [
+  {
+   "type": "BigFairy",
+   "tile": [
+	4,
+	2
    ]
   }
  ]

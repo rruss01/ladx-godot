@@ -1141,6 +1141,14 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_ycggl")
+}],
+"loop": 1,
+"name": &"sword-raise",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_j3o0i")
 }, {
 "duration": 1.0,
@@ -1217,7 +1225,7 @@ script = ExtResource("4_yw30f")
 
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1967307610]
 sprite_frames = SubResource("SpriteFrames_i3pqv")
-animation = &"shieldwalk-down"
+animation = &"sword-raise"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=480050085]
 physics_interpolation_mode = 1

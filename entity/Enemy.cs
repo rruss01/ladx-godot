@@ -1,4 +1,6 @@
 using Godot;
+using System.Linq;
+using System.Collections.Generic;
 
 // The base class every enemy inherits from.
 public abstract partial class Enemy : CharacterBody2D
@@ -35,7 +37,6 @@ public abstract partial class Enemy : CharacterBody2D
 
 	public int Health { get; protected set; }
 	public Vector2I Facing { get; protected set; } = Vector2I.Down;
-	public float Height { get; protected set; }        // px above the ground (fliers, jumpers)
 	public bool IsRecoiling => _recoilTicks > 0;
 	public bool IsDying { get; private set; }
 
@@ -49,23 +50,49 @@ public abstract partial class Enemy : CharacterBody2D
 
 	protected Player Player { get; private set; }
 	protected AnimatedSprite2D Sprite { get; private set; }
-	protected Vector2I Speed;   // Think() sets it; Move(Speed) applies it
+	protected Vector2I Speed;
 
 	private Vector2I _subpixel;
 	private Vector2I _recoilVelocity;
 	private int _flashTicks, _recoilTicks;
 	private int _cloudTicks = -1;   // -1 = not in the death cloud yet
-	private Vector2I _homeRoom;
+	public Vector2I HomeRoom { get; private set; }
 	private Rect2 _roomRect;
 	private bool _hasRoom;
 
 	protected abstract void Think();
 	protected virtual int DamageFrom(Weapon weapon) => weapon == Weapon.SwordStrong ? 2 : 1;
-
 	protected virtual void OnTouchPlayer() => Player.Hurt(ContactDamage, GlobalPosition);
-
 	protected virtual void DropLoot() => InteractiveTiles.Instance?.RequestSpawn("hr", GlobalPosition);
-
+	protected int Z, VZ;
+	public float Height => Z / 16f;
+	
+	protected bool ApplyGravity(int gravity) {
+		if (Z == 0 && VZ <= 0)
+			return false;
+		Z += VZ;
+		VZ -= gravity;
+		if (Z > 0) return false;
+		Z = 0;
+		VZ = 0;
+		return true;
+	}
+	
+	protected bool PlayerWithin(int px)
+	{
+		Vector2 d = (Player.GlobalPosition - GlobalPosition).Abs();
+		return d.X < px && d.Y < px;
+	}
+	
+	protected bool IgnoresSword { get; set; }
+	
+	protected virtual void OnShieldBash() => StartRecoil(Player.GlobalPosition);
+	protected virtual void OnHarmlessHit(Vector2 source) => StartRecoil(source);
+	
+	protected IEnumerable<Enemy> RoomMates() =>
+		GetTree().GetNodesInGroup("enemy").OfType<Enemy>()
+			.Where(e => e != this && e.HomeRoom == HomeRoom && !e.IsDying);
+	
 	// ---- The shared machinery ----
 
 	public override void _Ready()
@@ -80,16 +107,13 @@ public abstract partial class Enemy : CharacterBody2D
 		if (scroller != null)
 		{
 			Vector2 size = new(scroller.RoomSize.X, scroller.RoomSize.Y);
-			_homeRoom = new Vector2I(
+			HomeRoom = new Vector2I(
 				Mathf.FloorToInt(GlobalPosition.X / size.X),
 				Mathf.FloorToInt(GlobalPosition.Y / size.Y));
-			_roomRect = new Rect2(new Vector2(_homeRoom.X * size.X, _homeRoom.Y * size.Y), size);
+			_roomRect = new Rect2(new Vector2(HomeRoom.X * size.X, HomeRoom.Y * size.Y), size);
 			_hasRoom = true;
 		}
 
-		// Enemies stop at walls but never push Link (or get pushed by him). In the original
-		// they overlap freely, and an overlap means damage, not a physics collision.
-		// Layer 0 = nothing collides INTO us; the exception = we don't collide into Link.
 		CollisionLayer = 0;
 		if (Player != null)
 			AddCollisionExceptionWith(Player);
@@ -133,8 +157,13 @@ public abstract partial class Enemy : CharacterBody2D
 	// "source" is where the hit came from; the enemy is knocked away from it.
 	public virtual void TakeDamage(int amount, Vector2 source)
 	{
-		if (IsDying || amount <= 0)
+		if (IsDying)
 			return;
+			
+		if (amount <= 0) {
+			OnHarmlessHit(source);
+			return;
+		}
 
 		Health -= amount;
 		Sfx.Play(HitSound);
@@ -222,7 +251,7 @@ public abstract partial class Enemy : CharacterBody2D
 	{
 		// While flashing from the last hit, the original ignores the sword. A swing lasts 14
 		// ticks and the flash 24, so this is also what stops one swing hitting twice.
-		if (_flashTicks > 0 || _recoilTicks > 0)
+		if (IgnoresSword || _flashTicks > 0 || _recoilTicks > 0)
 			return;
 		if (!Player.TryGetSwordHitbox(out Rect2 sword) || !sword.Intersects(Hitbox))
 			return;
@@ -249,8 +278,13 @@ public abstract partial class Enemy : CharacterBody2D
 
 		// CheckLinkCollisionWithEnemy: Link's hurtbox is 8x8 around his center.
 		Vector2 d = (Player.GlobalPosition - new Vector2(GlobalPosition.X, GlobalPosition.Y - Height)).Abs();
-		if (d.X < 4 + HitboxHalf.X && d.Y < 4 + HitboxHalf.Y)
+		if (d.X < 4 + HitboxHalf.X && d.Y < 4 + HitboxHalf.Y) {
+			if (Player.Blocks(DirectionToPlayer())) {
+				OnShieldBash();
+				return;
+			}
 			OnTouchPlayer();
+		}
 	}
 
 	private void UpdateFlash()
@@ -300,6 +334,6 @@ public abstract partial class Enemy : CharacterBody2D
 		if (s == null || !_hasRoom)
 			return true;
 
-		return _homeRoom == s.CurrentRoom;
+		return HomeRoom == s.CurrentRoom;
 	}
 }

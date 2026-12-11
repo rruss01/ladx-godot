@@ -20,10 +20,6 @@ public partial class MusicManager : Node
 	[Export] public Godot.Collections.Array<MusicEntry> Tracks { get; set; } = new();
 	[Export] public ScreenScroller Scroller { get; set; }
 
-	// Original: until Link finds the sword the whole overworld plays one song.
-	// Only affects maps whose MusicRegions has a SwordlessTrack.
-	[Export] public bool UseSwordlessSong { get; set; } = false;
-
 	[Export] public float FadeSeconds { get; set; } = 0.4f;
 
 	public MusicTrack Current { get; private set; } = MusicTrack.None;
@@ -36,6 +32,10 @@ public partial class MusicManager : Node
 	private bool _jingleActive;
 	private AudioStream _queued;
 	private bool _hasQueued;
+	private AudioStream _fadingTo;
+
+	private const string Sword1Path = "res://items/data/sword1.tres";
+	private const string Sword2Path = "res://items/data/sword2.tres";
 
 	// The loaded map's region table (null = this map has a single song) and the room the
 	// table's picture starts at. These replace the old "_overworld" bool: instead of
@@ -57,15 +57,38 @@ public partial class MusicManager : Node
 		AddChild(_jingle);
 		
 		_player = new AudioStreamPlayer { Bus = "Master" };
+		_player.Finished += OnSongFinished;
 		AddChild(_player);
 
 		if (Scroller != null)
 			Scroller.RoomChanged += OnRoomChanged;
 	}
-	
+
+	private static bool HasSword()
+	{
+		Inventory inv = Inventory.Instance;
+		return inv != null
+			&& (inv.Has(GD.Load<ItemData>(Sword1Path)) || inv.Has(GD.Load<ItemData>(Sword2Path)));
+	}
+
+	private void OnSongFinished()
+	{
+		if (Current != MusicTrack.OverworldIntro)
+			return;
+
+		Current = MusicTrack.Overworld;
+		_streams.TryGetValue(MusicTrack.Overworld, out AudioStream overworld);
+		Start(overworld);
+	}
+
 	public void PlayJingle(AudioStream jingle)
 	{
 		if (jingle == null) return;
+		if (_fade != null && _fade.IsValid() && _fade.IsRunning())
+		{
+			_queued = _fadingTo;
+			_hasQueued = true;
+		}
 		_fade?.Kill();
 		_player.VolumeDb = 0f;          // a fade might have been mid-way
 		_player.StreamPaused = true;    // remembers the playback position
@@ -113,16 +136,18 @@ public partial class MusicManager : Node
 
 	private MusicTrack TrackFor(Vector2I room)
 	{
-		if (UseSwordlessSong && _regions.SwordlessTrack != MusicTrack.None)
+		if (_regions.SwordlessTrack != MusicTrack.None && !HasSword())
 			return _regions.SwordlessTrack;
 
 		return _regions.ForRoom(room, _origin);
 	}
 
 	// Does nothing if this song is already the one playing.
-	public void Play(MusicTrack track)
+	public void Play(MusicTrack track, bool fade = true)
 	{
 		if (track == Current)
+			return;
+		if (track == MusicTrack.Overworld && Current == MusicTrack.OverworldIntro)
 			return;
 
 		Current = track;
@@ -133,7 +158,14 @@ public partial class MusicManager : Node
 			GD.PushWarning($"MusicManager: no stream assigned for {track}.");
 
 		if (_jingleActive) { _queued = next; _hasQueued = true; return; }
-		
+
+		if (!fade)
+		{
+			Start(next);
+			return;
+		}
+
+		_fadingTo = next;
 		_fade = CreateTween();
 		if (_player.Playing && FadeSeconds > 0f)
 			_fade.TweenProperty(_player, "volume_db", -40f, FadeSeconds);
@@ -149,11 +181,14 @@ public partial class MusicManager : Node
 		if (stream == null)
 			return;
 
+		bool loop = Current != MusicTrack.OverworldIntro;
 		switch (stream)
 		{
-			case AudioStreamOggVorbis ogg: ogg.Loop = true; break;
-			case AudioStreamMP3 mp3: mp3.Loop = true; break;
-			case AudioStreamWav wav: wav.LoopMode = AudioStreamWav.LoopModeEnum.Forward; break;
+			case AudioStreamOggVorbis ogg: ogg.Loop = loop; break;
+			case AudioStreamMP3 mp3: mp3.Loop = loop; break;
+			case AudioStreamWav wav:
+				wav.LoopMode = loop ? AudioStreamWav.LoopModeEnum.Forward : AudioStreamWav.LoopModeEnum.Disabled;
+				break;
 		}
 
 		_player.Stream = stream;

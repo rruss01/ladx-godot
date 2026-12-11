@@ -28,5 +28,6 @@ public enum MusicTrack
 	EaglesTower,
 	EvilEagleBattle,
 	TurtleRock,
-	FileSelect
+	FileSelect,
+	OverworldIntro
 }
