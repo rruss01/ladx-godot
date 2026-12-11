@@ -107,6 +107,13 @@ public partial class Player : CharacterBody2D
 		[new(-1.5f, -2.5f), new(1.5f, -2.5f)],
 		[new(-1.5f, 8.5f),  new(1.5f, 8.5f)],
 	];
+	private static readonly Vector2[][] CornerPoints =
+	[
+		[new(4.5f, -1.5f),  new(4.5f, 7.5f)],
+		[new(-4.5f, -1.5f), new(-4.5f, 7.5f)],
+		[new(-3.5f, -2.5f), new(3.5f, -2.5f)],
+		[new(-3.5f, 8.5f),  new(3.5f, 8.5f)],
+	];
 	
 	// --- Items ---
 	private int _itemPoseTicks;
@@ -223,6 +230,7 @@ public partial class Player : CharacterBody2D
 		ProcessPhysicsPriority = -1;
 		_sprite = GetNode<AnimatedSprite2D>("Sprite");
 		GlobalPosition = GlobalPosition.Round();
+		SafeMargin = 0.01f;
 		_sword = GetNode<SwordSprite>("Sword");
 		_wand = GetNode<WandSprite>("Wand");
 		_swordAudio = GetNode<SwordAudio>("SwordAudio");
@@ -444,22 +452,33 @@ public partial class Player : CharacterBody2D
 	
 	private bool MoveAxis(Vector2 motion) {
 		KinematicCollision2D hit = MoveAndCollide(motion);
-		if (hit == null) return false;
-		
-		TryCornerNudge(motion);
-		return hit.GetNormal().Dot(_facing) < 0;
+		if (hit != null)
+			TryCornerNudge(motion);
+
+		GlobalPosition = GlobalPosition.Round();
+		return hit != null && hit.GetNormal().Dot(_facing) < 0;
 	}
 	
 	private void TryCornerNudge(Vector2 motion) {
 		Vector2I dir = new(Mathf.Sign(motion.X), Mathf.Sign(motion.Y));
-		Vector2[] p = NudgePoints[SwordHitbox.DirectionIndex(dir)];
+		int i = SwordHitbox.DirectionIndex(dir);
+		Vector2[] p = NudgePoints[i];
+		Vector2 side = (p[1] - p[0]).Sign();
 
 		bool first = IsSolidAt(GlobalPosition + p[0]);
 		bool second = IsSolidAt(GlobalPosition + p[1]);
-		if (first == second) return;
+		if (first && second) return;
+		if (first != second)
+		{
+			MoveAndCollide(first ? side : -side);
+			return;
+		}
 
-		Vector2 toward = first ? p[1] - p[0] : p[0] - p[1];
-		MoveAndCollide(toward.Sign());
+		Vector2[] c = CornerPoints[i];
+		bool low = IsSolidAt(GlobalPosition + c[0]);
+		bool high = IsSolidAt(GlobalPosition + c[1]);
+		if (low != high)
+			MoveAndCollide(low ? side : -side);
 	}
 
 	// Facing only changes when exactly one direction is held (otherwise it's kept)

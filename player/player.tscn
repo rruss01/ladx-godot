@@ -1172,7 +1172,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vgjww"]
-size = Vector2(8, 10)
+size = Vector2(7.9, 9.9)
 
 [node name="Player" type="CharacterBody2D" unique_id=1190535338]
 disable_mode = 2
