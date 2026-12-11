@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://cxpnwwgoo4826"]
+
+[ext_resource type="Script" uid="uid://dtxtlcwgtbclf" path="res://entity/Octorok.cs" id="1_moj30"]
+[ext_resource type="AudioStream" uid="uid://bjmkmjthp5j80" path="res://audio/sfx/enemies/general/enemy_hit.wav" id="2_4injm"]
+[ext_resource type="AudioStream" uid="uid://cti8qn4v0wpmb" path="res://audio/sfx/enemies/general/enemy_die.wav" id="3_agnws"]
+[ext_resource type="PackedScene" path="res://engine/fx/death_cloud.tscn" id="4_1bbeo"]
+[ext_resource type="Texture2D" uid="uid://c86m06md5wpjo" path="res://assets/entity/enemies.png" id="4_agnws"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1bbeo"]
+atlas = ExtResource("4_agnws")
+region = Rect2(48, 192, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0lltt"]
+atlas = ExtResource("4_agnws")
+region = Rect2(64, 192, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_geu5d"]
+atlas = ExtResource("4_agnws")
+region = Rect2(80, 192, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_enry4"]
+atlas = ExtResource("4_agnws")
+region = Rect2(96, 192, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vgjww"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1bbeo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0lltt")
+}],
+"loop": 1,
+"name": &"down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_geu5d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_enry4")
+}],
+"loop": 1,
+"name": &"side",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vgjww"]
+size = Vector2(8, 6)
+
+[node name="Octorok" type="CharacterBody2D" unique_id=38586932]
+script = ExtResource("1_moj30")
+HitSound = ExtResource("2_4injm")
+DeathSound = ExtResource("3_agnws")
+DeathCloud = ExtResource("4_1bbeo")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1061752887]
+sprite_frames = SubResource("SpriteFrames_vgjww")
+animation = &"side"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1425879349]
+visible = false
+shape = SubResource("RectangleShape2D_vgjww")

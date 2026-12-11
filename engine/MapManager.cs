@@ -22,6 +22,7 @@ public partial class MapManager : Node
 	[Export] public WarpManager Warps { get; set; }
 	[Export] public TerrainMap Terrain { get; set; }
 	[Export] public PickupSpawner Pickups { get; set; }
+	[Export] public EntitySpawner Entities { get; set; }
 
 	[ExportGroup("Starting point")]
 	[Export(PropertyHint.File, "*.tscn")] public string StartMap { get; set; } = "";
@@ -190,6 +191,7 @@ public partial class MapManager : Node
 			Terrain?.SetMap(_current);
 			Warps?.SetMap(_current);
 			Pickups?.SetMap(_current);
+			Entities?.SetMap(_current);
 
 			// Music: the map decides. A map with a MusicRegions table picks by room, any other map
 			// has one song. Play() ignores a song that is already playing, so e.g. two caves in a

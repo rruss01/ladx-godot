@@ -1,0 +1,4337 @@
+{
+ "overworld:00": [
+  {
+   "type": "MiniMoldorm",
+   "tile": [
+    7,
+    6
+   ]
+  },
+  {
+   "type": "HeartPiece",
+   "tile": [
+    4,
+    2
+   ]
+  },
+  {
+   "type": "Crow",
+   "tile": [
+    6,
+    2
+   ]
+  }
+ ],
+ "overworld:10": [
+  {
+   "type": "Warp",
+   "tile": [
+    6,
+    4
+   ]
+  },
+  {
+   "type": "Crow",
+   "tile": [
+    3,
+    5
+   ]
+  }
+ ],
+ "overworld:20": [
+  {
+   "type": "Moblin",
+   "tile": [
+    4,
+    6
+   ]
+  }
+ ],
+ "overworld:30": [
+  {
+   "type": "Leever",
+   "tile": [
+    3,
+    6
+   ]
+  }
+ ],
+ "overworld:40": [
+  {
+   "type": "MiniMoldorm",
+   "tile": [
+    3,
+    5
+   ]
+  }
+ ],
+ "overworld:50": [
+  {
+   "type": "MiniMoldorm",
+   "tile": [
+    5,
+    4
+   ]
+  }
+ ],
+ "overworld:60": [
+  {
+   "type": "EggSongEvent",
+   "tile": [
+    0,
+    0
+   ]
+  },
+  {
+   "type": "OwlEvent",
+   "tile": [
+    0,
+    15
+   ]
+  }
+ ],
+ "overworld:80": [
+  {
+   "type": "OwlEvent",
+   "tile": [
+    0,
+    0
+   ]
+  },
+  {
+   "type": "MarinAtTalTalHeights",
+   "tile": [
+    4,
+    2
+   ]
+  }
+ ],
+ "overworld:A0": [
+  {
+   "type": "Tektite",
+   "tile": [
+    2,
+    3
+   ]
+  },
+  {
+   "type": "Tektite",
+   "tile": [
+    6,
+    3
+   ]
+  }
+ ],
+ "overworld:B0": [
+  {
+   "type": "Tektite",
+   "tile": [
+    2,
+    1
+   ]
+  },
+  {
+   "type": "Tektite",
+   "tile": [
+    6,
+    5
+   ]
+  }
+ ],
+ "overworld:C0": [
+  {
+   "type": "DroppableSecretSeashell",
+   "tile": [
+    8,
+    2
+   ]
+  },
+  {
+   "type": "BushCrawler",
+   "tile": [
+    7,
+    3
+   ]
+  }
+ ],
+ "overworld:D0": [
+  {
+   "type": "BushCrawler",
+   "tile": [
+    6,
+    4
+   ]
+  },
+  {
+   "type": "Photographer",
+   "tile": [
+    9,
+    4
+   ]
+  }
+ ],
+ "overworld:F0": [
+  {
+   "type": "Tektite",
+   "tile": [
+    2,
+    5
+   ]
+  },
+  {
+   "type": "Tektite",
+   "tile": [
+    7,
+    5
+   ]
+  }
+ ],
+ "overworld:01": [
+  {
+   "type": "TurtleRockHead",
+   "tile": [
+    5,
+    1
+   ]
+  },
+  {
+   "type": "Crow",
+   "tile": [
+    3,
+    1
+   ]
+  },
+  {
+   "type": "Crow",
+   "tile": [
+    7,
+    1
+   ]
+  }
+ ],
+ "overworld:11": [
+  {
+   "type": "Moblin",
+   "tile": [
+    3,
+    3
+   ]
+  }
+ ],
+ "overworld:21": [
+  {
+   "type": "Leever",
+   "tile": [
+    3,
+    1
+   ]
+  },
+  {
+   "type": "LikeLike",
+   "tile": [
+    5,
+    2
+   ]
+  },
+  {
+   "type": "Leever",
+   "tile": [
+    2,
+    3
+   ]
+  }
+ ],
+ "overworld:31": [
+  {
+   "type": "Moblin",
+   "tile": [
+    4,
+    4
+   ]
+  },
+  {
+   "type": "LikeLike",
+   "tile": [
+    5,
+    5
+   ]
+  }
+ ],
+ "overworld:41": [
+  {
+   "type": "MiniMoldorm",
+   "tile": [
+    3,
+    5
+   ]
+  },
+  {
+   "type": "Boulders",
+   "tile": [
+    0,
+    0
+   ]
+  }
+ ],
+ "overworld:51": [
+  {
+   "type": "Boulders",
+   "tile": [
+    0,
+    0
+   ]
+  }
+ ],
+ "overworld:61": [
+  {
+   "type": "OwlEvent",
+   "tile": [
+    5,
+    3
+   ]
+  }
+ ],
+ "overworld:71": [
+  {
+   "type": "OwlEvent",
+   "tile": [
+    0,
+    0
+   ]
+  }
+ ],
+ "overworld:91": [
+  {
+   "type": "Papahl",
+   "tile": [
+    6,
+    2
+   ]
+  }
+ ],
+ "overworld:D1": [
+  {
+   "type": "Tektite",
+   "tile": [
+    3,
+    2
+   ]
+  }
+ ],
+ "overworld:E1": [
+  {
+   "type": "Tektite",
+   "tile": [
+    6,
+    5
+   ]
+  }
+ ],
+ "overworld:F1": [
+  {
+   "type": "Tektite",
+   "tile": [
+    7,
+    5
+   ]
+  }
+ ],
+ "overworld:02": [
+  {
+   "type": "Moblin",
+   "tile": [
+    5,
+    2
+   ]
+  },
+  {
+   "type": "LikeLike",
+   "tile": [
+    2,
+    3
+   ]
+  },
+  {
+   "type": "LikeLike",
+   "tile": [
+    5,
+    4
+   ]
+  }
+ ],
+ "overworld:12": [
+  {
+   "type": "LikeLike",
+   "tile": [
+    6,
+    3
+   ]
+  },
+  {
+   "type": "Moblin",
+   "tile": [
+    3,
+    5
+   ]
+  },
+  {
+   "type": "Moblin",
+   "tile": [
+    6,
+    5
+   ]
+  }
+ ],
+ "overworld:22": [
+  {
+   "type": "GopongaFlower",
+   "tile": [
+    8,
+    3
+   ]
+  },
+  {
+   "type": "GopongaFlower",
+   "tile": [
+    7,
+    6
+   ]
+  },
+  {
+   "type": "Fish",
+   "tile": [
+    3,
+    5
+   ]
+  }
+ ],
+ "overworld:32": [
+  {
+   "type": "GiantGopongaFlower",
+   "tile": [
+    5,
+    3
+   ]
+  },
+  {
+   "type": "Fish",
+   "tile": [
+    4,
+    5
+   ]
+  }
+ ],
+ "overworld:42": [
+  {
+   "type": "GopongaFlower",
+   "tile": [
+    2,
+    2
+   ]
+  },
+  {
+   "type": "GopongaFlower",
+   "tile": [
+    4,
+    2
+   ]
+  },
+  {
+   "type": "GopongaFlower",
+   "tile": [
+    2,
+    3
+   ]
+  },
+  {
+   "type": "GopongaFlower",
+   "tile": [
+    4,
+    3
+   ]
+  },
+  {
+   "type": "GopongaFlower",
+   "tile": [
+    3,
+    4
+   ]
+  }
+ ],
+ "overworld:52": [
+  {
+   "type": "Moblin",
+   "tile": [
+    3,
+    4
+   ]
+  },
+  {
+   "type": "Moblin",
+   "tile": [
+    5,
+    5
+   ]
+  }
+ ],
+ "overworld:82": [
+  {
+   "type": "Moblin",
+   "tile": [
+    3,
+    3
+   ]
+  },
+  {
+   "type": "Moblin",
+   "tile": [
+    3,
+    5
+   ]
+  }
+ ],
+ "overworld:92": [
+  {
+   "type": "Moblin",
+   "tile": [
+    5,
+    5
+   ]
+  }
+ ],
+ "overworld:A2": [
+  {
+   "type": "Tektite",
+   "tile": [
+    4,
+    6
+   ]
+  },
+  {
+   "type": "Tektite",
+   "tile": [
+    7,
+    6
+   ]
+  }
+ ],
+ "overworld:C2": [
+  {
+   "type": "Warp",
+   "tile": [
+    6,
+    4
+   ]
+  },
+  {
+   "type": "Tektite",
+   "tile": [
+    4,
+    5
+   ]
+  }
+ ],
+ "overworld:D2": [
+  {
+   "type": "LikeLike",
+   "tile": [
+    3,
+    5
+   ]
+  }
+ ],
+ "overworld:E2": [
+  {
+   "type": "LikeLike",
+   "tile": [
+    7,
+    4
+   ]
+  }
+ ],
+ "overworld:F2": [
+  {
+   "type": "Octorok",
+   "tile": [
+    3,
+    4
+   ]
+  },
+  {
+   "type": "Octorok",
+   "tile": [
+    4,
+    5
+   ]
+  }
+ ],
+ "overworld:03": [
+  {
+   "type": "Moblin",
+   "tile": [
+    3,
+    4
+   ]
+  }
+ ],
+ "overworld:13": [
+  {
+   "type": "Moblin",
+   "tile": [
+    2,
+    2
+   ]
+  },
+  {
+   "type": "LikeLike",
+   "tile": [
+    2,
+    5
+   ]
+  },
+  {
+   "type": "Moblin",
+   "tile": [
+    3,
+    6
+   ]
+  }
+ ],
+ "overworld:23": [
+  {
+   "type": "Fish",
+   "tile": [
+    7,
+    2
+   ]
+  }
+ ],
+ "overworld:33": [
+  {
+   "type": "GiantGopongaFlower",
+   "tile": [
+    7,
+    1
+   ]
+  },
+  {
+   "type": "GopongaFlower",
+   "tile": [
+    5,
+    2
+   ]
+  },
+  {
+   "type": "Fish",
+   "tile": [
+    2,
+    3
+   ]
+  }
+ ],
+ "overworld:43": [
+  {
+   "type": "Fish",
+   "tile": [
+    5,
+    1
+   ]
+  }
+ ],
+ "overworld:63": [
+  {
+   "type": "OwlEvent",
+   "tile": [
+    5,
+    4
+   ]
+  }
+ ],
+ "overworld:83": [
+  {
+   "type": "Moblin",
+   "tile": [
+    2,
+    4
+   ]
+  }
+ ],
+ "overworld:93": [
+  {
+   "type": "Moblin",
+   "tile": [
+    5,
+    3
+   ]
+  },
+  {
+   "type": "Moblin",
+   "tile": [
+    6,
+    4
+   ]
+  }
+ ],
+ "overworld:A3": [
+  {
+   "type": "Moblin",
+   "tile": [
+    4,
+    2
+   ]
+  },
+  {
+   "type": "Tektite",
+   "tile": [
+    4,
+    4
+   ]
+  }
+ ],
+ "overworld:B3": [
+  {
+   "type": "Bomber",
+   "tile": [
+    7,
+    3
+   ]
+  }
+ ],
+ "overworld:C3": [
+  {
+   "type": "Tektite",
+   "tile": [
+    4,
+    2
+   ]
+  },
+  {
+   "type": "Tektite",
+   "tile": [
+    6,
+    3
+   ]
+  }
+ ],
+ "overworld:D3": [
+  {
+   "type": "Tektite",
+   "tile": [
+    6,
+    3
+   ]
+  }
+ ],
+ "overworld:E3": [
+  {
+   "type": "LikeLike",
+   "tile": [
+    6,
+    2
+   ]
+  },
+  {
+   "type": "LikeLike",
+   "tile": [
+    7,
+    3
+   ]
+  }
+ ],
+ "overworld:F3": [
+  {
+   "type": "RaftRaftOwner",
+   "tile": [
+    4,
+    5
+   ]
+  }
+ ],
+ "overworld:04": [
+  {
+   "type": "Moblin",
+   "tile": [
+    4,
+    2
+   ]
+  },
+  {
+   "type": "Moblin",
+   "tile": [
+    6,
+    5
+   ]
+  }
+ ],
+ "overworld:14": [
+  {
+   "type": "OwlEvent",
+   "tile": [
+    0,
+    0
+   ]
+  }
+ ],
+ "overworld:24": [
+  {
+   "type": "Zol",
+   "tile": [
+    5,
+    4
+   ]
+  },
+  {
+   "type": "Zol",
+   "tile": [
+    4,
+    5
+   ]
+  },
+  {
+   "type": "Moblin",
+   "tile": [
+    7,
+    4
+   ]
+  }
+ ],
+ "overworld:34": [
+  {
+   "type": "Moblin",
+   "tile": [
+    3,
+    3
+   ]
+  },
+  {
+   "type": "Moblin",
+   "tile": [
+    5,
+    5
+   ]
+  }
+ ],
+ "overworld:44": [
+  {
+   "type": "HeartPiece",
+   "tile": [
+    4,
+    4
+   ]
+  }
+ ],
+ "overworld:64": [
+  {
+   "type": "Crow",
+   "tile": [
+    7,
+    3
+   ]
+  },
+  {
+   "type": "Crow",
+   "tile": [
+    4,
+    5
+   ]
+  }
+ ],
+ "overworld:74": [
+  {
+   "type": "Crow",
+   "tile": [
+    6,
+    2
+   ]
+  },
+  {
+   "type": "Crow",
+   "tile": [
+    3,
+    5
+   ]
+  }
+ ],
+ "overworld:84": [
+  {
+   "type": "Moblin",
+   "tile": [
+    6,
+    3
+   ]
+  }
+ ],
+ "overworld:A4": [
+  {
+   "type": "MoblinSword",
+   "tile": [
+    5,
+    3
+   ]
+  }
+ ],
+ "overworld:C4": [
+  {
+   "type": "FloatingItem",
+   "tile": [
+    4,
+    4
+   ]
+  }
+ ],
+ "overworld:D4": [
+  {
+   "type": "FloatingItem",
+   "tile": [
+    5,
+    3
+   ]
+  }
+ ],
+ "overworld:E4": [
+  {
+   "type": "FloatingItem",
+   "tile": [
+    6,
+    6
+   ]
+  }
+ ],
+ "overworld:F4": [
+  {
+   "type": "FloatingItem",
+   "tile": [
+    6,
+    2
+   ]
+  },
+  {
+   "type": "FloatingItem",
+   "tile": [
+    5,
+    3
+   ]
+  },
+  {
+   "type": "FloatingItem",
+   "tile": [
+    8,
+    4
+   ]
+  }
+ ],
+ "overworld:05": [
+  {
+   "type": "SleepyToadstool",
+   "tile": [
+    2,
+    3
+   ]
+  }
+ ],
+ "overworld:15": [
+  {
+   "type": "Tarin",
+   "tile": [
+    7,
+    3
+   ]
+  }
+ ],
+ "overworld:25": [
+  {
+   "type": "MoblinSword",
+   "tile": [
+    2,
+    4
+   ]
+  },
+  {
+   "type": "Moblin",
+   "tile": [
+    5,
+    4
+   ]
+  }
+ ],
+ "overworld:35": [
+  {
+   "type": "BigFairy",
+   "tile": [
+    4,
+    3
+   ]
+  }
+ ],
+ "overworld:45": [
+  {
+   "type": "BuzzBlob",
+   "tile": [
+    7,
+    3
+   ]
+  },
+  {
+   "type": "Zora",
+   "tile": [
+    3,
+    4
+   ]
+  }
+ ],
+ "overworld:65": [
+  {
+   "type": "Crow",
+   "tile": [
+    3,
+    2
+   ]
+  },
+  {
+   "type": "Crow",
+   "tile": [
+    5,
+    3
+   ]
+  }
+ ],
+ "overworld:75": [
+  {
+   "type": "Crow",
+   "tile": [
+    3,
+    2
+   ]
+  },
+  {
+   "type": "Crow",
+   "tile": [
+    6,
+    4
+   ]
+  }
+ ],
+ "overworld:85": [
+  {
+   "type": "Crow",
+   "tile": [
+    4,
+    1
+   ]
+  },
+  {
+   "type": "MoblinSword",
+   "tile": [
+    7,
+    4
+   ]
+  }
+ ],
+ "overworld:A5": [
+  {
+   "type": "MadBomber",
+   "tile": [
+    4,
+    3
+   ]
+  }
+ ],
+ "overworld:C5": [
+  {
+   "type": "FloatingItem2",
+   "tile": [
+    1,
+    3
+   ]
+  },
+  {
+   "type": "FloatingItem",
+   "tile": [
+    1,
+    4
+   ]
+  },
+  {
+   "type": "FloatingItem",
+   "tile": [
+    2,
+    5
+   ]
+  }
+ ],
+ "overworld:D5": [
+  {
+   "type": "FloatingItem",
+   "tile": [
+    7,
+    6
+   ]
+  },
+  {
+   "type": "FloatingItem2",
+   "tile": [
+    4,
+    5
+   ]
+  }
+ ],
+ "overworld:E5": [
+  {
+   "type": "FloatingItem",
+   "tile": [
+    6,
+    1
+   ]
+  },
+  {
+   "type": "FloatingItem2",
+   "tile": [
+    5,
+    5
+   ]
+  }
+ ],
+ "overworld:F5": [
+  {
+   "type": "FloatingItem",
+   "tile": [
+    8,
+    4
+   ]
+  },
+  {
+   "type": "FloatingItem2",
+   "tile": [
+    2,
+    6
+   ]
+  }
+ ],
+ "overworld:06": [
+  {
+   "type": "Moblin",
+   "tile": [
+    5,
+    3
+   ]
+  },
+  {
+   "type": "Moblin",
+   "tile": [
+    5,
+    5
+   ]
+  }
+ ],
+ "overworld:16": [
+  {
+   "type": "Moblin",
+   "tile": [
+    3,
+    2
+   ]
+  },
+  {
+   "type": "Moblin",
+   "tile": [
+    4,
+    3
+   ]
+  }
+ ],
+ "overworld:26": [
+  {
+   "type": "Moblin",
+   "tile": [
+    5,
+    6
+   ]
+  }
+ ],
+ "overworld:36": [
+  {
+   "type": "Moblin",
+   "tile": [
+    7,
+    3
+   ]
+  }
+ ],
+ "overworld:46": [
+  {
+   "type": "OwlEvent",
+   "tile": [
+    13,
+    2
+   ]
+  },
+  {
+   "type": "YarnaTalkingBones",
+   "tile": [
+    2,
+    5
+   ]
+  }
+ ],
+ "overworld:56": [
+  {
+   "type": "DroppableFairy",
+   "tile": [
+    9,
+    1
+   ]
+  }
+ ],
+ "overworld:66": [
+  {
+   "type": "HidingGhini",
+   "tile": [
+    7,
+    3
+   ]
+  },
+  {
+   "type": "HidingGhini",
+   "tile": [
+    3,
+    5
+   ]
+  },
+  {
+   "type": "HidingGhini",
+   "tile": [
+    7,
+    5
+   ]
+  },
+  {
+   "type": "Ghini",
+   "tile": [
+    5,
+    4
+   ]
+  }
+ ],
+ "overworld:76": [
+  {
+   "type": "HidingGhini",
+   "tile": [
+    3,
+    3
+   ]
+  },
+  {
+   "type": "HidingGhini",
+   "tile": [
+    3,
+    5
+   ]
+  },
+  {
+   "type": "Ghini",
+   "tile": [
+    5,
+    4
+   ]
+  },
+  {
+   "type": "GiantGhini",
+   "tile": [
+    7,
+    5
+   ]
+  }
+ ],
+ "overworld:86": [
+  {
+   "type": "MoblinSword",
+   "tile": [
+    4,
+    6
+   ]
+  }
+ ],
+ "overworld:A6": [
+  {
+   "type": "MoblinSword",
+   "tile": [
+    2,
+    3
+   ]
+  },
+  {
+   "type": "MoblinSword",
+   "tile": [
+    6,
+    6
+   ]
+  },
+  {
+   "type": "DroppableFairy",
+   "tile": [
+    2,
+    1
+   ]
+  }
+ ],
+ "overworld:C6": [
+  {
+   "type": "FloatingItem",
+   "tile": [
+    6,
+    6
+   ]
+  }
+ ],
+ "overworld:D6": [
+  {
+   "type": "FloatingItem2",
+   "tile": [
+    7,
+    5
+   ]
+  },
+  {
+   "type": "FloatingItem2",
+   "tile": [
+    8,
+    5
+   ]
+  },
+  {
+   "type": "FloatingItem",
+   "tile": [
+    7,
+    6
+   ]
+  },
+  {
+   "type": "FloatingItem",
+   "tile": [
+    8,
+    6
+   ]
+  }
+ ],
+ "overworld:E6": [
+  {
+   "type": "FloatingItem",
+   "tile": [
+    4,
+    2
+   ]
+  }
+ ],
+ "overworld:F6": [
+  {
+   "type": "FloatingItem",
+   "tile": [
+    6,
+    2
+   ]
+  },
+  {
+   "type": "FloatingItem",
+   "tile": [
+    8,
+    2
+   ]
+  },
+  {
+   "type": "FloatingItem",
+   "tile": [
+    8,
+    4
+   ]
+  },
+  {
+   "type": "FloatingItem",
+   "tile": [
+    1,
+    5
+   ]
+  },
+  {
+   "type": "FloatingItem",
+   "tile": [
+    8,
+    6
+   ]
+  }
+ ],
+ "overworld:07": [
+  {
+   "type": "Moblin",
+   "tile": [
+    7,
+    2
+   ]
+  },
+  {
+   "type": "Moblin",
+   "tile": [
+    6,
+    3
+   ]
+  }
+ ],
+ "overworld:17": [
+  {
+   "type": "Zol",
+   "tile": [
+    2,
+    4
+   ]
+  },
+  {
+   "type": "Zol",
+   "tile": [
+    6,
+    6
+   ]
+  },
+  {
+   "type": "Moblin",
+   "tile": [
+    2,
+    2
+   ]
+  }
+ ],
+ "overworld:27": [
+  {
+   "type": "Moblin",
+   "tile": [
+    2,
+    4
+   ]
+  },
+  {
+   "type": "Moblin",
+   "tile": [
+    6,
+    4
+   ]
+  },
+  {
+   "type": "Zol",
+   "tile": [
+    2,
+    3
+   ]
+  }
+ ],
+ "overworld:37": [
+  {
+   "type": "Moblin",
+   "tile": [
+    4,
+    2
+   ]
+  },
+  {
+   "type": "Moblin",
+   "tile": [
+    5,
+    3
+   ]
+  },
+  {
+   "type": "Zol",
+   "tile": [
+    7,
+    5
+   ]
+  }
+ ],
+ "overworld:47": [
+  {
+   "type": "DroppableSecretSeashell",
+   "tile": [
+    6,
+    3
+   ]
+  },
+  {
+   "type": "Zombie",
+   "tile": [
+    0,
+    0
+   ]
+  }
+ ],
+ "overworld:57": [
+  {
+   "type": "Zombie",
+   "tile": [
+    0,
+    0
+   ]
+  }
+ ],
+ "overworld:67": [
+  {
+   "type": "Zombie",
+   "tile": [
+    0,
+    0
+   ]
+  },
+  {
+   "type": "HidingGhini",
+   "tile": [
+    4,
+    1
+   ]
+  },
+  {
+   "type": "HidingGhini",
+   "tile": [
+    6,
+    1
+   ]
+  },
+  {
+   "type": "HidingGhini",
+   "tile": [
+    4,
+    3
+   ]
+  },
+  {
+   "type": "Ghini",
+   "tile": [
+    5,
+    2
+   ]
+  }
+ ],
+ "overworld:77": [
+  {
+   "type": "HidingGhini",
+   "tile": [
+    3,
+    1
+   ]
+  },
+  {
+   "type": "HidingGhini",
+   "tile": [
+    7,
+    1
+   ]
+  },
+  {
+   "type": "HidingGhini",
+   "tile": [
+    5,
+    3
+   ]
+  },
+  {
+   "type": "Ghini",
+   "tile": [
+    4,
+    2
+   ]
+  }
+ ],
+ "overworld:B7": [
+  {
+   "type": "TradingItem",
+   "tile": [
+    4,
+    2
+   ]
+  },
+  {
+   "type": "KikiTheMonkey",
+   "tile": [
+    4,
+    5
+   ]
+  }
+ ],
+ "overworld:C7": [
+  {
+   "type": "FloatingItem2",
+   "tile": [
+    1,
+    2
+   ]
+  },
+  {
+   "type": "FloatingItem",
+   "tile": [
+    8,
+    2
+   ]
+  },
+  {
+   "type": "FloatingItem",
+   "tile": [
+    1,
+    3
+   ]
+  }
+ ],
+ "overworld:D7": [
+  {
+   "type": "FloatingItem",
+   "tile": [
+    4,
+    2
+   ]
+  },
+  {
+   "type": "FloatingItem",
+   "tile": [
+    8,
+    4
+   ]
+  }
+ ],
+ "overworld:E7": [
+  {
+   "type": "FloatingItem",
+   "tile": [
+    2,
+    2
+   ]
+  },
+  {
+   "type": "FloatingItem",
+   "tile": [
+    4,
+    2
+   ]
+  },
+  {
+   "type": "FloatingItem",
+   "tile": [
+    6,
+    2
+   ]
+  }
+ ],
+ "overworld:F7": [
+  {
+   "type": "FloatingItem",
+   "tile": [
+    2,
+    2
+   ]
+  },
+  {
+   "type": "FloatingItem",
+   "tile": [
+    4,
+    3
+   ]
+  },
+  {
+   "type": "FloatingItem2",
+   "tile": [
+    3,
+    4
+   ]
+  },
+  {
+   "type": "FloatingItem",
+   "tile": [
+    5,
+    4
+   ]
+  }
+ ],
+ "overworld:08": [
+  {
+   "type": "OwlEvent",
+   "tile": [
+    1,
+    1
+   ]
+  }
+ ],
+ "overworld:18": [
+  {
+   "type": "FishermanFishingGame",
+   "tile": [
+    6,
+    4
+   ]
+  }
+ ],
+ "overworld:28": [
+  {
+   "type": "Butterfly",
+   "tile": [
+    6,
+    2
+   ]
+  },
+  {
+   "type": "Butterfly",
+   "tile": [
+    2,
+    3
+   ]
+  },
+  {
+   "type": "Butterfly",
+   "tile": [
+    5,
+    5
+   ]
+  }
+ ],
+ "overworld:38": [
+  {
+   "type": "Kid70",
+   "tile": [
+    5,
+    2
+   ]
+  },
+  {
+   "type": "Butterfly",
+   "tile": [
+    2,
+    2
+   ]
+  },
+  {
+   "type": "Butterfly",
+   "tile": [
+    6,
+    5
+   ]
+  }
+ ],
+ "overworld:48": [
+  {
+   "type": "Butterfly",
+   "tile": [
+    3,
+    2
+   ]
+  },
+  {
+   "type": "Butterfly",
+   "tile": [
+    1,
+    4
+   ]
+  }
+ ],
+ "overworld:68": [
+  {
+   "type": "Pincer",
+   "tile": [
+    7,
+    2
+   ]
+  },
+  {
+   "type": "Pincer",
+   "tile": [
+    4,
+    3
+   ]
+  },
+  {
+   "type": "Pincer",
+   "tile": [
+    4,
+    5
+   ]
+  }
+ ],
+ "overworld:78": [
+  {
+   "type": "Honeycomb",
+   "tile": [
+    4,
+    2
+   ]
+  },
+  {
+   "type": "TarinBeekeeper",
+   "tile": [
+    5,
+    4
+   ]
+  }
+ ],
+ "overworld:88": [
+  {
+   "type": "WingedOctorok",
+   "tile": [
+    7,
+    2
+   ]
+  },
+  {
+   "type": "WingedOctorok",
+   "tile": [
+    2,
+    3
+   ]
+  }
+ ],
+ "overworld:98": [
+  {
+   "type": "Pincer",
+   "tile": [
+    4,
+    3
+   ]
+  },
+  {
+   "type": "BeetleSpawner",
+   "tile": [
+    6,
+    5
+   ]
+  }
+ ],
+ "overworld:A8": [
+  {
+   "type": "Moblin",
+   "tile": [
+    4,
+    5
+   ]
+  },
+  {
+   "type": "Moblin",
+   "tile": [
+    6,
+    5
+   ]
+  },
+  {
+   "type": "SeashellMansionTrees",
+   "tile": [
+    2,
+    5
+   ]
+  },
+  {
+   "type": "SeashellMansionTrees",
+   "tile": [
+    7,
+    5
+   ]
+  }
+ ],
+ "overworld:B8": [
+  {
+   "type": "DroppableSecretSeashell",
+   "tile": [
+    4,
+    4
+   ]
+  },
+  {
+   "type": "Zora",
+   "tile": [
+    8,
+    3
+   ]
+  }
+ ],
+ "overworld:E8": [
+  {
+   "type": "Bomber",
+   "tile": [
+    5,
+    2
+   ]
+  },
+  {
+   "type": "Bomber",
+   "tile": [
+    3,
+    4
+   ]
+  }
+ ],
+ "overworld:F8": [
+  {
+   "type": "DroppableFairy",
+   "tile": [
+    6,
+    2
+   ]
+  }
+ ],
+ "overworld:19": [
+  {
+   "type": "DroppableBombs",
+   "tile": [
+    2,
+    2
+   ]
+  },
+  {
+   "type": "Cucco",
+   "tile": [
+    4,
+    4
+   ]
+  },
+  {
+   "type": "Butterfly",
+   "tile": [
+    6,
+    2
+   ]
+  },
+  {
+   "type": "Butterfly",
+   "tile": [
+    2,
+    3
+   ]
+  }
+ ],
+ "overworld:29": [
+  {
+   "type": "Kid73",
+   "tile": [
+    7,
+    5
+   ]
+  },
+  {
+   "type": "Marin",
+   "tile": [
+    2,
+    4
+   ]
+  },
+  {
+   "type": "Dog",
+   "tile": [
+    3,
+    6
+   ]
+  },
+  {
+   "type": "Butterfly",
+   "tile": [
+    1,
+    1
+   ]
+  },
+  {
+   "type": "Butterfly",
+   "tile": [
+    7,
+    1
+   ]
+  },
+  {
+   "type": "Butterfly",
+   "tile": [
+    3,
+    2
+   ]
+  },
+  {
+   "type": "FlyingRoosterEvents",
+   "tile": [
+    5,
+    4
+   ]
+  }
+ ],
+ "overworld:39": [
+  {
+   "type": "Cucco",
+   "tile": [
+    2,
+    2
+   ]
+  },
+  {
+   "type": "Butterfly",
+   "tile": [
+    6,
+    4
+   ]
+  }
+ ],
+ "overworld:59": [
+  {
+   "type": "Warp",
+   "tile": [
+    6,
+    4
+   ]
+  },
+  {
+   "type": "WingedOctorok",
+   "tile": [
+    5,
+    2
+   ]
+  },
+  {
+   "type": "DroppableFairy",
+   "tile": [
+    3,
+    2
+   ]
+  }
+ ],
+ "overworld:69": [
+  {
+   "type": "Pincer",
+   "tile": [
+    3,
+    2
+   ]
+  },
+  {
+   "type": "Pincer",
+   "tile": [
+    6,
+    5
+   ]
+  }
+ ],
+ "overworld:79": [
+  {
+   "type": "Pincer",
+   "tile": [
+    2,
+    2
+   ]
+  }
+ ],
+ "overworld:89": [
+  {
+   "type": "WingedOctorok",
+   "tile": [
+    2,
+    1
+   ]
+  },
+  {
+   "type": "WingedOctorok",
+   "tile": [
+    5,
+    3
+   ]
+  },
+  {
+   "type": "Bomber",
+   "tile": [
+    8,
+    5
+   ]
+  }
+ ],
+ "overworld:99": [
+  {
+   "type": "WingedOctorok",
+   "tile": [
+    3,
+    3
+   ]
+  },
+  {
+   "type": "WingedOctorok",
+   "tile": [
+    6,
+    5
+   ]
+  }
+ ],
+ "overworld:A9": [
+  {
+   "type": "Moblin",
+   "tile": [
+    6,
+    4
+   ]
+  },
+  {
+   "type": "MoblinSword",
+   "tile": [
+    4,
+    5
+   ]
+  },
+  {
+   "type": "Moblin",
+   "tile": [
+    7,
+    5
+   ]
+  }
+ ],
+ "overworld:B9": [
+  {
+   "type": "Bomber",
+   "tile": [
+    4,
+    4
+   ]
+  },
+  {
+   "type": "Zora",
+   "tile": [
+    8,
+    3
+   ]
+  }
+ ],
+ "overworld:C9": [
+  {
+   "type": "OwlEvent",
+   "tile": [
+    0,
+    15
+   ]
+  }
+ ],
+ "overworld:D9": [
+  {
+   "type": "OwlEvent",
+   "tile": [
+    15,
+    0
+   ]
+  },
+  {
+   "type": "ArmosStatue",
+   "tile": [
+    2,
+    2
+   ]
+  },
+  {
+   "type": "Bomber",
+   "tile": [
+    4,
+    6
+   ]
+  }
+ ],
+ "overworld:E9": [
+  {
+   "type": "Tektite",
+   "tile": [
+    3,
+    4
+   ]
+  },
+  {
+   "type": "Tektite",
+   "tile": [
+    6,
+    5
+   ]
+  }
+ ],
+ "overworld:F9": [
+  {
+   "type": "Bomber",
+   "tile": [
+    4,
+    4
+   ]
+  },
+  {
+   "type": "Tektite",
+   "tile": [
+    7,
+    3
+   ]
+  }
+ ],
+ "overworld:0A": [
+  {
+   "type": "Butterfly",
+   "tile": [
+    3,
+    1
+   ]
+  },
+  {
+   "type": "Butterfly",
+   "tile": [
+    6,
+    2
+   ]
+  },
+  {
+   "type": "Butterfly",
+   "tile": [
+    2,
+    5
+   ]
+  },
+  {
+   "type": "DroppableHeart",
+   "tile": [
+    4,
+    2
+   ]
+  },
+  {
+   "type": "DroppableHeart",
+   "tile": [
+    5,
+    2
+   ]
+  },
+  {
+   "type": "DroppableHeart",
+   "tile": [
+    6,
+    2
+   ]
+  }
+ ],
+ "overworld:1A": [
+  {
+   "type": "Dog",
+   "tile": [
+    7,
+    1
+   ]
+  },
+  {
+   "type": "Butterfly",
+   "tile": [
+    3,
+    2
+   ]
+  },
+  {
+   "type": "Butterfly",
+   "tile": [
+    8,
+    5
+   ]
+  },
+  {
+   "type": "BowWow",
+   "tile": [
+    4,
+    4
+   ]
+  }
+ ],
+ "overworld:2A": [
+  {
+   "type": "DroppableFairy",
+   "tile": [
+    7,
+    2
+   ]
+  },
+  {
+   "type": "Cucco",
+   "tile": [
+    3,
+    5
+   ]
+  }
+ ],
+ "overworld:3A": [
+  {
+   "type": "DroppableSecretSeashell",
+   "tile": [
+    5,
+    3
+   ]
+  },
+  {
+   "type": "Butterfly",
+   "tile": [
+    3,
+    1
+   ]
+  },
+  {
+   "type": "Butterfly",
+   "tile": [
+    2,
+    3
+   ]
+  },
+  {
+   "type": "Butterfly",
+   "tile": [
+    7,
+    5
+   ]
+  }
+ ],
+ "overworld:4A": [
+  {
+   "type": "DroppableSecretSeashell",
+   "tile": [
+    6,
+    2
+   ]
+  },
+  {
+   "type": "WingedOctorok",
+   "tile": [
+    1,
+    5
+   ]
+  },
+  {
+   "type": "WingedOctorok",
+   "tile": [
+    6,
+    4
+   ]
+  }
+ ],
+ "overworld:5A": [
+  {
+   "type": "WingedOctorok",
+   "tile": [
+    4,
+    3
+   ]
+  },
+  {
+   "type": "WingedOctorok",
+   "tile": [
+    5,
+    6
+   ]
+  },
+  {
+   "type": "DroppableSecretSeashell",
+   "tile": [
+    5,
+    4
+   ]
+  }
+ ],
+ "overworld:6A": [
+  {
+   "type": "DroppableSecretSeashell",
+   "tile": [
+    6,
+    4
+   ]
+  }
+ ],
+ "overworld:8A": [
+  {
+   "type": "DroppableSecretSeashell",
+   "tile": [
+    3,
+    5
+   ]
+  },
+  {
+   "type": "WingedOctorok",
+   "tile": [
+    6,
+    4
+   ]
+  },
+  {
+   "type": "WingedOctorok",
+   "tile": [
+    4,
+    6
+   ]
+  }
+ ],
+ "overworld:9A": [
+  {
+   "type": "Moblin",
+   "tile": [
+    3,
+    3
+   ]
+  },
+  {
+   "type": "Moblin",
+   "tile": [
+    6,
+    4
+   ]
+  },
+  {
+   "type": "Moblin",
+   "tile": [
+    4,
+    5
+   ]
+  }
+ ],
+ "overworld:BA": [
+  {
+   "type": "BuzzBlob",
+   "tile": [
+    8,
+    2
+   ]
+  },
+  {
+   "type": "Bomber",
+   "tile": [
+    4,
+    3
+   ]
+  },
+  {
+   "type": "BuzzBlob",
+   "tile": [
+    2,
+    4
+   ]
+  }
+ ],
+ "overworld:CA": [
+  {
+   "type": "OwlEvent",
+   "tile": [
+    1,
+    4
+   ]
+  },
+  {
+   "type": "ArmosStatue",
+   "tile": [
+    3,
+    6
+   ]
+  },
+  {
+   "type": "ArmosStatue",
+   "tile": [
+    7,
+    6
+   ]
+  }
+ ],
+ "overworld:DA": [
+  {
+   "type": "ArmosStatue",
+   "tile": [
+    3,
+    2
+   ]
+  },
+  {
+   "type": "ArmosStatue",
+   "tile": [
+    7,
+    2
+   ]
+  },
+  {
+   "type": "HidingZol",
+   "tile": [
+    4,
+    2
+   ]
+  },
+  {
+   "type": "HidingZol",
+   "tile": [
+    6,
+    2
+   ]
+  },
+  {
+   "type": "HidingZol",
+   "tile": [
+    4,
+    4
+   ]
+  },
+  {
+   "type": "HidingZol",
+   "tile": [
+    6,
+    4
+   ]
+  }
+ ],
+ "overworld:EA": [
+  {
+   "type": "ArmosStatue",
+   "tile": [
+    4,
+    3
+   ]
+  },
+  {
+   "type": "ArmosStatue",
+   "tile": [
+    6,
+    3
+   ]
+  },
+  {
+   "type": "ArmosStatue",
+   "tile": [
+    4,
+    5
+   ]
+  },
+  {
+   "type": "ArmosStatue",
+   "tile": [
+    6,
+    5
+   ]
+  }
+ ],
+ "overworld:0B": [
+  {
+   "type": "Kid71",
+   "tile": [
+    4,
+    4
+   ]
+  },
+  {
+   "type": "Kid72",
+   "tile": [
+    7,
+    4
+   ]
+  },
+  {
+   "type": "Butterfly",
+   "tile": [
+    5,
+    1
+   ]
+  },
+  {
+   "type": "Butterfly",
+   "tile": [
+    7,
+    1
+   ]
+  }
+ ],
+ "overworld:1B": [
+  {
+   "type": "Cucco",
+   "tile": [
+    3,
+    0
+   ]
+  },
+  {
+   "type": "GrandmaUlrira",
+   "tile": [
+    7,
+    5
+   ]
+  }
+ ],
+ "overworld:2B": [
+  {
+   "type": "Butterfly",
+   "tile": [
+    3,
+    2
+   ]
+  },
+  {
+   "type": "Cucco",
+   "tile": [
+    7,
+    2
+   ]
+  }
+ ],
+ "overworld:3B": [
+  {
+   "type": "Butterfly",
+   "tile": [
+    6,
+    2
+   ]
+  },
+  {
+   "type": "Butterfly",
+   "tile": [
+    3,
+    3
+   ]
+  },
+  {
+   "type": "Butterfly",
+   "tile": [
+    7,
+    4
+   ]
+  },
+  {
+   "type": "Dog",
+   "tile": [
+    2,
+    2
+   ]
+  },
+  {
+   "type": "Kid73",
+   "tile": [
+    2,
+    5
+   ]
+  }
+ ],
+ "overworld:4B": [
+  {
+   "type": "MazeSignpost",
+   "tile": [
+    0,
+    0
+   ]
+  },
+  {
+   "type": "MoblinSword",
+   "tile": [
+    2,
+    4
+   ]
+  }
+ ],
+ "overworld:6B": [
+  {
+   "type": "OwlEvent",
+   "tile": [
+    1,
+    15
+   ]
+  }
+ ],
+ "overworld:8B": [
+  {
+   "type": "Bomber",
+   "tile": [
+    7,
+    3
+   ]
+  },
+  {
+   "type": "Bomber",
+   "tile": [
+    2,
+    4
+   ]
+  }
+ ],
+ "overworld:9B": [
+  {
+   "type": "DroppableSecretSeashell",
+   "tile": [
+    4,
+    3
+   ]
+  },
+  {
+   "type": "Moblin",
+   "tile": [
+    2,
+    2
+   ]
+  },
+  {
+   "type": "Moblin",
+   "tile": [
+    6,
+    2
+   ]
+  },
+  {
+   "type": "Moblin",
+   "tile": [
+    2,
+    4
+   ]
+  }
+ ],
+ "overworld:AB": [
+  {
+   "type": "Bomber",
+   "tile": [
+    2,
+    2
+   ]
+  },
+  {
+   "type": "Zora",
+   "tile": [
+    5,
+    5
+   ]
+  }
+ ],
+ "overworld:BB": [
+  {
+   "type": "BuzzBlob",
+   "tile": [
+    6,
+    4
+   ]
+  },
+  {
+   "type": "BuzzBlob",
+   "tile": [
+    3,
+    5
+   ]
+  }
+ ],
+ "overworld:CB": [
+  {
+   "type": "ArmosStatue",
+   "tile": [
+    2,
+    1
+   ]
+  },
+  {
+   "type": "ArmosStatue",
+   "tile": [
+    4,
+    6
+   ]
+  },
+  {
+   "type": "HidingZol",
+   "tile": [
+    3,
+    1
+   ]
+  },
+  {
+   "type": "HidingZol",
+   "tile": [
+    2,
+    4
+   ]
+  },
+  {
+   "type": "HidingZol",
+   "tile": [
+    6,
+    6
+   ]
+  }
+ ],
+ "overworld:DB": [
+  {
+   "type": "ArmosStatue",
+   "tile": [
+    2,
+    2
+   ]
+  },
+  {
+   "type": "ArmosStatue",
+   "tile": [
+    6,
+    2
+   ]
+  },
+  {
+   "type": "ArmosStatue",
+   "tile": [
+    4,
+    4
+   ]
+  },
+  {
+   "type": "ArmosStatue",
+   "tile": [
+    7,
+    5
+   ]
+  },
+  {
+   "type": "HidingZol",
+   "tile": [
+    5,
+    2
+   ]
+  },
+  {
+   "type": "HidingZol",
+   "tile": [
+    2,
+    3
+   ]
+  }
+ ],
+ "overworld:EB": [
+  {
+   "type": "ArmosStatue",
+   "tile": [
+    2,
+    1
+   ]
+  },
+  {
+   "type": "ArmosStatue",
+   "tile": [
+    4,
+    1
+   ]
+  },
+  {
+   "type": "ArmosStatue",
+   "tile": [
+    6,
+    4
+   ]
+  },
+  {
+   "type": "HidingZol",
+   "tile": [
+    1,
+    4
+   ]
+  },
+  {
+   "type": "HidingZol",
+   "tile": [
+    3,
+    5
+   ]
+  },
+  {
+   "type": "HidingZol",
+   "tile": [
+    6,
+    5
+   ]
+  }
+ ],
+ "overworld:FB": [
+  {
+   "type": "ArmosStatue",
+   "tile": [
+    1,
+    3
+   ]
+  },
+  {
+   "type": "ArmosStatue",
+   "tile": [
+    5,
+    3
+   ]
+  },
+  {
+   "type": "ArmosStatue",
+   "tile": [
+    3,
+    5
+   ]
+  },
+  {
+   "type": "Zol",
+   "tile": [
+    3,
+    2
+   ]
+  },
+  {
+   "type": "HidingZol",
+   "tile": [
+    6,
+    2
+   ]
+  }
+ ],
+ "overworld:1C": [
+  {
+   "type": "Octorok",
+   "tile": [
+    3,
+    3
+   ]
+  },
+  {
+   "type": "Octorok",
+   "tile": [
+    4,
+    5
+   ]
+  }
+ ],
+ "overworld:2C": [
+  {
+   "type": "Octorok",
+   "tile": [
+    3,
+    1
+   ]
+  },
+  {
+   "type": "Octorok",
+   "tile": [
+    6,
+    2
+   ]
+  },
+  {
+   "type": "Octorok",
+   "tile": [
+    6,
+    5
+   ]
+  }
+ ],
+ "overworld:3C": [
+  {
+   "type": "Octorok",
+   "tile": [
+    4,
+    2
+   ]
+  },
+  {
+   "type": "Octorok",
+   "tile": [
+    7,
+    4
+   ]
+  },
+  {
+   "type": "Octorok",
+   "tile": [
+    2,
+    5
+   ]
+  }
+ ],
+ "overworld:4C": [
+  {
+   "type": "MazeSignpost",
+   "tile": [
+    0,
+    0
+   ]
+  },
+  {
+   "type": "HidingZol",
+   "tile": [
+    3,
+    2
+   ]
+  },
+  {
+   "type": "HidingZol",
+   "tile": [
+    4,
+    4
+   ]
+  },
+  {
+   "type": "Zol",
+   "tile": [
+    6,
+    5
+   ]
+  }
+ ],
+ "overworld:5C": [
+  {
+   "type": "MazeSignpost",
+   "tile": [
+    0,
+    0
+   ]
+  },
+  {
+   "type": "HidingZol",
+   "tile": [
+    3,
+    4
+   ]
+  },
+  {
+   "type": "HidingZol",
+   "tile": [
+    8,
+    5
+   ]
+  }
+ ],
+ "overworld:6C": [
+  {
+   "type": "HidingSlimeKey",
+   "tile": [
+    7,
+    2
+   ]
+  }
+ ],
+ "overworld:8C": [
+  {
+   "type": "Moblin",
+   "tile": [
+    5,
+    3
+   ]
+  },
+  {
+   "type": "Moblin",
+   "tile": [
+    4,
+    4
+   ]
+  }
+ ],
+ "overworld:9C": [
+  {
+   "type": "Mermaid",
+   "tile": [
+    7,
+    4
+   ]
+  }
+ ],
+ "overworld:AC": [
+  {
+   "type": "Zora",
+   "tile": [
+    2,
+    2
+   ]
+  },
+  {
+   "type": "Zora",
+   "tile": [
+    6,
+    3
+   ]
+  },
+  {
+   "type": "Zora",
+   "tile": [
+    4,
+    5
+   ]
+  }
+ ],
+ "overworld:BC": [
+  {
+   "type": "Butterfly",
+   "tile": [
+    2,
+    2
+   ]
+  },
+  {
+   "type": "Butterfly",
+   "tile": [
+    7,
+    3
+   ]
+  },
+  {
+   "type": "Butterfly",
+   "tile": [
+    4,
+    5
+   ]
+  }
+ ],
+ "overworld:CC": [
+  {
+   "type": "BunnyD3",
+   "tile": [
+    4,
+    5
+   ]
+  },
+  {
+   "type": "Butterfly",
+   "tile": [
+    2,
+    2
+   ]
+  },
+  {
+   "type": "Butterfly",
+   "tile": [
+    3,
+    4
+   ]
+  },
+  {
+   "type": "Butterfly",
+   "tile": [
+    8,
+    5
+   ]
+  }
+ ],
+ "overworld:DC": [
+  {
+   "type": "BunnyD3",
+   "tile": [
+    3,
+    5
+   ]
+  },
+  {
+   "type": "GrandmaUlrira",
+   "tile": [
+    6,
+    5
+   ]
+  },
+  {
+   "type": "Butterfly",
+   "tile": [
+    4,
+    5
+   ]
+  },
+  {
+   "type": "Butterfly",
+   "tile": [
+    2,
+    6
+   ]
+  }
+ ],
+ "overworld:EC": [
+  {
+   "type": "DesertLanmola",
+   "tile": [
+    3,
+    4
+   ]
+  },
+  {
+   "type": "Warp",
+   "tile": [
+    0,
+    0
+   ]
+  }
+ ],
+ "overworld:FC": [
+  {
+   "type": "Leever",
+   "tile": [
+    5,
+    2
+   ]
+  },
+  {
+   "type": "Leever",
+   "tile": [
+    3,
+    3
+   ]
+  }
+ ],
+ "overworld:0D": [
+  {
+   "type": "Octorok",
+   "tile": [
+    7,
+    1
+   ]
+  }
+ ],
+ "overworld:1D": [
+  {
+   "type": "Octorok",
+   "tile": [
+    7,
+    3
+   ]
+  },
+  {
+   "type": "Octorok",
+   "tile": [
+    3,
+    4
+   ]
+  }
+ ],
+ "overworld:2D": [
+  {
+   "type": "OwlEvent",
+   "tile": [
+    5,
+    4
+   ]
+  },
+  {
+   "type": "DroppableSecretSeashell",
+   "tile": [
+    3,
+    4
+   ]
+  }
+ ],
+ "overworld:4D": [
+  {
+   "type": "MazeSignpost",
+   "tile": [
+    0,
+    0
+   ]
+  },
+  {
+   "type": "HidingZol",
+   "tile": [
+    2,
+    2
+   ]
+  },
+  {
+   "type": "BushCrawler",
+   "tile": [
+    6,
+    3
+   ]
+  }
+ ],
+ "overworld:5D": [
+  {
+   "type": "MazeSignpost",
+   "tile": [
+    0,
+    0
+   ]
+  },
+  {
+   "type": "HidingZol",
+   "tile": [
+    4,
+    2
+   ]
+  },
+  {
+   "type": "HidingZol",
+   "tile": [
+    3,
+    3
+   ]
+  },
+  {
+   "type": "HidingZol",
+   "tile": [
+    7,
+    4
+   ]
+  },
+  {
+   "type": "BushCrawler",
+   "tile": [
+    4,
+    6
+   ]
+  }
+ ],
+ "overworld:8D": [
+  {
+   "type": "Bomber",
+   "tile": [
+    2,
+    3
+   ]
+  },
+  {
+   "type": "Zora",
+   "tile": [
+    8,
+    3
+   ]
+  }
+ ],
+ "overworld:9D": [
+  {
+   "type": "DivableWater",
+   "tile": [
+    2,
+    5
+   ]
+  },
+  {
+   "type": "DivableWater",
+   "tile": [
+    4,
+    5
+   ]
+  }
+ ],
+ "overworld:AD": [
+  {
+   "type": "DroppableSecretSeashell",
+   "tile": [
+    3,
+    3
+   ]
+  },
+  {
+   "type": "Zora",
+   "tile": [
+    6,
+    2
+   ]
+  },
+  {
+   "type": "Zora",
+   "tile": [
+    2,
+    6
+   ]
+  }
+ ],
+ "overworld:BD": [
+  {
+   "type": "Bomber",
+   "tile": [
+    2,
+    3
+   ]
+  },
+  {
+   "type": "BushCrawler",
+   "tile": [
+    4,
+    3
+   ]
+  },
+  {
+   "type": "BushCrawler",
+   "tile": [
+    5,
+    5
+   ]
+  }
+ ],
+ "overworld:CD": [
+  {
+   "type": "Marin",
+   "tile": [
+    5,
+    3
+   ]
+  },
+  {
+   "type": "Butterfly",
+   "tile": [
+    8,
+    3
+   ]
+  },
+  {
+   "type": "AnimalD0",
+   "tile": [
+    6,
+    2
+   ]
+  },
+  {
+   "type": "AnimalD2",
+   "tile": [
+    3,
+    2
+   ]
+  },
+  {
+   "type": "AnimalD0",
+   "tile": [
+    3,
+    5
+   ]
+  },
+  {
+   "type": "AnimalD1",
+   "tile": [
+    7,
+    5
+   ]
+  },
+  {
+   "type": "AnimalD0",
+   "tile": [
+    5,
+    6
+   ]
+  }
+ ],
+ "overworld:DD": [
+  {
+   "type": "BunnyD3",
+   "tile": [
+    2,
+    4
+   ]
+  },
+  {
+   "type": "Butterfly",
+   "tile": [
+    8,
+    1
+   ]
+  },
+  {
+   "type": "Butterfly",
+   "tile": [
+    3,
+    3
+   ]
+  },
+  {
+   "type": "Butterfly",
+   "tile": [
+    7,
+    4
+   ]
+  }
+ ],
+ "overworld:ED": [
+  {
+   "type": "Leever",
+   "tile": [
+    7,
+    2
+   ]
+  },
+  {
+   "type": "Leever",
+   "tile": [
+    4,
+    3
+   ]
+  },
+  {
+   "type": "Leever",
+   "tile": [
+    7,
+    5
+   ]
+  }
+ ],
+ "overworld:FD": [
+  {
+   "type": "Pokey",
+   "tile": [
+    7,
+    3
+   ]
+  },
+  {
+   "type": "Pokey",
+   "tile": [
+    3,
+    6
+   ]
+  },
+  {
+   "type": "Leever",
+   "tile": [
+    2,
+    3
+   ]
+  },
+  {
+   "type": "Leever",
+   "tile": [
+    5,
+    6
+   ]
+  },
+  {
+   "type": "YarnaTalkingBones",
+   "tile": [
+    6,
+    6
+   ]
+  }
+ ],
+ "overworld:0E": [
+  {
+   "type": "Octorok",
+   "tile": [
+    4,
+    1
+   ]
+  },
+  {
+   "type": "Octorok",
+   "tile": [
+    2,
+    4
+   ]
+  }
+ ],
+ "overworld:1E": [
+  {
+   "type": "Urchin",
+   "tile": [
+    3,
+    2
+   ]
+  },
+  {
+   "type": "Urchin",
+   "tile": [
+    6,
+    4
+   ]
+  },
+  {
+   "type": "Urchin",
+   "tile": [
+    7,
+    4
+   ]
+  }
+ ],
+ "overworld:2E": [
+  {
+   "type": "Octorok",
+   "tile": [
+    6,
+    2
+   ]
+  },
+  {
+   "type": "Octorok",
+   "tile": [
+    5,
+    5
+   ]
+  },
+  {
+   "type": "Urchin",
+   "tile": [
+    2,
+    5
+   ]
+  },
+  {
+   "type": "Urchin",
+   "tile": [
+    2,
+    6
+   ]
+  }
+ ],
+ "overworld:3E": [
+  {
+   "type": "BananasSchuleSale",
+   "tile": [
+    0,
+    1
+   ]
+  },
+  {
+   "type": "BananasSchuleSale",
+   "tile": [
+    6,
+    1
+   ]
+  },
+  {
+   "type": "BananasSchuleSale",
+   "tile": [
+    0,
+    5
+   ]
+  },
+  {
+   "type": "BananasSchuleSale",
+   "tile": [
+    6,
+    5
+   ]
+  }
+ ],
+ "overworld:4E": [
+  {
+   "type": "Monkey",
+   "tile": [
+    4,
+    1
+   ]
+  }
+ ],
+ "overworld:7E": [
+  {
+   "type": "BuzzBlob",
+   "tile": [
+    4,
+    3
+   ]
+  }
+ ],
+ "overworld:8E": [
+  {
+   "type": "BuzzBlob",
+   "tile": [
+    3,
+    3
+   ]
+  },
+  {
+   "type": "BuzzBlob",
+   "tile": [
+    6,
+    4
+   ]
+  }
+ ],
+ "overworld:9E": [
+  {
+   "type": "MermaidStatue",
+   "tile": [
+    6,
+    2
+   ]
+  },
+  {
+   "type": "DroppableSecretSeashell",
+   "tile": [
+    2,
+    6
+   ]
+  }
+ ],
+ "overworld:AE": [
+  {
+   "type": "DivableWater",
+   "tile": [
+    6,
+    2
+   ]
+  },
+  {
+   "type": "BuzzBlob",
+   "tile": [
+    6,
+    6
+   ]
+  }
+ ],
+ "overworld:BE": [
+  {
+   "type": "BuzzBlob",
+   "tile": [
+    2,
+    3
+   ]
+  },
+  {
+   "type": "Bomber",
+   "tile": [
+    3,
+    3
+   ]
+  },
+  {
+   "type": "BuzzBlob",
+   "tile": [
+    6,
+    4
+   ]
+  }
+ ],
+ "overworld:CE": [
+  {
+   "type": "Warp",
+   "tile": [
+    6,
+    4
+   ]
+  }
+ ],
+ "overworld:EE": [
+  {
+   "type": "OwlEvent",
+   "tile": [
+    1,
+    0
+   ]
+  }
+ ],
+ "overworld:FE": [
+  {
+   "type": "Pokey",
+   "tile": [
+    6,
+    4
+   ]
+  },
+  {
+   "type": "Pokey",
+   "tile": [
+    3,
+    5
+   ]
+  }
+ ],
+ "overworld:0F": [
+  {
+   "type": "Leever",
+   "tile": [
+    4,
+    4
+   ]
+  },
+  {
+   "type": "Leever",
+   "tile": [
+    7,
+    4
+   ]
+  },
+  {
+   "type": "Octorok",
+   "tile": [
+    2,
+    2
+   ]
+  }
+ ],
+ "overworld:1F": [
+  {
+   "type": "Octorok",
+   "tile": [
+    3,
+    1
+   ]
+  },
+  {
+   "type": "Leever",
+   "tile": [
+    3,
+    2
+   ]
+  },
+  {
+   "type": "Leever",
+   "tile": [
+    5,
+    4
+   ]
+  }
+ ],
+ "overworld:2F": [
+  {
+   "type": "OwlEvent",
+   "tile": [
+    0,
+    0
+   ]
+  },
+  {
+   "type": "SwordShieldPickup",
+   "tile": [
+    5,
+    5
+   ]
+  },
+  {
+   "type": "Urchin",
+   "tile": [
+    2,
+    3
+   ]
+  }
+ ],
+ "overworld:3F": [
+  {
+   "type": "SandCrab",
+   "tile": [
+    2,
+    3
+   ]
+  },
+  {
+   "type": "SandCrab",
+   "tile": [
+    6,
+    4
+   ]
+  }
+ ],
+ "overworld:4F": [
+  {
+   "type": "Leever",
+   "tile": [
+    4,
+    2
+   ]
+  },
+  {
+   "type": "Leever",
+   "tile": [
+    6,
+    2
+   ]
+  },
+  {
+   "type": "SandCrab",
+   "tile": [
+    8,
+    2
+   ]
+  }
+ ],
+ "overworld:5F": [
+  {
+   "type": "MarinAtTheShore",
+   "tile": [
+    5,
+    4
+   ]
+  }
+ ],
+ "overworld:8F": [
+  {
+   "type": "DroppableSecretSeashell",
+   "tile": [
+    4,
+    4
+   ]
+  },
+  {
+   "type": "Zora",
+   "tile": [
+    1,
+    2
+   ]
+  }
+ ],
+ "overworld:AF": [
+  {
+   "type": "BuzzBlob",
+   "tile": [
+    2,
+    2
+   ]
+  },
+  {
+   "type": "Zora",
+   "tile": [
+    1,
+    5
+   ]
+  }
+ ],
+ "overworld:BF": [
+  {
+   "type": "BuzzBlob",
+   "tile": [
+    4,
+    2
+   ]
+  },
+  {
+   "type": "BushCrawler",
+   "tile": [
+    2,
+    2
+   ]
+  }
+ ],
+ "overworld:DF": [
+  {
+   "type": "Walrus",
+   "tile": [
+    8,
+    3
+   ]
+  }
+ ],
+ "overworld:FF": [
+  {
+   "type": "DroppableSecretSeashell",
+   "tile": [
+    5,
+    4
+   ]
+  },
+  {
+   "type": "Leever",
+   "tile": [
+    3,
+    2
+   ]
+  },
+  {
+   "type": "Leever",
+   "tile": [
+    2,
+    4
+   ]
+  }
+ ],
+ "tail_cave:60": [
+  {
+   "type": "InstrumentOfTheSirens",
+   "tile": [
+    4,
+    2
+   ]
+  }
+ ],
+ "tail_cave:11": [
+  {
+   "type": "OwlStatue",
+   "tile": [
+    5,
+    0
+   ]
+  },
+  {
+   "type": "SpikedBeetle",
+   "tile": [
+    2,
+    3
+   ]
+  },
+  {
+   "type": "SpikedBeetle",
+   "tile": [
+    5,
+    5
+   ]
+  }
+ ],
+ "tail_cave:21": [
+  {
+   "type": "SparkClockwise",
+   "tile": [
+    4,
+    1
+   ]
+  },
+  {
+   "type": "OwlStatue",
+   "tile": [
+    3,
+    0
+   ]
+  }
+ ],
+ "tail_cave:31": [
+  {
+   "type": "SparkClockwise",
+   "tile": [
+    3,
+    1
+   ]
+  },
+  {
+   "type": "SparkCounterClockwise",
+   "tile": [
+    6,
+    6
+   ]
+  },
+  {
+   "type": "Gel",
+   "tile": [
+    5,
+    1
+   ]
+  },
+  {
+   "type": "Gel",
+   "tile": [
+    3,
+    3
+   ]
+  }
+ ],
+ "tail_cave:61": [
+  {
+   "type": "Moldorm",
+   "tile": [
+    3,
+    2
+   ]
+  }
+ ],
+ "tail_cave:02": [
+  {
+   "type": "SpikeTrap",
+   "tile": [
+    1,
+    5
+   ]
+  },
+  {
+   "type": "SpikeTrap",
+   "tile": [
+    8,
+    5
+   ]
+  }
+ ],
+ "tail_cave:22": [
+  {
+   "type": "SpikeTrap",
+   "tile": [
+    1,
+    3
+   ]
+  },
+  {
+   "type": "Keese",
+   "tile": [
+    5,
+    4
+   ]
+  }
+ ],
+ "tail_cave:42": [
+  {
+   "type": "HardhatBeetle",
+   "tile": [
+    7,
+    2
+   ]
+  }
+ ],
+ "tail_cave:52": [
+  {
+   "type": "ThreeOfAKind",
+   "tile": [
+    2,
+    2
+   ]
+  },
+  {
+   "type": "ThreeOfAKind",
+   "tile": [
+    7,
+    2
+   ]
+  },
+  {
+   "type": "ThreeOfAKind",
+   "tile": [
+    4,
+    3
+   ]
+  },
+  {
+   "type": "OwlStatue",
+   "tile": [
+    5,
+    0
+   ]
+  }
+ ],
+ "tail_cave:62": [
+  {
+   "type": "SpikeTrap",
+   "tile": [
+    1,
+    1
+   ]
+  },
+  {
+   "type": "SpikeTrap",
+   "tile": [
+    8,
+    1
+   ]
+  },
+  {
+   "type": "SpikeTrap",
+   "tile": [
+    1,
+    6
+   ]
+  },
+  {
+   "type": "SpikeTrap",
+   "tile": [
+    8,
+    6
+   ]
+  }
+ ],
+ "tail_cave:03": [
+  {
+   "type": "FloatingItem2",
+   "tile": [
+    4,
+    4
+   ]
+  }
+ ],
+ "tail_cave:23": [
+  {
+   "type": "MiniMoldorm",
+   "tile": [
+    4,
+    2
+   ]
+  }
+ ],
+ "tail_cave:33": [
+  {
+   "type": "MiniMoldorm",
+   "tile": [
+    5,
+    3
+   ]
+  },
+  {
+   "type": "SparkClockwise",
+   "tile": [
+    4,
+    1
+   ]
+  },
+  {
+   "type": "SparkCounterClockwise",
+   "tile": [
+    7,
+    6
+   ]
+  }
+ ],
+ "tail_cave:43": [
+  {
+   "type": "StalfosEvasive",
+   "tile": [
+    4,
+    4
+   ]
+  },
+  {
+   "type": "Keese",
+   "tile": [
+    6,
+    2
+   ]
+  },
+  {
+   "type": "Keese",
+   "tile": [
+    5,
+    3
+   ]
+  }
+ ],
+ "tail_cave:53": [
+  {
+   "type": "SparkClockwise",
+   "tile": [
+    7,
+    6
+   ]
+  },
+  {
+   "type": "SparkCounterClockwise",
+   "tile": [
+    5,
+    5
+   ]
+  },
+  {
+   "type": "StalfosEvasive",
+   "tile": [
+    3,
+    2
+   ]
+  }
+ ],
+ "tail_cave:63": [
+  {
+   "type": "Warp",
+   "tile": [
+    4,
+    3
+   ]
+  },
+  {
+   "type": "RollingBones",
+   "tile": [
+    8,
+    3
+   ]
+  },
+  {
+   "type": "RollingBonesBar",
+   "tile": [
+    6,
+    3
+   ]
+  }
+ ],
+ "tail_cave:24": [
+  {
+   "type": "Keese",
+   "tile": [
+    4,
+    3
+   ]
+  },
+  {
+   "type": "Keese",
+   "tile": [
+    5,
+    3
+   ]
+  },
+  {
+   "type": "Keese",
+   "tile": [
+    4,
+    4
+   ]
+  },
+  {
+   "type": "Keese",
+   "tile": [
+    5,
+    4
+   ]
+  }
+ ],
+ "tail_cave:34": [
+  {
+   "type": "HardhatBeetle",
+   "tile": [
+    4,
+    1
+   ]
+  },
+  {
+   "type": "Gel",
+   "tile": [
+    2,
+    5
+   ]
+  },
+  {
+   "type": "Gel",
+   "tile": [
+    7,
+    5
+   ]
+  }
+ ],
+ "tail_cave:44": [
+  {
+   "type": "StalfosEvasive",
+   "tile": [
+    3,
+    4
+   ]
+  },
+  {
+   "type": "StalfosEvasive",
+   "tile": [
+    6,
+    4
+   ]
+  },
+  {
+   "type": "Keese",
+   "tile": [
+    4,
+    5
+   ]
+  },
+  {
+   "type": "Keese",
+   "tile": [
+    5,
+    5
+   ]
+  }
+ ],
+ "tail_cave:15": [
+  {
+   "type": "HidingZol",
+   "tile": [
+    2,
+    4
+   ]
+  },
+  {
+   "type": "HidingZol",
+   "tile": [
+    2,
+    3
+   ]
+  },
+  {
+   "type": "HidingZol",
+   "tile": [
+    4,
+    3
+   ]
+  },
+  {
+   "type": "HidingZol",
+   "tile": [
+    4,
+    4
+   ]
+  },
+  {
+   "type": "FireballShooter",
+   "tile": [
+    1,
+    1
+   ]
+  },
+  {
+   "type": "FireballShooter",
+   "tile": [
+    5,
+    1
+   ]
+  }
+ ],
+ "tail_cave:25": [
+  {
+   "type": "HardhatBeetle",
+   "tile": [
+    3,
+    2
+   ]
+  },
+  {
+   "type": "HardhatBeetle",
+   "tile": [
+    6,
+    2
+   ]
+  }
+ ],
+ "tail_cave:35": [
+  {
+   "type": "Warp",
+   "tile": [
+    4,
+    3
+   ]
+  }
+ ]
+}

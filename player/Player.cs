@@ -46,6 +46,8 @@ public partial class Player : CharacterBody2D
 		Inventory.Instance.GetEquipped(ItemButton.B) is Swingable;
 
 	// -- Sword Poke --
+	[Export] public PackedScene ClinkScene { get; set; }
+	private static readonly Vector2[] ClinkOffsets = [new(10, -4), new(-26, -4), new(-12, -26), new(-4, 10)];
 	private const int PokeBlockedTicks = 12; // $0C
 	private const int PokeDuration = 12;
 	private int _blockedTicks, _pokeTicks, _pokeFrames;
@@ -98,6 +100,8 @@ public partial class Player : CharacterBody2D
 	private Vector2I _bounceSpeed;
 	
 	[Signal] public delegate void BootsBumpedEventHandler(Vector2 point, bool vertical);
+	[Export] public PackedScene DustScene { get; set; }
+	private static readonly Vector2 DustOffset = new(-8, -2);
 	private static readonly Vector2 BodyCenter = new Vector2(0, 3);
 	private static readonly Vector2 BodyHalf = new Vector2(4, 5);
 	private static readonly Vector2[][] NudgePoints =
@@ -552,7 +556,8 @@ public partial class Player : CharacterBody2D
 		
 		if ((BootsCharge > 0 || IsDashing) && !InAir && (Engine.GetPhysicsFrames() & 7) == 0) {
 			PlayOneShot(_terrain == TerrainType.ShallowWater ? WadeSound : BootsSound);
-			// TODO: Dust/splash fx
+			if (_terrain != TerrainType.ShallowWater)
+				SpawnFx(DustScene, GlobalPosition + DustOffset);
 		}
 	}
 
@@ -865,8 +870,16 @@ public partial class Player : CharacterBody2D
 	
 	private void Clink(Vector2 probe) {
 		_swordAudio.PlayClink();
-		// new FxBurst or Area2D
-		// InteractiveTiles.Instance?.SpawnEffect("spark", probe - new Vector2(4, 4));
+		SpawnFx(ClinkScene, GlobalPosition + ClinkOffsets[SwordHitbox.DirectionIndex(_facing)]);
+	}
+
+	private void SpawnFx(PackedScene scene, Vector2 topLeft)
+	{
+		if (scene == null) return;
+		Node2D fx = scene.Instantiate<Node2D>();
+		GetParent().AddChild(fx);
+		GetParent().MoveChild(fx, GetIndex());
+		fx.GlobalPosition = topLeft.Round();
 	}
 
 	public void EndSwordHold()

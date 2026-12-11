@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://engine/fx/src/TimedFx.cs" id="1_timedfx"]
+[ext_resource type="Texture2D" path="res://assets/fx/death_cloud.png" id="2_sheet"]
+
+[node name="DeathCloud" type="Node2D"]
+z_index = 10
+script = ExtResource("1_timedfx")
+Sheet = ExtResource("2_sheet")
+FrameTicks = PackedInt32Array(8, 8, 8, 8)
+SheetOffset = Vector2(-8, -8)

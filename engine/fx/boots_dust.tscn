@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://vxj7bksicqma"]
+
+[ext_resource type="Script" uid="uid://bnoy3wsalker7" path="res://engine/fx/src/TimedFx.cs" id="1_timedfx"]
+[ext_resource type="Texture2D" uid="uid://cqk7hw7r5ovhd" path="res://assets/fx/boots_dust.png" id="2_sheet"]
+
+[node name="BootsDust" type="Node2D" unique_id=1903435829]
+script = ExtResource("1_timedfx")
+Sheet = ExtResource("2_sheet")

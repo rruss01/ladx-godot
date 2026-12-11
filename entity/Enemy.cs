@@ -1,0 +1,305 @@
+using Godot;
+
+// The base class every enemy inherits from.
+public abstract partial class Enemy : CharacterBody2D
+{
+
+	public enum Weapon { Sword, SwordStrong }
+
+	[Signal] public delegate void KilledEventHandler();
+
+	[ExportGroup("Stats")]
+	[Export] public int MaxHealth { get; set; } = 1;
+	[Export] public int ContactDamage { get; set; } = 1;            // half hearts
+	[Export] public Vector2I HitboxHalf { get; set; } = new(5, 5);  // HitboxPositions._00: 10x10
+
+	[ExportGroup("Sounds")]
+	[Export] public AudioStream HitSound { get; set; }    // JINGLE_ENEMY_HIT
+	[Export] public AudioStream DeathSound { get; set; }
+
+	[ExportGroup("Death")]
+	// The original's death cloud: 4 poses, 8 ticks each. Until you've made that scene,
+	// your Poof scene works as a stand-in.
+	[Export] public PackedScene DeathCloud { get; set; }
+
+	// ---- The original's shared timings (bank3.asm) ----
+	private const int HitFlashTicks = 24;    // $18: wEntitiesFlashCountdownTable after a hit
+	private const int RecoilTicks = 10;      // $0A: StartIgnoringHitsForEntity
+	private const int RecoilSpeed = 48;      // $30: SWORD_RECOIL_DEFAULT, 3 px per tick
+	private const int DeathCloudTicks = 32;  // the last $20 ticks of the $2F death countdown
+	private const int RoomEdgeMargin = 6;
+
+	// 0 right, 1 left, 2 up, 3 down: the original's direction order, so tables port directly.
+	protected static readonly Vector2I[] Directions =
+		{ Vector2I.Right, Vector2I.Left, Vector2I.Up, Vector2I.Down };
+
+	public int Health { get; protected set; }
+	public Vector2I Facing { get; protected set; } = Vector2I.Down;
+	public float Height { get; protected set; }        // px above the ground (fliers, jumpers)
+	public bool IsRecoiling => _recoilTicks > 0;
+	public bool IsDying { get; private set; }
+
+	// The 10x10 box the sword is tested against. It's centered on the sprite and lifted by
+	// Height, the same way the original uses hActiveEntityVisualPosY (Y minus Z).
+	public Rect2 Hitbox => new(
+		GlobalPosition.X - HitboxHalf.X,
+		GlobalPosition.Y - Height - HitboxHalf.Y,
+		HitboxHalf.X * 2,
+		HitboxHalf.Y * 2);
+
+	protected Player Player { get; private set; }
+	protected AnimatedSprite2D Sprite { get; private set; }
+	protected Vector2I Speed;   // Think() sets it; Move(Speed) applies it
+
+	private Vector2I _subpixel;
+	private Vector2I _recoilVelocity;
+	private int _flashTicks, _recoilTicks;
+	private int _cloudTicks = -1;   // -1 = not in the death cloud yet
+	private Vector2I _homeRoom;
+	private Rect2 _roomRect;
+	private bool _hasRoom;
+
+	protected abstract void Think();
+	protected virtual int DamageFrom(Weapon weapon) => weapon == Weapon.SwordStrong ? 2 : 1;
+
+	protected virtual void OnTouchPlayer() => Player.Hurt(ContactDamage, GlobalPosition);
+
+	protected virtual void DropLoot() => InteractiveTiles.Instance?.RequestSpawn("hr", GlobalPosition);
+
+	// ---- The shared machinery ----
+
+	public override void _Ready()
+	{
+		AddToGroup("enemy");
+		Health = MaxHealth;
+		Sprite = GetNodeOrNull<AnimatedSprite2D>("Sprite");
+		Player = GetTree().GetFirstNodeInGroup("player") as Player;
+		GlobalPosition = GlobalPosition.Round();
+
+		ScreenScroller scroller = MapManager.Instance?.Scroller;
+		if (scroller != null)
+		{
+			Vector2 size = new(scroller.RoomSize.X, scroller.RoomSize.Y);
+			_homeRoom = new Vector2I(
+				Mathf.FloorToInt(GlobalPosition.X / size.X),
+				Mathf.FloorToInt(GlobalPosition.Y / size.Y));
+			_roomRect = new Rect2(new Vector2(_homeRoom.X * size.X, _homeRoom.Y * size.Y), size);
+			_hasRoom = true;
+		}
+
+		// Enemies stop at walls but never push Link (or get pushed by him). In the original
+		// they overlap freely, and an overlap means damage, not a physics collision.
+		// Layer 0 = nothing collides INTO us; the exception = we don't collide into Link.
+		CollisionLayer = 0;
+		if (Player != null)
+			AddCollisionExceptionWith(Player);
+	}
+
+	// "sealed" stops subclasses overriding this. They write Think() instead, so the order
+	// below (recoil, then hit checks, then behavior) is the same for every enemy.
+	public sealed override void _PhysicsProcess(double delta)
+	{
+		if (Player == null || !IsInstanceValid(Player) || !InCurrentRoom())
+			return;
+
+		if (_cloudTicks >= 0)
+		{
+			UpdateDeathCloud();
+			return;
+		}
+
+		if (_recoilTicks > 0)
+			ApplyRecoil();
+
+		if (IsDying)
+		{
+			// The original keeps sliding back while dying, then turns into the cloud.
+			if (_recoilTicks == 0)
+				StartDeathCloud();
+		}
+		else
+		{
+			CheckSwordHit();
+			if (!IsDying)
+				CheckTouchPlayer();
+			if (!IsDying)
+				Think();
+		}
+
+		UpdateFlash();
+	}
+
+	// Called by the sword check now, and later by arrows, bombs, the boomerang...
+	// "source" is where the hit came from; the enemy is knocked away from it.
+	public virtual void TakeDamage(int amount, Vector2 source)
+	{
+		if (IsDying || amount <= 0)
+			return;
+
+		Health -= amount;
+		Sfx.Play(HitSound);
+		_flashTicks = HitFlashTicks;
+		StartRecoil(source);
+
+		if (Health <= 0)
+			Die();
+	}
+
+	protected virtual void Die()
+	{
+		IsDying = true;
+		Sfx.Play(DeathSound);
+		EmitSignal(SignalName.Killed);
+	}
+
+	// Moves by a speed in 1/16 px, one axis at a time (like Player.UpdateMovement).
+	// Returns true if a wall stopped it, which is how walkers know to turn.
+	protected bool Move(Vector2I speed)
+	{
+		_subpixel += speed;
+		// >> 4 divides by 16 rounding DOWN, even for negative numbers, and & 15 keeps the
+		// leftover 0..15. Together they split 1/16-px units into whole px + remainder.
+		Vector2I whole = new(_subpixel.X >> 4, _subpixel.Y >> 4);
+		_subpixel = new(_subpixel.X & 15, _subpixel.Y & 15);
+
+		bool hitWall = false;
+		if (whole.X != 0) hitWall |= Step(new Vector2(whole.X, 0));
+		if (whole.Y != 0) hitWall |= Step(new Vector2(0, whole.Y));
+		return hitWall;
+	}
+
+	private bool Step(Vector2 motion)
+	{
+		Vector2 target = GlobalPosition + motion;
+		Vector2 allowed = ClampToRoom(target);
+		bool hitEdge = allowed != target;
+
+		motion = allowed - GlobalPosition;
+		bool hitWall = motion != Vector2.Zero && MoveAndCollide(motion) != null;
+		return hitEdge || hitWall;
+	}
+
+	private Vector2 ClampToRoom(Vector2 p)
+	{
+		if (!_hasRoom)
+			return p;
+
+		return new Vector2(
+			Mathf.Clamp(p.X, _roomRect.Position.X + RoomEdgeMargin, _roomRect.End.X - RoomEdgeMargin),
+			Mathf.Clamp(p.Y, _roomRect.Position.Y + RoomEdgeMargin, _roomRect.End.Y - RoomEdgeMargin));
+	}
+
+	// Knock this enemy away from a point. Subclasses can call it with their own speed
+	// (the Genie's jar uses $20, for example).
+	protected void StartRecoil(Vector2 from, int speed = RecoilSpeed)
+	{
+		// The original builds this vector with GetVectorTowardsLink; a normalized vector is
+		// close enough to start with. Compare against an emulator if a diagonal hit looks off.
+		Vector2 away = (GlobalPosition - from).Normalized() * speed;
+		_recoilVelocity = new Vector2I(Mathf.RoundToInt(away.X), Mathf.RoundToInt(away.Y));
+		_recoilTicks = RecoilTicks;
+	}
+
+	// GetEntityDirectionToLink: whichever axis Link is farther along wins; a tie is vertical.
+	protected Vector2I DirectionToPlayer()
+	{
+		Vector2 d = Player.GlobalPosition - GlobalPosition;
+		if (Mathf.Abs(d.Y) >= Mathf.Abs(d.X))
+			return d.Y < 0 ? Vector2I.Up : Vector2I.Down;
+		return d.X < 0 ? Vector2I.Left : Vector2I.Right;
+	}
+
+	// GetRandomByte & mask: a random number from 0 to mask (mask is 1, 3, 7, 15, 31, ...).
+	protected static int Random(int mask) => (int)(GD.Randi() & (uint)mask);
+
+	private void ApplyRecoil()
+	{
+		_recoilTicks--;
+		Move(_recoilVelocity);
+	}
+
+	private void CheckSwordHit()
+	{
+		// While flashing from the last hit, the original ignores the sword. A swing lasts 14
+		// ticks and the flash 24, so this is also what stops one swing hitting twice.
+		if (_flashTicks > 0 || _recoilTicks > 0)
+			return;
+		if (!Player.TryGetSwordHitbox(out Rect2 sword) || !sword.Intersects(Hitbox))
+			return;
+
+		// Any sword contact cancels a charge (wSwordCharge = 0).
+		Player.Charge = 0;
+		Player.Charged = false;
+
+		// ApplySwordDamagesToEnemy: spin, dash or a Piece of Power count as a stronger sword.
+		// (The original's attack tunic does too; add your tunic check here.)
+		bool strong = Player.IsSpinning || Player.IsDashing
+			|| Inventory.Instance.ActivePowerUp == PowerUp.PieceOfPower;
+		TakeDamage(DamageFrom(strong ? Weapon.SwordStrong : Weapon.Sword), Player.GlobalPosition);
+	}
+
+	private void CheckTouchPlayer()
+	{
+		// The original only checks every other tick, and alternates entities so they don't
+		// all check on the same tick. XOR with our instance id gives the same spread.
+		if (((Engine.GetPhysicsFrames() ^ GetInstanceId()) & 1) != 0)
+			return;
+		if (Player.InAir || ContactDamage <= 0)
+			return;
+
+		// CheckLinkCollisionWithEnemy: Link's hurtbox is 8x8 around his center.
+		Vector2 d = (Player.GlobalPosition - new Vector2(GlobalPosition.X, GlobalPosition.Y - Height)).Abs();
+		if (d.X < 4 + HitboxHalf.X && d.Y < 4 + HitboxHalf.Y)
+			OnTouchPlayer();
+	}
+
+	private void UpdateFlash()
+	{
+		if (_flashTicks > 0)
+			_flashTicks--;
+		if (Sprite == null)
+			return;
+
+		// Stand-in look: the original swaps to a hurt palette. When you give enemies the
+		// palette shader that Link uses, change this to swap palettes instead.
+		bool hurt = _flashTicks > 0 && (_flashTicks & 4) != 0;
+		Sprite.SelfModulate = hurt ? new Color(1f, 0.35f, 0.35f) : Colors.White;
+	}
+
+	private void StartDeathCloud()
+	{
+		_cloudTicks = DeathCloudTicks;
+		if (Sprite != null)
+			Sprite.Visible = false;
+
+		if (DeathCloud != null)
+		{
+			// Like poof.tscn, the cloud scene's origin is its top-left corner (its sprite sits
+			// at +8, +8), so place it 8 px up and left of our center.
+			Node2D cloud = DeathCloud.Instantiate<Node2D>();
+			cloud.ZIndex = 10;   // above Link and the objects layer, like SpawnEffect does
+			GetParent().AddChild(cloud);
+			cloud.GlobalPosition = GlobalPosition - new Vector2(8, 8);
+		}
+	}
+
+	private void UpdateDeathCloud()
+	{
+		_cloudTicks--;
+		if (_cloudTicks > 0)
+			return;
+
+		DropLoot();
+		QueueFree();
+	}
+
+	// Enemies in other rooms wait. The original only runs the current room's entities.
+	private bool InCurrentRoom()
+	{
+		ScreenScroller s = MapManager.Instance?.Scroller;
+		if (s == null || !_hasRoom)
+			return true;
+
+		return _homeRoom == s.CurrentRoom;
+	}
+}
