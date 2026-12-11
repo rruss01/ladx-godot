@@ -98,8 +98,8 @@ public partial class Player : CharacterBody2D
 	private Vector2I _bounceSpeed;
 	
 	[Signal] public delegate void BootsBumpedEventHandler(Vector2 point, bool vertical);
-	private static readonly Vector2 BodyCenter = new Vector2(0, 5);
-	private static readonly Vector2 BodyHalf = new Vector2(4.5f, 2.5f);
+	private static readonly Vector2 BodyCenter = new Vector2(0, 3);
+	private static readonly Vector2 BodyHalf = new Vector2(4, 5);
 	
 	// --- Items ---
 	private int _itemPoseTicks;
@@ -157,6 +157,12 @@ public partial class Player : CharacterBody2D
 	public bool IsLedgeHopping => _ledgeHop && InAir;
 	public bool IsInHazard => _hazard != Hazard.None;
 
+	private const int LedgePushTicks = 12;
+	private const int LedgeHopVelocity = 28;
+	private const int LedgeHopSpeed = 16;
+	private int _ledgePushTicks;
+	private Vector2I _hopVelocity;
+
 	// pits
 	private const int PitMaxSlipping = 24;
 	private int _pitTicks;
@@ -173,7 +179,6 @@ public partial class Player : CharacterBody2D
 	[Export] public AudioStream FallSound { get; set; } 
 	[Export] public AudioStream DrownSound { get; set; }
 	[Export] public AudioStream LedgeHopSound { get; set; }
-	[Export] public AudioStream GotItemFanfare { get; set; }
 
 	// dpad struct to handle movement
 	private readonly record struct DPad(bool Right, bool Left, bool Up, bool Down)
@@ -191,6 +196,7 @@ public partial class Player : CharacterBody2D
 	public override void _Ready()
 	{
 		AddToGroup("player");
+		ProcessPhysicsPriority = -1;
 		_sprite = GetNode<AnimatedSprite2D>("Sprite");
 		GlobalPosition = GlobalPosition.Round();
 		_sword = GetNode<SwordSprite>("Sword");
@@ -328,6 +334,9 @@ public partial class Player : CharacterBody2D
 			Vector2 probe = SwordHitbox.TileProbePoint(_facing, GlobalPosition + SpriteTopLeftOffset);
 			slashed = InteractiveTiles.Instance?.TryInteract(probe, Interaction.Slash) == true;
 		}
+
+		if (TryDirectionalLedge(dpad)) 
+			return;
 
 		if (!slashed && IsDashing && blocked && HitWallHeadOn())
 			StartBounce();
@@ -482,17 +491,86 @@ public partial class Player : CharacterBody2D
 		}
 	}
 
+	private (Vector2 a, Vector2 b) LeadingPoints()
+	{
+		Vector2 f = new(_facing.X, _facing.Y);
+		Vector2 c = GlobalPosition + BodyCenter;
+		Vector2 lead = c + new Vector2(f.X * (BodyHalf.X + 0.5f), f.Y * (BodyHalf.Y + 0.5f));
+		Vector2 spread = new(Mathf.Abs(f.Y) * (BodyHalf.X - 1.5f), 
+							 Mathf.Abs(f.X) * (BodyHalf.Y - 1.5f));
+		return (lead + spread, lead - spread);
+	}
+
 	private bool HitWallHeadOn()
 	{
-		Vector2 f = new Vector2(_facing.X, _facing.Y);
-		Vector2 c = GlobalPosition + BodyCenter;
+		var (a, b) = LeadingPoints();
+		return IsSolidAt(a) && IsSolidAt(b);
+	}
 
-		Vector2 lead = c + new Vector2(f.X * (BodyHalf.X + 1), f.Y * (BodyHalf.Y + 1));
-		// slide along the leading edge, staying 1px inside each corner
-		Vector2 spread = new Vector2(Mathf.Abs(f.Y) * (BodyHalf.X - 1),
-									 Mathf.Abs(f.X) * (BodyHalf.Y - 1));
+	private bool TryDirectionalLedge(DPad dpad)
+	{
+		if (InAir || IsSpinning || TerrainMap.Instance == null || !LedgeAhead())
+		{
+			_ledgePushTicks = 0;
+			return false;
+		}
 
-		return IsSolidAt(lead + spread) && IsSolidAt(lead - spread);
+		// Dashing hops at once. Walking has to push for 12 ticks.
+		if (!IsDashing)
+		{
+			bool holding = _facing.X != 0 ? dpad.X == _facing.X : dpad.Y == _facing.Y;
+			if (!holding) { _ledgePushTicks = 0; return false; }
+			if (++_ledgePushTicks < LedgePushTicks) return false;
+		}
+
+		StartDirectionalHop();
+		return true;
+	}
+
+	private void StartDirectionalHop()
+	{
+		ResetBoots();
+		_ledgePushTicks = 0;
+		_pushTicks = 0;
+		_ledgeHop = true;
+		_hopVelocity = _facing * LedgeHopSpeed;
+		StartAir(LedgeHopVelocity);
+		PlayOneShot(LedgeHopSound);
+	}
+
+	private void UpdateLedgeHop()
+	{
+		if (_hopVelocity == Vector2I.Zero) return;   // the downward drop falls in place
+
+		_subpixel += _hopVelocity;
+		Vector2I whole = new(_subpixel.X >> 4, _subpixel.Y >> 4);
+		_subpixel = new(_subpixel.X & 15, _subpixel.Y & 15);
+		GlobalPosition += whole;
+		ShowJumpPose();
+	}
+
+	private void FinishLedgeHop()
+	{
+		_ledgeHop = false;
+		if (_hopVelocity != Vector2I.Zero)
+		{
+			// The original trusts the room layout to give Link somewhere to land. This is a
+			// safety net for a bad mask: walk him forward until he's clear, and tell you.
+			Vector2 step = new(_hopVelocity.X >> 4, _hopVelocity.Y >> 4);
+			int nudged = 0;
+			while (!BodyFreeAt(GlobalPosition) && nudged < 16) { GlobalPosition += step; nudged++; }
+			if (nudged > 0)
+				GD.PushWarning($"Ledge hop landed in a wall at {GlobalPosition}; nudged {nudged} px.");
+		}
+		_hopVelocity = Vector2I.Zero;
+	}
+
+	// Either leading point on a ledge that hops the way Link faces.
+	private bool LedgeAhead()
+	{
+		var (a, b) = LeadingPoints();
+		return TerrainMap.HopDirection(TerrainMap.Instance.At(a)) == _facing
+			|| TerrainMap.HopDirection(TerrainMap.Instance.At(b)) == _facing;
 	}
 
 	private void StartBounce()
@@ -622,7 +700,7 @@ public partial class Player : CharacterBody2D
 		UpdateAir();
 		UpdateTerrain();
 		if (UpdateHazards()) return;
-		if (IsLedgeHopping) return;
+		if (IsLedgeHopping) { UpdateLedgeHop(); return; }
 		if (IsGettingItem) { UpdateGetItem(); return; }
 		if (_spinCounter > 0) { UpdateSpin(); return; }
 		if (_swingFrame >= 0) { UpdateSwing(); return; }

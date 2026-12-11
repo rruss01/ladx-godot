@@ -2,7 +2,8 @@ using System.Collections.Generic;
 using System.Text.Json;
 using Godot;
 
-public enum TerrainType { Floor, TallGrass, ShallowWater, DeepWater, Pit, Ledge, TallGrassYellow }
+public enum TerrainType { Floor, TallGrass, ShallowWater, DeepWater, Pit, Ledge, TallGrassYellow,
+	LedgeRight, LedgeLeft, LedgeUp, LedgeDown }
 
 public partial class TerrainMap : Node
 {
@@ -14,6 +15,15 @@ public partial class TerrainMap : Node
 
 	private readonly Dictionary<int, TerrainType> _table = new();
 	private TileIdGrid _grid;
+
+	public static Vector2I HopDirection(TerrainType t) => t switch
+	{
+		TerrainType.LedgeRight => Vector2I.Right,
+		TerrainType.LedgeLeft  => Vector2I.Left,
+		TerrainType.LedgeUp    => Vector2I.Up,
+		TerrainType.LedgeDown  => Vector2I.Down,
+		_ => Vector2I.Zero,
+	};
 
 	public override void _EnterTree() => Instance = this;
 

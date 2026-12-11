@@ -17,6 +17,7 @@
 [ext_resource type="Texture2D" uid="uid://n3wcx4fjr7ax" path="res://assets/fx/terrain/shallow_ripple_0.png" id="7_knn7v"]
 [ext_resource type="Script" uid="uid://bwkt506kx88bi" path="res://items/SwordAudio.cs" id="7_yllr7"]
 [ext_resource type="AudioStream" uid="uid://bt4274cidynqw" path="res://audio/sfx/player/items/sword/sword_slash1.wav" id="8_kb6p2"]
+[ext_resource type="AudioStream" uid="uid://b6hqa5sxjwucy" path="res://audio/sfx/player/player_jump.wav" id="9_1s1yo"]
 [ext_resource type="AudioStream" uid="uid://cex27crbsbxt0" path="res://audio/sfx/player/player_fall.wav" id="9_7pqkx"]
 [ext_resource type="Texture2D" uid="uid://f3klpmjhoeou" path="res://assets/fx/terrain/tgb-0.png" id="9_b8hi5"]
 [ext_resource type="AudioStream" uid="uid://d2du6dvsg35ve" path="res://audio/sfx/player/player_wade1.wav" id="9_uw77l"]
@@ -27,6 +28,7 @@
 [ext_resource type="AudioStream" uid="uid://iko4jxvh0lfb" path="res://audio/sfx/player/player_wade2.wav" id="10_uw77l"]
 [ext_resource type="AudioStream" uid="uid://baxp36rpe8vwq" path="res://audio/sfx/player/player_throw.wav" id="11_rptt4"]
 [ext_resource type="AudioStream" uid="uid://ictk4oigbahq" path="res://audio/sfx/player/items/sword/sword_slash4.wav" id="11_tqiix"]
+[ext_resource type="AudioStream" uid="uid://xr8c0edjws5t" path="res://audio/sfx/player/events/chest_open.wav" id="12_2uvqg"]
 [ext_resource type="AudioStream" uid="uid://p3bk8sy24irh" path="res://audio/sfx/player/items/sword/sword_charge.wav" id="12_e7oew"]
 [ext_resource type="AudioStream" uid="uid://b4830qxdie0ul" path="res://audio/sfx/player/items/sword/sword_spin.wav" id="13_c35mf"]
 [ext_resource type="AudioStream" uid="uid://dh0ltk7prq6ub" path="res://audio/sfx/player/items/sword/sword_tap.wav" id="15_wodsf"]
@@ -1169,20 +1171,22 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vgjww"]
-size = Vector2(9, 5)
+size = Vector2(8, 10)
 
 [node name="Player" type="CharacterBody2D" unique_id=1190535338]
 disable_mode = 2
 script = ExtResource("1_onrkg")
 PaletteShader = ExtResource("2_uw77l")
-LandSound = ExtResource("2_kb6p2")
-BootsSound = ExtResource("2_kb6p2")
-BootsBumpSound = ExtResource("3_32hag")
-GotItemSound = ExtResource("4_e7oew")
 ItemIconMaterial = ExtResource("6_rptt4")
 GrassFrames = Array[Texture2D]([ExtResource("5_s7qer"), ExtResource("6_g4c7l")])
 BrownGrassFrames = Array[Texture2D]([ExtResource("9_b8hi5"), ExtResource("10_2uvqg")])
 RippleFrame = ExtResource("7_knn7v")
+JumpSound = ExtResource("9_1s1yo")
+LandSound = ExtResource("2_kb6p2")
+BootsSound = ExtResource("2_kb6p2")
+BootsBumpSound = ExtResource("3_32hag")
+GotItemSound = ExtResource("4_e7oew")
+ChestSound = ExtResource("12_2uvqg")
 WadeSound = ExtResource("9_uw77l")
 FallSound = ExtResource("9_7pqkx")
 DrownSound = ExtResource("10_uw77l")
@@ -1207,12 +1211,11 @@ script = ExtResource("4_yw30f")
 
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1967307610]
 sprite_frames = SubResource("SpriteFrames_i3pqv")
-animation = &"dive"
+animation = &"shieldwalk-down"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=480050085]
 physics_interpolation_mode = 1
-visible = false
-position = Vector2(0, 5)
+position = Vector2(0, 3)
 shape = SubResource("RectangleShape2D_vgjww")
 
 [node name="SwordAudio" type="Node" parent="." unique_id=757369722]

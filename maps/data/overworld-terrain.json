@@ -20,6 +20,8 @@
 	"131": "Ledge",
 	"155": "Ledge",
 	"181": "Pit",
+	"209": "LedgeRight",
+	"210": "LedgeLeft",
 	"213": "Pit",
 	"259": "TallGrassYellow",
 	"271": "DeepWater",
