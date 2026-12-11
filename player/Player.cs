@@ -100,6 +100,13 @@ public partial class Player : CharacterBody2D
 	[Signal] public delegate void BootsBumpedEventHandler(Vector2 point, bool vertical);
 	private static readonly Vector2 BodyCenter = new Vector2(0, 3);
 	private static readonly Vector2 BodyHalf = new Vector2(4, 5);
+	private static readonly Vector2[][] NudgePoints =
+	[
+		[new(4.5f, 1.5f),   new(4.5f, 4.5f)],
+		[new(-4.5f, 1.5f),  new(-4.5f, 4.5f)],
+		[new(-1.5f, -2.5f), new(1.5f, -2.5f)],
+		[new(-1.5f, 8.5f),  new(1.5f, 8.5f)],
+	];
 	
 	// --- Items ---
 	private int _itemPoseTicks;
@@ -137,10 +144,18 @@ public partial class Player : CharacterBody2D
 	[Export] public Texture2D RippleFrame { get; set; }
 	[Export] public bool DebugTerrain { get; set; }
 	private static readonly Vector2 TerrainProbe = new(0, 4);
-	private static readonly Vector2[] LedgeProbes = [new(-4, 8), new(4, 8)];
+	private static readonly Vector2[] LedgeProbes = [new(-3.5f, 8.5f), new(3.5f, 8.5f)];
 	private static readonly Vector2 GrassOverlayPos = new(-9, 0);
 	private static readonly Vector2 RippleOverlayPos = new(-8, 4);
 	private const float ShallowWaterSink = 2f;
+
+	// --- Shadow ---
+	[ExportGroup("Shadow")]
+	[Export] public Texture2D ShadowTexture { get; set; }
+	[Export] public Color ShadowColor { get; set; } = new Color(0.06f, 0.06f, 0.1f);
+	private static readonly Vector2 ShadowCenter = new(0, 6.5f);
+	private static readonly string[] ShadowRows = [".######.", "########", ".######."];
+	private Node2D _shadow;
 	public float Sink => _terrain == TerrainType.ShallowWater ? ShallowWaterSink : 0f;
 	private TerrainType _terrain = TerrainType.Floor;
 	private bool _terrainSlowed;
@@ -166,6 +181,15 @@ public partial class Player : CharacterBody2D
 	// pits
 	private const int PitMaxSlipping = 24;
 	private int _pitTicks;
+
+	// --- Taking damage ---
+	private const int InvincibleTicks = 80;
+	private const int KnockbackTicks = 16;
+	private const int KnockbackSpeed = 20;
+	[Export] public AudioStream HurtSound { get; set; }
+	private int _invincibleTicks, _knockbackTicks;
+	private Vector2I _knockback;
+	public bool IsInvincible => _invincibleTicks > 0;
 
 	// SFX
 	[ExportGroup("SFX")]
@@ -207,6 +231,10 @@ public partial class Player : CharacterBody2D
 		_wandBase = _wand.Offset;
 		_grassFx = MakeOverlay(GrassOverlayPos);
 		_rippleFx = MakeOverlay(RippleOverlayPos);
+		_shadow = new Node2D { Position = ShadowCenter, Visible = false };
+		AddChild(_shadow);
+		MoveChild(_shadow, 0);
+		_shadow.Draw += DrawShadow;
 		SetupPalette();
 		if (Inventory.Instance != null)
 		{
@@ -240,6 +268,22 @@ public partial class Player : CharacterBody2D
 	}
 
 	public void StartHurtFlash(int ticks) => _flashTicks = ticks;
+
+	public bool Hurt(int halfHearts, Vector2 source)
+	{
+		if (_invincibleTicks > 0 || IsGettingItem || IsInHazard) return false;
+
+		Inventory.Instance.TakeDamage(halfHearts);
+		PlayOneShot(HurtSound);
+		_invincibleTicks = InvincibleTicks;
+		StartHurtFlash(InvincibleTicks);
+		ResetBoots();
+
+		Vector2 away = (GlobalPosition - source).Normalized() * KnockbackSpeed;
+		_knockback = new Vector2I(Mathf.RoundToInt(away.X), Mathf.RoundToInt(away.Y));
+		_knockbackTicks = KnockbackTicks;
+		return true;
+	}
 
 	private void RefreshPalette()
 	{
@@ -288,7 +332,12 @@ public partial class Player : CharacterBody2D
 
 		// Speed in 1/16 px for this tick (opposing keys cancel everything)
 		Vector2I speed = Vector2I.Zero;
-		if (IsBouncing)
+		if (_knockbackTicks > 0)
+		{
+			_knockbackTicks--;
+			speed = _knockback;
+		}
+		else if (IsBouncing)
 		{
 			speed = _bounceSpeed;
 		}
@@ -305,7 +354,7 @@ public partial class Player : CharacterBody2D
 			if (InAir)
 				speed = Vector2I.Zero;
 			else 
-				_ledgeHop = false;
+				FinishLedgeHop();
 		}
 		
 		if ((_terrainSlowed || IsShielding) && (Engine.GetPhysicsFrames() & 3) == 0)
@@ -402,18 +451,15 @@ public partial class Player : CharacterBody2D
 	}
 	
 	private void TryCornerNudge(Vector2 motion) {
-		Vector2 f = new Vector2(Mathf.Sign(motion.X), Mathf.Sign(motion.Y)); // direction we tried
-		Vector2 c = GlobalPosition + BodyCenter;
-	
-		Vector2 lead   = c + new Vector2(f.X * (BodyHalf.X + 1), f.Y * (BodyHalf.Y + 1));
-		Vector2 spread = new Vector2(Mathf.Abs(f.Y) * (BodyHalf.X), Mathf.Abs(f.X) * (BodyHalf.Y));
-	
-		bool high = IsSolidAt(lead + spread);  // right corner (vertical move) / lower corner (horizontal)
-		bool low  = IsSolidAt(lead - spread);
-		if (high == low) return;
-	
-		// Move toward the free corner: along +spread if the "low" corner is the solid one.
-		MoveAndCollide((low ? spread : -spread).Sign());
+		Vector2I dir = new(Mathf.Sign(motion.X), Mathf.Sign(motion.Y));
+		Vector2[] p = NudgePoints[SwordHitbox.DirectionIndex(dir)];
+
+		bool first = IsSolidAt(GlobalPosition + p[0]);
+		bool second = IsSolidAt(GlobalPosition + p[1]);
+		if (first == second) return;
+
+		Vector2 toward = first ? p[1] - p[0] : p[0] - p[1];
+		MoveAndCollide(toward.Sign());
 	}
 
 	// Facing only changes when exactly one direction is held (otherwise it's kept)
@@ -446,7 +492,7 @@ public partial class Player : CharacterBody2D
 		return true;
 	}
 	
-	private bool IsSolidAt(Vector2 point) {
+	public bool IsSolidAt(Vector2 point) {
 		var query = new PhysicsPointQueryParameters2D {
 			Position = point,
 			CollisionMask = CollisionMask,
@@ -624,8 +670,24 @@ public partial class Player : CharacterBody2D
 		ApplySpriteOffset();
 	}
 
+	private void DrawShadow()
+	{
+		if (ShadowTexture != null)
+		{
+			_shadow.DrawTexture(ShadowTexture, -ShadowTexture.GetSize() / 2);
+			return;
+		}
+
+		float top = -ShadowRows.Length / 2f;
+		for (int y = 0; y < ShadowRows.Length; y++)
+			for (int x = 0; x < ShadowRows[y].Length; x++)
+				if (ShadowRows[y][x] == '#')
+					_shadow.DrawRect(new Rect2(x - ShadowRows[y].Length / 2f, top + y, 1, 1), ShadowColor);
+	}
+
 	private void ApplySpriteOffset()
 	{
+		_shadow.Visible = InAir;
 		Vector2 lift = new Vector2(0, -Mathf.Round(_z / 16f));
 		Vector2 sink = new(0, Sink);
 		_sprite.Offset = _spriteBase + lift + sink;
@@ -696,6 +758,7 @@ public partial class Player : CharacterBody2D
 		_canMove = true;
 		UpdateButtonEdges();
 		UpdatePaletteFlash();
+		if (_invincibleTicks > 0) _invincibleTicks--;
 		UpdateBoots();
 		UpdateAir();
 		UpdateTerrain();
@@ -1109,6 +1172,7 @@ public partial class Player : CharacterBody2D
 	private void StartLedgeHop()
 	{
 		_ledgeHop = true;
+		_hopVelocity = Vector2I.Zero;
 		ResetBoots();
 
 		Vector2 start = new(Mathf.Floor(GlobalPosition.X / 16f) * 16 + 8, GlobalPosition.Y);

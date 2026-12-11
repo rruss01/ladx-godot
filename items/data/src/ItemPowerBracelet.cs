@@ -1,14 +1,3 @@
-// ---- Power bracelet ----
-// How it works in the original (label_1F69 in bank0.asm, EntityLiftedHandler in bank3.asm):
-//
-//   1. HOLD the bracelet's button. Player stops and holds his arms out; he can't walk or turn.
-//   2. Face the object and PULL: hold the d-pad AWAY from it for 8 ticks.
-//   3. The object slides into the player's hands and up over his head (the player is frozen for about
-//      17 ticks, or 9 with bracelet 2). The tile it sat on turns into its "lift" result.
-//   4. The player walks around carrying it. Items can't be used.
-//   5. Press the bracelet's button again to throw it where you are facing.
-//
-// Returns true when the player is busy and normal movement should be skipped this tick.
 // bracelet1: Power 0, LiftStageTicks 8
 // bracelet2: Power 1, LiftStageTicks 4
 
@@ -34,14 +23,12 @@ public partial class ItemPowerBracelet : ItemData
 
 	// The one spot in front of the player that is checked for something to lift, from the original's
 	// SwordAreaXForDirection / SwordAreaYForDirection. Offsets are from the CENTER of the player's sprite.
-	// Right is 5 where the original says 4, because our collision box is half a pixel wider
-	// and would otherwise stop him just short of the tile.
 	private static readonly Vector2[] LiftProbe =
 	[
-		new Vector2(5, 2),   // right
-		new Vector2(-5, 2),  // left
-		new Vector2(0, -3),  // up
-		new Vector2(0, 8),   // down
+		new Vector2(4.5f, 2.5f),   // right
+		new Vector2(-4.5f, 2.5f),  // left
+		new Vector2(0.5f, -2.5f),  // up
+		new Vector2(0.5f, 8.5f),   // down
 	];
 	
 	public static Vector2 ProbePoint(Vector2 playerPos, Vector2I facing) => 
@@ -57,7 +44,16 @@ public partial class ItemPowerBracelet : ItemData
 	
 	public override void OnHeld(Player player, ItemButton button)
 	{
-		if (player.InAir || player.SwordOut || player.IsCarrying)
+		if (player.InAir || player.SwordOut || player.IsCarrying || player.IsDashing)
+		{
+			player.ResetPull();
+			return;
+		}
+
+		Vector2 probe = ProbePoint(player.GlobalPosition, player.Facing);
+		Bomb bomb = FindLiftableBomb(player, probe);
+
+		if (bomb == null && !player.IsSolidAt(probe))
 		{
 			player.ResetPull();
 			return;
@@ -65,23 +61,23 @@ public partial class ItemPowerBracelet : ItemData
 
 		player.LockMovement();
 
-		Vector2 probe = ProbePoint(player.GlobalPosition, player.Facing);
-		Bomb bomb = FindLiftableBomb(player, probe);
-		bool liftable = InteractiveTiles.Instance != null
-			&& InteractiveTiles.Instance.CanInteract(probe, Interaction.Lift, Power);
-		bool pulling = Input.IsActionPressed(PullAction(player.Facing, player));
-
-		// Only a pull on something liftable counts. Pulling on air or a wall starts over.
-		if (!liftable || !pulling)
+		if (!Input.IsActionPressed(PullAction(player.Facing, player)))
 		{
 			player.ResetPull();
 			player.ShowPose("grab", 0, "idle");
 			return;
 		}
 
-		player.ShowPose("grab", 1, "idle"); // the leaning-back frame
+		player.ShowPose("grab", 1, "idle");
 
-		if (player.AdvancePull() < PullTicks)
+		if (player.PullProgress < PullTicks)
+			player.AdvancePull();
+		if (player.PullProgress < PullTicks)
+			return;
+
+		bool liftable = bomb != null || (InteractiveTiles.Instance != null
+			&& InteractiveTiles.Instance.CanInteract(probe, Interaction.Lift, Power));
+		if (!liftable)
 			return;
 
 		int dir = SwordHitbox.DirectionIndex(player.Facing);

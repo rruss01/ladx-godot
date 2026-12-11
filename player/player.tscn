@@ -18,6 +18,7 @@
 [ext_resource type="Script" uid="uid://bwkt506kx88bi" path="res://items/SwordAudio.cs" id="7_yllr7"]
 [ext_resource type="AudioStream" uid="uid://bt4274cidynqw" path="res://audio/sfx/player/items/sword/sword_slash1.wav" id="8_kb6p2"]
 [ext_resource type="AudioStream" uid="uid://b6hqa5sxjwucy" path="res://audio/sfx/player/player_jump.wav" id="9_1s1yo"]
+[ext_resource type="AudioStream" uid="uid://pidndi05t5lh" path="res://audio/sfx/player/player_hurt.wav" id="9_5ejfk"]
 [ext_resource type="AudioStream" uid="uid://cex27crbsbxt0" path="res://audio/sfx/player/player_fall.wav" id="9_7pqkx"]
 [ext_resource type="Texture2D" uid="uid://f3klpmjhoeou" path="res://assets/fx/terrain/tgb-0.png" id="9_b8hi5"]
 [ext_resource type="AudioStream" uid="uid://d2du6dvsg35ve" path="res://audio/sfx/player/player_wade1.wav" id="9_uw77l"]
@@ -1181,6 +1182,7 @@ ItemIconMaterial = ExtResource("6_rptt4")
 GrassFrames = Array[Texture2D]([ExtResource("5_s7qer"), ExtResource("6_g4c7l")])
 BrownGrassFrames = Array[Texture2D]([ExtResource("9_b8hi5"), ExtResource("10_2uvqg")])
 RippleFrame = ExtResource("7_knn7v")
+HurtSound = ExtResource("9_5ejfk")
 JumpSound = ExtResource("9_1s1yo")
 LandSound = ExtResource("2_kb6p2")
 BootsSound = ExtResource("2_kb6p2")
@@ -1215,6 +1217,7 @@ animation = &"shieldwalk-down"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=480050085]
 physics_interpolation_mode = 1
+visible = false
 position = Vector2(0, 3)
 shape = SubResource("RectangleShape2D_vgjww")
 

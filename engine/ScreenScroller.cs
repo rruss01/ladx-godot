@@ -1,4 +1,3 @@
-
 using Godot;
  
 // Attach to a Camera2D that is a SIBLING of the player (not a child),
@@ -140,7 +139,7 @@ public partial class ScreenScroller : Camera2D
 			return;
 		}
  
-		Vector2I dir = CrossedDirection(Target.GlobalPosition);
+		Vector2I dir = CrossedDirection(Target.GlobalPosition.Round());
  
 		// One axis at a time; if both are crossed, horizontal goes first
 		if (dir.X != 0)
