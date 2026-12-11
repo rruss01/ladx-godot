@@ -8,26 +8,9 @@ public partial class Player
 	private const int CeremonyRaiseTicks = 32;
 	private const int CeremonyGleamTick = 6;
 
-	[Export] public Vector2 RaisedSwordOffset { get; set; } = new(4, 0);
-	[Export] public Vector2 SwordGleamOffset { get; set; } = new(-4, -8);
-
-	private ItemId _getItemId;
-	private int _ceremonyTick;
-	private bool InSwordCeremony => _ceremonyTick > 0;
-
-	private bool TryStartSwordCeremony()
-	{
-		if (_getItemId != ItemId.Sword1)
-			return false;
-
-		_ceremonyTick = 1;
-		_facing = Vector2I.Down;
-		return true;
-	}
-
 	private void UpdateSwordCeremony()
 	{
-		int t = _ceremonyTick++;
+		int t = _stateTicks;
 		int spinAt = CeremonyIntroTick + CeremonyHoldTicks;
 		int raiseAt = spinAt + CeremonySpinTicks;
 		int endAt = raiseAt + CeremonyRaiseTicks;
@@ -47,12 +30,10 @@ public partial class Player
 			if (t == spinAt)
 			{
 				_heldIcon.Visible = false;
-				StartSpin();
+				BeginSpinMotion();
 			}
 
-			if (_spinCounter > 0)
-				UpdateSpin();
-			else
+			if (_spinCounter == 0 || !StepSpin())
 				ShowFrame("idle-down", 0);
 			return;
 		}
@@ -71,10 +52,6 @@ public partial class Player
 			return;
 		}
 
-		_ceremonyTick = 0;
-		EndGetItem();
+		ChangeState(PlayerState.Normal);
 	}
-
-	private string PoseOr(string animation, string fallback) =>
-		_sprite.SpriteFrames.HasAnimation(animation) ? animation : fallback;
 }

@@ -34,7 +34,7 @@ public partial class Pickup : Area2D
 		_collected = true;
 		GameState.Instance.Set(OnceFlag);
 		Sprite2D sprite = GetNode<Sprite2D>("Sprite");
-		player.BeginGetItem(_item, sprite.Texture, sprite.Material, ItemMessages.KeysFor(_item, completesHeart));
+		player.BeginGetItem(_item, sprite.Texture, sprite.Material, rise: false, ItemMessages.KeysFor(_item, completesHeart));
 		QueueFree();
 	}
 	
