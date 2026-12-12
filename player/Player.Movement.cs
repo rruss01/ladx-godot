@@ -63,6 +63,9 @@ public partial class Player
 		if ((_terrainSlowed || IsShielding) && (Engine.GetPhysicsFrames() & 3) == 0)
 			speed = Vector2I.Zero;
 
+		if (GelSlowsThisTick())
+			speed = Vector2I.Zero;
+
 		if (_terrain == TerrainType.Pit)
 		{
 			ulong slipMask = _pitTicks >= PitMaxSlipping ? 7UL : 1UL;

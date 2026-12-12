@@ -74,6 +74,7 @@
 [ext_resource type="PackedScene" uid="uid://bpq4mpbsmqtgd" path="res://entity/spark_cw.tscn" id="69_ao5y2"]
 [ext_resource type="PackedScene" uid="uid://bdkr13x4i0kry" path="res://entity/spark_ccw.tscn" id="70_qkgmc"]
 [ext_resource type="PackedScene" uid="uid://bwcmawoaokmk4" path="res://entity/blade_trap.tscn" id="71_qkgmc"]
+[ext_resource type="PackedScene" uid="uid://iy0f0bawcdju" path="res://entity/hardhat_beetle.tscn" id="73_m83jr"]
 
 [sub_resource type="Resource" id="Resource_7530g"]
 script = ExtResource("32_vae2l")
@@ -328,6 +329,7 @@ Scroller = NodePath("../ScreenScroller")
 script = ExtResource("66_o8vf0")
 Scroller = NodePath("../ScreenScroller")
 Scenes = Dictionary[String, PackedScene]({
+"HardhatBeetle": ExtResource("73_m83jr"),
 "Keese": ExtResource("68_2hnnv"),
 "Octorok": ExtResource("67_ptdrr"),
 "SparkClockwise": ExtResource("69_ao5y2"),

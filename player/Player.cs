@@ -19,7 +19,7 @@ public partial class Player : CharacterBody2D
 	[Export] public Color ShadowColor { get; set; } = new Color(0.06f, 0.06f, 0.1f);
 
 	[ExportGroup("Sword ceremony")]
-	[Export] public Vector2 RaisedSwordOffset { get; set; } = new(-4, 0);
+	[Export] public Vector2 RaisedSwordOffset { get; set; } = new(4, 0);
 	[Export] public Vector2 SwordGleamOffset { get; set; } = new(-4, -8);
 
 	[ExportGroup("SFX")]
@@ -102,6 +102,7 @@ public partial class Player : CharacterBody2D
 
 		IsShielding = false;
 		_canMove = true;
+		UpdateGelCling();
 		UpdateButtonEdges();
 		UpdatePaletteFlash();
 		if (_invincibleTicks > 0) _invincibleTicks--;

@@ -18,6 +18,7 @@ public abstract partial class Enemy : CharacterBody2D
 	[ExportGroup("Sounds")]
 	[Export] public AudioStream HitSound { get; set; }    // JINGLE_ENEMY_HIT
 	[Export] public AudioStream DeathSound { get; set; }
+	[Export] public AudioStream FallSound { get; set; }   // JINGLE_ITEM_FALLING
 
 	[ExportGroup("Death")]
 	// The original's death cloud: 4 poses, 8 ticks each. Until you've made that scene,
@@ -30,6 +31,9 @@ public abstract partial class Enemy : CharacterBody2D
 	private const int RecoilSpeed = 48;      // $30: SWORD_RECOIL_DEFAULT, 3 px per tick
 	private const int DeathCloudTicks = 32;  // the last $20 ticks of the $2F death countdown
 	private const int RoomEdgeMargin = 6;
+	private const int FallTicks = 111;                 // $6F
+	private static readonly int[] FallSpeeds = { 0, 1, 3, 6 };
+	private static readonly float[] FallScales = { 0.5f, 0.5f, 0.75f, 1f };
 
 	// 0 right, 1 left, 2 up, 3 down: the original's direction order, so tables port directly.
 	protected static readonly Vector2I[] Directions =
@@ -85,6 +89,11 @@ public abstract partial class Enemy : CharacterBody2D
 	}
 	
 	protected bool IgnoresSword { get; set; }
+	protected bool Intangible { get; set; }
+	protected int FlashTicks => _flashTicks;
+	public bool IsFalling => _fallTicks > 0;
+	private int _fallTicks;
+	private Vector2 _fallTarget;
 	
 	protected virtual void OnShieldBash() => StartRecoil(Player.GlobalPosition);
 	protected virtual void OnHarmlessHit(Vector2 source) => StartRecoil(source);
@@ -132,8 +141,21 @@ public abstract partial class Enemy : CharacterBody2D
 			return;
 		}
 
+		if (_fallTicks > 0)
+		{
+			UpdateFalling();
+			return;
+		}
+
 		if (_recoilTicks > 0)
+		{
 			ApplyRecoil();
+			if (!IsDying && Z == 0 && IsPitAt(GlobalPosition))
+			{
+				StartFalling();
+				return;
+			}
+		}
 
 		if (IsDying)
 		{
@@ -143,9 +165,12 @@ public abstract partial class Enemy : CharacterBody2D
 		}
 		else
 		{
-			CheckSwordHit();
-			if (!IsDying)
-				CheckTouchPlayer();
+			if (!Intangible)
+			{
+				CheckSwordHit();
+				if (!IsDying)
+					CheckTouchPlayer();
+			}
 			if (!IsDying)
 				Think();
 		}
@@ -204,6 +229,9 @@ public abstract partial class Enemy : CharacterBody2D
 		bool hitEdge = allowed != target;
 
 		motion = allowed - GlobalPosition;
+		if (motion != Vector2.Zero && PitBlocks(GlobalPosition + motion))
+			return true;
+
 		bool hitWall = motion != Vector2.Zero && MoveAndCollide(motion) != null;
 		return hitEdge || hitWall;
 	}
@@ -216,6 +244,46 @@ public abstract partial class Enemy : CharacterBody2D
 		return new Vector2(
 			Mathf.Clamp(p.X, _roomRect.Position.X + RoomEdgeMargin, _roomRect.End.X - RoomEdgeMargin),
 			Mathf.Clamp(p.Y, _roomRect.Position.Y + RoomEdgeMargin, _roomRect.End.Y - RoomEdgeMargin));
+	}
+
+	private bool PitBlocks(Vector2 target) => Z == 0 && _recoilTicks == 0 && IsPitAt(target);
+
+	protected static bool IsPitAt(Vector2 point) =>
+		TerrainMap.Instance != null && TerrainMap.Instance.At(point) == TerrainType.Pit;
+
+	private void StartFalling()
+	{
+		_fallTicks = FallTicks;
+		_recoilTicks = 0;
+		_flashTicks = 0;
+		Vector2 cell = (GlobalPosition / 16).Floor() * 16;
+		_fallTarget = cell + new Vector2(8, 8);
+		if (Sprite != null)
+			Sprite.SelfModulate = Colors.White;
+	}
+
+	private void UpdateFalling()
+	{
+		_fallTicks--;
+
+		if (_fallTicks == 63)
+			Sfx.Play(FallSound);
+
+		if (_fallTicks < 64)
+		{
+			int phase = (_fallTicks >> 4) & 3;
+			Vector2 toPit = _fallTarget - GlobalPosition;
+			if (toPit.Length() > 0.5f)
+				Slide(new Vector2I(Mathf.Sign(toPit.X), Mathf.Sign(toPit.Y)) * FallSpeeds[phase]);
+			if (Sprite != null)
+				Sprite.Scale = Vector2.One * FallScales[phase];
+		}
+
+		if (_fallTicks > 0)
+			return;
+
+		EmitSignal(SignalName.Killed);
+		QueueFree();
 	}
 
 	// Knock this enemy away from a point. Subclasses can call it with their own speed

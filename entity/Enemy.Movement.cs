@@ -19,6 +19,22 @@ public abstract partial class Enemy
 		_subpixel = Vector2I.Zero;
 	}
 
+	protected Vector2I VectorToPlayer(int speed)
+	{
+		int dx = Mathf.RoundToInt(Player.GlobalPosition.X - GlobalPosition.X);
+		int dy = Mathf.RoundToInt(Player.GlobalPosition.Y - GlobalPosition.Y);
+		int ax = Mathf.Abs(dx), ay = Mathf.Abs(dy);
+
+		bool xLonger = ax >= ay;
+		int longer = xLonger ? ax : ay;
+		int shorter = xLonger ? ay : ax;
+		int minor = longer == 0 ? speed : speed * shorter / longer;
+
+		int x = xLonger ? speed : minor;
+		int y = xLonger ? minor : speed;
+		return new Vector2I(dx < 0 ? -x : x, dy < 0 ? -y : y);
+	}
+
 	protected bool WallAt(Vector2I side, float reach)
 	{
 		Vector2 offset = new(

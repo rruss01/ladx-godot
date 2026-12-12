@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://iy0f0bawcdju"]
+
+[ext_resource type="Script" uid="uid://b8284fhr60r83" path="res://entity/HardhatBeetle.cs" id="1_4mw62"]
+[ext_resource type="AudioStream" uid="uid://bjmkmjthp5j80" path="res://audio/sfx/enemies/general/enemy_hit.wav" id="2_hcj1n"]
+[ext_resource type="Texture2D" uid="uid://c86m06md5wpjo" path="res://assets/entity/enemies.png" id="2_vmprq"]
+[ext_resource type="AudioStream" uid="uid://cpygavm6a7paq" path="res://audio/sfx/enemies/general/enemy_fall.wav" id="3_xppu8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pa1y1"]
+atlas = ExtResource("2_vmprq")
+region = Rect2(144, 304, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wly7q"]
+atlas = ExtResource("2_vmprq")
+region = Rect2(160, 304, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_d6d7a"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pa1y1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wly7q")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vgjww"]
+size = Vector2(10, 10)
+
+[node name="Hardhat Beetle" type="CharacterBody2D" unique_id=827164730]
+motion_mode = 1
+script = ExtResource("1_4mw62")
+HitSound = ExtResource("2_hcj1n")
+FallSound = ExtResource("3_xppu8")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1903338254]
+sprite_frames = SubResource("SpriteFrames_d6d7a")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=612887935]
+visible = false
+shape = SubResource("RectangleShape2D_vgjww")

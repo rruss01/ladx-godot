@@ -141,6 +141,13 @@ public partial class Player
 		if (TryThrow())
 			return;
 
+		if (_gelClinging)
+		{
+			if (_canMove)
+				UpdateMovement();
+			return;
+		}
+
 		if (!IsCarrying)
 		{
 			if (TryOpenChest())

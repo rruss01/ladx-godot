@@ -24,6 +24,7 @@ public partial class EntitySpawner : Node
 
 	private readonly Dictionary<string, List<EntityDef>> _table = new();
 	private readonly List<Live> _live = new();
+	private readonly Dictionary<Node, (string Key, int Index)> _slots = new();
 
 	// wEntitiesClearedRooms: room key -> one bit per killed entity, by load order.
 	private readonly Dictionary<string, int> _cleared = new();
@@ -99,11 +100,29 @@ public partial class EntitySpawner : Node
 			int index = i;
 			if (node is Enemy enemy)
 				enemy.Killed += () => MarkKilled(key, index);
+			_slots[node] = (key, index);
 
 			AddChild(node);
 			_live.Add(new Live(node, room));
 			Log($"{key} #{i} {def.Type}: spawned at {node.Position}");
 		}
+	}
+
+	public void Adopt(Node2D child, Node2D parent)
+	{
+		int i = _live.FindIndex(l => l.Node == parent);
+		Vector2I room = i >= 0 ? _live[i].Room
+			: new Vector2I(Mathf.FloorToInt(child.Position.X / _roomSize.X), Mathf.FloorToInt(child.Position.Y / _roomSize.Y));
+
+		if (_slots.TryGetValue(parent, out var slot))
+		{
+			_slots[child] = slot;
+			if (child is Enemy enemy)
+				enemy.Killed += () => MarkKilled(slot.Key, slot.Index);
+		}
+
+		CallDeferred(Node.MethodName.AddChild, child);
+		_live.Add(new Live(child, room));
 	}
 
 	private void MarkKilled(string key, int index)
@@ -129,6 +148,7 @@ public partial class EntitySpawner : Node
 		{
 			if (keep == _live[i].Room) continue;
 			if (IsInstanceValid(_live[i].Node)) _live[i].Node.QueueFree();
+			_slots.Remove(_live[i].Node);
 			_live.RemoveAt(i);
 		}
 	}
