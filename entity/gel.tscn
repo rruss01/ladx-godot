@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://l32op3b1qkto"]
+
+[ext_resource type="Texture2D" uid="uid://c86m06md5wpjo" path="res://assets/entity/enemies.png" id="1_jx2x5"]
+[ext_resource type="Script" uid="uid://bgosmxbtmq41t" path="res://entity/Gel.cs" id="1_y8cpx"]
+[ext_resource type="AudioStream" uid="uid://bjmkmjthp5j80" path="res://audio/sfx/enemies/general/enemy_hit.wav" id="2_fif7j"]
+[ext_resource type="AudioStream" uid="uid://cti8qn4v0wpmb" path="res://audio/sfx/enemies/general/enemy_die.wav" id="3_57gup"]
+[ext_resource type="AudioStream" uid="uid://cpygavm6a7paq" path="res://audio/sfx/enemies/general/enemy_fall.wav" id="4_isfwj"]
+[ext_resource type="PackedScene" path="res://engine/fx/death_cloud.tscn" id="5_0gse4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y8cpx"]
+atlas = ExtResource("1_jx2x5")
+region = Rect2(24, 416, 8, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vgjww"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y8cpx")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vgjww"]
+size = Vector2(4, 4)
+
+[node name="Gel" type="CharacterBody2D" unique_id=1932049956]
+script = ExtResource("1_y8cpx")
+HitboxHalf = Vector2i(2, 2)
+HitSound = ExtResource("2_fif7j")
+DeathSound = ExtResource("3_57gup")
+FallSound = ExtResource("4_isfwj")
+DeathCloud = ExtResource("5_0gse4")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=83284778]
+sprite_frames = SubResource("SpriteFrames_vgjww")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=505286869]
+visible = false
+shape = SubResource("RectangleShape2D_vgjww")

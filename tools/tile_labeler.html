@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Tile labeler</title>
+<meta name="claude:search" content="A browser tool for labeling the 16x16 tiles of a tile-based game map, styled like a Windows XP program with a beige Luna window face, XP buttons, tabs and group boxes. Load a tile-id map image and its tile atlas, then mark each tile as interactive (slash, lift, push, bomb and more), give it a terrain type, or link it to an animation strip. Labels are written as JSON tables you copy into a game project. Similar to a level-editor tile property panel.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+/* VOICE: a 2002 desktop utility, earnest and tidy.
+   IDEA: a Windows XP program window with the Luna theme: blue title bar, beige face, group boxes, property-sheet tabs.
+   PICTURE: the map itself, pixel-exact, in a sunken frame, with a coloured overlay per mode.
+   COLOUR and TYPE: Luna blue #0054e3, window face #ece9d8, maximized with no title bar; Tahoma throughout, Trebuchet MS bold title.
+   LAYOUT: one window; map left, inspector right; stacks below 900px. Same palette in light and dark (XP had no dark mode). */
+:root{color-scheme:light;--face:#ece9d8;--ink:#000;--mute:#4d4d4d;--line:#d0d0bf;--edge:#7f9db9;--blue:#0054e3;--grp:#0046d5;--acc:#ffd23a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:13px/1.4 Tahoma,"Segoe UI",Verdana,sans-serif;overflow-x:clip;background:var(--face)}
+h1,h2{margin:0;font-weight:bold}
+button,select{font:inherit;color:#000;background:linear-gradient(#fff,#f4f3ee 45%,#ece9d8 85%,#d6d0c5);border:1px solid #003c74;border-radius:3px;padding:3px 10px;min-height:26px;cursor:pointer}
+button:hover,select:hover{box-shadow:inset 0 0 0 1px #fde6a3,inset 0 -2px 0 1px #f8b636}
+button:active,button.on{background:linear-gradient(#e3e3db,#e5e4dd 60%,#f0efea);box-shadow:inset 1px 1px 2px rgba(0,0,0,.25)}
+button.on{border-color:#003c74;font-weight:bold}
+input,textarea{font:inherit;color:#000;background:#fff;border:1px solid var(--edge);border-radius:0;padding:3px 5px;min-height:24px}
+input[type=file]{border:0;background:none;padding:0}
+input[type=checkbox]{min-height:0;accent-color:#21a121}
+:focus-visible{outline:1px dotted #000;outline-offset:1px}
+canvas{image-rendering:pixelated;display:block}
+.mute{color:var(--mute);font-size:13px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.win{min-height:100vh;display:flex;flex-direction:column;background:var(--face)}
+@media(min-width:901px){.win{height:100vh}main{flex:1;min-height:0}main>section{display:flex;flex-direction:column;min-height:0}
+ #mapwrap{flex:1;height:auto!important;min-height:240px}aside{overflow:auto;padding-top:2px}}
+header{padding:8px 10px 6px;border-bottom:1px solid #fff;box-shadow:0 1px 0 #aca899}
+#drop{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:end}
+#drop label{display:flex;flex-direction:column;gap:2px}
+#drop input[type=file]{max-width:220px}
+#status{margin-top:6px;padding:3px 6px;background:#ffffe1;border:1px solid #000;font-size:13px}
+body.drag .win{outline:3px dashed #f8b636;outline-offset:-4px}
+</style>
+<div class="win">
+<header>
+ <div id="drop">
+  <label>Tile-id map (.png):<input type="file" id="fIds" accept="image/png"></label>
+  <label>Atlas (.png):<input type="file" id="fAtlas" accept="image/png"></label>
+  <label>Atlas columns:<input type="number" id="cols" value="32" min="1" style="width:70px"></label>
+  <label>Animated sheet (optional):<input type="file" id="fAnim" accept="image/png"></label>
+  <label>Label JSONs (optional):<input type="file" id="fJson" accept=".json,application/json" multiple></label>
+ </div>
+ <div id="status">Drop a <b>*-tile_ids.png</b> and its <b>*-atlas.png</b> anywhere on the window. JSON files are sorted by content: strings = terrain, [col,row] pairs = animated, objects = interactive.</div>
+</header>
+
+<style>
+main{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:10px;padding:10px 10px 6px}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+#tools{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-bottom:6px}
+#tools .sep{width:2px;height:22px;border-left:1px solid #aca899;border-right:1px solid #fff;margin:0 4px}
+.sunk{border:2px solid;border-color:#7f9db9 #fff #fff #7f9db9;box-shadow:inset 1px 1px #404040}
+#mapwrap{height:min(68vh,760px);overflow:auto;background:#000}
+#inner{position:relative}#inner canvas{position:absolute;left:0;top:0;transform-origin:0 0}
+</style>
+<main>
+<section>
+ <div id="tools">
+  <span>Zoom:</span><button data-z="0.5">½×</button><button data-z="1" class="on">1×</button><button data-z="2">2×</button><button data-z="3">3×</button>
+  <span class="sep"></span><button id="ovBtn" class="on">Overlay</button><button id="animBtn">Animate</button>
+  <span class="sep"></span><input id="find" type="number" placeholder="Tile #" style="width:80px"><button id="findBtn">Select</button>
+  <span class="sep"></span><button id="undo" title="Ctrl+Z">Undo</button>
+ </div>
+ <div id="mapwrap" class="sunk"><div id="inner"><canvas id="base"></canvas><canvas id="animL"></canvas><canvas id="ov"></canvas></div></div>
+</section>
+
+<style>
+aside{display:flex;flex-direction:column;gap:12px}
+.card{position:relative;border:1px solid var(--line);border-radius:3px;padding:10px;box-shadow:1px 1px 0 #fff inset,1px 1px 0 #fff}
+.legend{position:absolute;top:-9px;left:8px;padding:0 3px;background:var(--face);color:var(--grp);font-size:13px;font-weight:normal}
+#tabs{display:flex;gap:0;align-items:end;margin-bottom:-13px;position:relative;z-index:1;padding-left:2px}
+#tabs button{border-radius:3px 3px 0 0;border:1px solid #919b9c;border-bottom:0;background:linear-gradient(#fff,#ecebe5 85%,#d8d2c2);min-height:22px;padding:2px 12px;box-shadow:none;font-weight:normal}
+#tabs button.on{background:#fcfcfe;border-top:3px solid #e68b2c;min-height:26px;padding-bottom:4px;margin-bottom:-1px;font-weight:normal}
+#tabs button:hover:not(.on){border-top:2px solid #ffc83c}
+#page{background:#fcfcfe;border:1px solid #919b9c;padding:12px 10px 10px;display:flex;flex-direction:column;gap:10px}
+#page .card{box-shadow:none}#page .legend{background:#fcfcfe}
+#selCard{display:flex;gap:12px;align-items:center}
+#big{border:1px solid #7f9db9;background:#000}
+#panel .k{border-top:1px solid var(--line);padding:6px 0}
+#panel .k:first-child{border-top:0}
+#panel .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:4px}
+#panel input[type=number]{width:68px}#panel input[type=text]{width:90px}
+.sw{display:inline-block;width:12px;height:12px;margin-right:4px;vertical-align:-1px}
+#palwrap{max-height:34vh;overflow:auto;background:#000;margin-top:4px}
+#out{width:100%;height:120px;font:12px/1.4 "Lucida Console",Consolas,monospace;margin-top:6px}
+.sbar{display:flex;gap:3px;padding:2px 3px;border-top:1px solid #aca899;background:linear-gradient(#ece9d8,#e3dfcf)}
+.sbar>div{flex:1;padding:2px 6px;border:1px solid;border-color:#aca899 #fff #fff #aca899;min-height:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sbar>#saved{flex:0 1 auto}
+</style>
+<aside>
+ <div id="tabs" role="tablist"><button data-m="inter" class="on">Interactive</button><button data-m="terr">Terrain</button><button data-m="anim">Animated</button></div>
+ <div id="page">
+  <div class="card" id="selCard"><span class="legend">Selected tile</span><canvas id="big" width="64" height="64"></canvas><div id="selInfo">Pick a tile from the palette or the map.</div></div>
+  <div class="card"><span class="legend">Properties</span><div id="panel"></div></div>
+ </div>
+ <div class="card">
+  <span class="legend">Palette</span>
+  <div style="display:flex;justify-content:flex-end"><select id="order"><option value="id">By id</option><option value="n">Most used first</option></select></div>
+  <div id="palwrap" class="sunk"><canvas id="pal"></canvas></div>
+ </div>
+ <div class="card">
+  <span class="legend" id="outName">Output</span>
+  <div style="display:flex;gap:4px;justify-content:flex-end"><button id="copy">Copy</button><button id="loadTxt">Load pasted</button></div>
+  <textarea id="out" spellcheck="false"></textarea>
+ </div>
+</aside>
+</main>
+<div class="sbar"><div id="hover">Ready</div><div id="saved"></div></div>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const KINDS=['slash','lift','push','bomb','powder','fire','shovel','open'];
+const FX=['','leaves','rocks','poof'];
+const FLAGS=[['perm','permanent','stays changed after leaving the room'],['solid','solid','blocks movement'],['hookshot','hookshot','the hookshot latches on']];
+// Same names and order as TerrainType in engine/TerrainMap.cs (Floor is the default and is never written).
+const TERR={TallGrass:'#4cd04c',TallGrassYellow:'#a89a2c',ShallowWater:'#5ec8ff',DeepWater:'#1f5fe0',Pit:'#202020',
+ Ledge:'#e07a20',LedgeRight:'#e0502a',LedgeLeft:'#e0502a',LedgeUp:'#e0502a',LedgeDown:'#e0502a'};
+// Which way Link hops off a ledge (TerrainMap.HopDirection; plain Ledge is the south-only jump in Player.Air).
+const HOP={Ledge:[0,1],LedgeRight:[1,0],LedgeLeft:[-1,0],LedgeUp:[0,-1],LedgeDown:[0,1]};
+const HOPCH={'1,0':'→','-1,0':'←','0,-1':'↑','0,1':'↓'};
+function hopArrow(o,t,x,y,s){const d=HOP[t];if(!d)return;const c=s/2,r=s*.32,[dx,dy]=d,px=-dy,py=dx;
+ o.fillStyle='#fff';o.strokeStyle='#000';o.lineWidth=Math.max(1,s/16);o.beginPath();
+ o.moveTo(x+c+dx*r,y+c+dy*r);o.lineTo(x+c-dx*r*.6+px*r*.75,y+c-dy*r*.6+py*r*.75);o.lineTo(x+c-dx*r*.6-px*r*.75,y+c-dy*r*.6-py*r*.75);o.closePath();o.fill();o.stroke();}
+const MODES={inter:['interactive_tiles','rgba(0,210,0,.42)'],terr:['terrain',''],anim:['animated_tiles','rgba(190,80,255,.5)']};
+const S={ids:null,W:0,H:0,atlas:null,cols:32,sheet:null,name:'map',counts:[],N:0,inter:{},terr:{},anim:{},sel:-1,mode:'inter',pick:null,brush:null,z:1,ov:true,animOn:false,frame:0,undo:[],findIx:0};
+const base=$('#base'),animL=$('#animL'),ov=$('#ov'),pal=$('#pal'),big=$('#big');
+const esc=v=>String(v).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const status=t=>$('#status').innerHTML=t;
+let timer=null;
+
+// Read a PNG exactly: no colour management and no premultiplied alpha, so the
+// R and G bytes that encode each tile id come through untouched.
+const bitmap=f=>createImageBitmap(f,{premultiplyAlpha:'none',colorSpaceConversion:'none'});
+const toURL=f=>new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(f);});
+const fromURL=async u=>bitmap(await (await fetch(u)).blob());
+
+function decodeIds(bmp){
+ const c=document.createElement('canvas');c.width=bmp.width;c.height=bmp.height;
+ const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(bmp,0,0);
+ const d=x.getImageData(0,0,c.width,c.height).data,ids=new Int32Array(c.width*c.height);
+ for(let i=0;i<ids.length;i++)ids[i]=d[i*4]|(d[i*4+1]<<8); // same as TileIdGrid: R | G<<8
+ S.ids=ids;S.W=c.width;S.H=c.height;
+ let m=0;for(const id of ids)if(id>m)m=id;S.N=m+1;S.counts=new Array(S.N).fill(0);for(const id of ids)S.counts[id]++;
+}
+function tile(ctx,id,x,y,s){if(!S.atlas||id<0)return;const sx=(id%S.cols)*16,sy=Math.floor(id/S.cols)*16;
+ if(sy>=S.atlas.height)return;ctx.imageSmoothingEnabled=false;ctx.drawImage(S.atlas,sx,sy,16,16,x,y,s,s);}
+
+function renderBase(){
+ if(!S.ids)return;const w=S.W*16,h=S.H*16;
+ for(const c of [base,animL,ov]){c.width=w;c.height=h;}
+ const b=base.getContext('2d');b.fillStyle='#000';b.fillRect(0,0,w,h);
+ for(let y=0;y<S.H;y++)for(let x=0;x<S.W;x++)tile(b,S.ids[y*S.W+x],x*16,y*16,16);
+ zoom(S.z);redraw();
+}
+function color(id){
+ if(S.mode==='terr')return S.terr[id]?(TERR[S.terr[id]]||'#ff00ff')+'99':null;
+ return (S.mode==='inter'?S.inter:S.anim)[id]?MODES[S.mode][1]:null;
+}
+function redraw(){
+ if(!S.ids)return;const o=ov.getContext('2d');o.clearRect(0,0,ov.width,ov.height);
+ if(S.ov)for(let y=0;y<S.H;y++)for(let x=0;x<S.W;x++){const id=S.ids[y*S.W+x];
+  const c=id===S.sel?'rgba(255,210,58,.6)':color(id);if(c){o.fillStyle=c;o.fillRect(x*16,y*16,16,16);}
+  if(S.mode==='terr'&&S.terr[id])hopArrow(o,S.terr[id],x*16,y*16,16);}
+ drawPal();
+}
+function palOrder(){const a=[...Array(Math.max(S.N,0)).keys()];return $('#order').value==='n'?a.sort((p,q)=>S.counts[q]-S.counts[p]):a;}
+function drawPal(){
+ const P=24,per=Math.max(1,Math.floor(($('#palwrap').clientWidth||360)/P)),ord=palOrder();
+ pal.width=per*P;pal.height=Math.ceil(ord.length/per)*P||P;const p=pal.getContext('2d');
+ ord.forEach((id,i)=>{const x=(i%per)*P,y=Math.floor(i/per)*P;tile(p,id,x,y,P);const c=color(id);
+  if(c){p.fillStyle=c.replace(/[\d.]+\)$/,'1)').replace(/99$/,'');p.fillRect(x+P-7,y,7,7);}
+  if(S.mode==='terr'&&S.terr[id])hopArrow(p,S.terr[id],x,y,P);
+  if(id===S.sel){p.strokeStyle='#ffd23a';p.lineWidth=3;p.strokeRect(x+1.5,y+1.5,P-3,P-3);}});
+ pal.onclick=e=>{const r=pal.getBoundingClientRect(),i=Math.floor((e.clientY-r.top)/P)*per+Math.floor((e.clientX-r.left)/P);if(ord[i]!=null)clicked(ord[i]);};
+}
+function zoom(z){S.z=z;const w=S.W*16*z,h=S.H*16*z;for(const c of [base,animL,ov]){c.style.width=w+'px';c.style.height=h+'px';}
+ $('#inner').style.width=w+'px';$('#inner').style.height=h+'px';
+ document.querySelectorAll('[data-z]').forEach(b=>b.classList.toggle('on',+b.dataset.z===z));}
+
+// --- edits ---
+function snap(){S.undo.push(JSON.stringify([S.inter,S.terr,S.anim]));if(S.undo.length>200)S.undo.shift();}
+function save(){
+ $('#outName').textContent=S.name+'-'+MODES[S.mode][0]+'.json';
+ document.title=(S.ids?S.name+' - ':'')+'Tile labeler';
+ $('#out').value=out();
+ try{localStorage.setItem('tl:'+S.name,JSON.stringify({inter:S.inter,terr:S.terr,anim:S.anim}));$('#saved').textContent='Saved in this browser for "'+S.name+'".';}catch(e){}
+ const n=Object.keys(S.mode==='inter'?S.inter:S.mode==='terr'?S.terr:S.anim).length;
+ status(S.ids?`<b>${esc(S.name)}</b>: ${S.W}×${S.H} cells, ${S.N} tile ids. ${n} labeled in this mode.`:'');
+}
+function out(){
+ if(S.mode==='anim')return '{\n'+Object.keys(S.anim).map(k=>`\t"${k}":[${S.anim[k].join(',')}]`).join(',\n')+'\n}';
+ return JSON.stringify(S.mode==='inter'?S.inter:S.terr,null,'\t');
+}
+function clicked(id){
+ if(S.pick){snap();const R=S.inter[S.sel]?.[S.pick];if(R)R.r=id;S.pick=null;save();panel();redraw();return;}
+ if(S.mode==='terr'&&S.brush!==null){S.sel=id;setTerr(S.brush);return;}
+ S.sel=id;S.findIx=0;panel();redraw();
+}
+function setTerr(t){snap();if(t==='Floor')delete S.terr[S.sel];else S.terr[S.sel]=t;save();panel();redraw();}
+
+function selInfo(){
+ const g=big.getContext('2d');g.clearRect(0,0,64,64);
+ if(S.sel<0){$('#selInfo').textContent='Pick a tile from the palette or the map.';return;}
+ tile(g,S.sel,0,0,64);
+ $('#selInfo').innerHTML=`<b style="font-size:18px">#${S.sel}</b><br>used ${S.counts[S.sel]||0}× on this map<br><button id="next" style="margin-top:4px">Find on map</button>`;
+ $('#next').onclick=findNext;
+}
+function panel(){
+ selInfo();const p=$('#panel');
+ if(S.sel<0){p.innerHTML='<div class="mute">'+({inter:'Tick what the tile reacts to and what it becomes.',terr:'Give each tile a ground type. Turn on Brush to paint many quickly.',anim:'Link a tile to a row of the animated sheet.'})[S.mode]+'</div>';return;}
+ if(S.mode==='inter')interPanel(p);else if(S.mode==='terr')terrPanel(p);else animPanel(p);
+}
+function interPanel(p){
+ const L=S.inter[S.sel]||{};let h='';
+ for(const k of KINDS){const R=L[k];
+  h+=`<div class="k"><label><input type="checkbox" data-k="${k}" ${R?'checked':''}> <b>${k}</b></label>`;
+  if(R)h+=`<div class="row">becomes # <input type="number" data-f="r" data-k="${k}" value="${R.r??-1}">
+   <button data-pick="${k}" class="${S.pick===k?'on':''}">${S.pick===k?'click a tile…':'pick'}</button><canvas data-rp="${k}" width="24" height="24"></canvas><span class="mute">−1 = unchanged</span></div>
+   <div class="row">spawns <input type="text" data-f="e" data-k="${k}" value="${esc(R.e??'')}" placeholder="hr, rupee…">
+   power <input type="number" data-f="p" data-k="${k}" value="${R.p??0}" style="width:52px">
+   fx <select data-f="fx" data-k="${k}">${FX.map(f=>`<option ${f===(R.fx??'')?'selected':''}>${f}</option>`).join('')}</select></div>`
+   +(k==='lift'?`<div class="row">throwables sprite col <input type="number" data-f="s0" data-k="${k}" value="${R.s?.[0]??-1}" style="width:52px"> row <input type="number" data-f="s1" data-k="${k}" value="${R.s?.[1]??-1}" style="width:52px"><span class="mute">−1 = none</span></div>`:'');
+  h+='</div>';}
+ h+='<div class="k">'+FLAGS.map(([f,n,d])=>`<label style="display:block"><input type="checkbox" data-flag="${f}" ${L[f]?'checked':''}> <b>${n}</b> <span class="mute">${d}</span></label>`).join('')+'</div>';
+ p.innerHTML=h;
+ p.querySelectorAll('[data-rp]').forEach(c=>{const R=L[c.dataset.rp];if(R&&R.r>=0)tile(c.getContext('2d'),R.r,0,0,24);});
+ p.querySelectorAll('input[type=checkbox][data-k]').forEach(c=>c.onchange=()=>{snap();const k=c.dataset.k,T=S.inter[S.sel]=S.inter[S.sel]||{};
+  if(c.checked)T[k]={r:-1,e:'',p:0};else delete T[k];if(!Object.keys(T).length)delete S.inter[S.sel];save();panel();redraw();});
+ p.querySelectorAll('[data-f]').forEach(i=>i.onchange=()=>{snap();const R=S.inter[S.sel][i.dataset.k],f=i.dataset.f,v=i.value;
+  if(f==='e')R.e=v;else if(f==='fx'){if(v)R.fx=v;else delete R.fx;}
+  else if(f[0]==='s'){const s=R.s||[-1,-1];s[+f[1]]=parseInt(v)||0;if(s[0]<0||s[1]<0)delete R.s;else R.s=s;}
+  else R[f]=parseInt(v)||0;save();if(f==='r')panel();});
+ p.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{S.pick=S.pick===b.dataset.pick?null:b.dataset.pick;panel();});
+ p.querySelectorAll('[data-flag]').forEach(c=>c.onchange=()=>{snap();const f=c.dataset.flag,T=S.inter[S.sel]=S.inter[S.sel]||{};
+  if(c.checked)T[f]=true;else delete T[f];if(!Object.keys(T).length)delete S.inter[S.sel];save();redraw();});
+}
+function terrPanel(p){
+ const cur=S.terr[S.sel]||'Floor';
+ p.innerHTML=`<div class="row" style="margin:0 0 8px">${['Floor',...Object.keys(TERR)].map(t=>`<button data-t="${t}" class="${t===cur?'on':''}"><span class="sw" style="background:${TERR[t]||'transparent'};border:1px solid var(--line)"></span>${t}${HOP[t]&&t!=='Ledge'?' '+HOPCH[HOP[t]]:''}</button>`).join('')}</div>
+ <label><input type="checkbox" id="brush" ${S.brush!==null?'checked':''}> <b>Brush</b> <span class="mute">every tile you click gets <b>${esc(S.brush??cur)}</b></span></label>
+ <div class="mute" style="margin-top:6px">Floor is the default, so it is never written to the file. Arrows on the map show which way Link hops off each ledge; plain Ledge is the south-facing jump.</div>`;
+ p.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{if(S.brush!==null)S.brush=b.dataset.t;setTerr(b.dataset.t);});
+ $('#brush').onchange=e=>{S.brush=e.target.checked?cur:null;panel();};
+}
+function animPanel(p){
+ const A=S.anim[S.sel],fr=S.sheet?Math.floor(S.sheet.width/16):4;
+ p.innerHTML=`<div class="row" style="margin:0">sheet col <input type="number" id="ac" value="${A?A[0]:0}"> row <input type="number" id="ar" value="${A?A[1]:0}">
+  <button id="aset">${A?'Update':'Link'}</button>${A?'<button id="aclr">Unlink</button>':''}<canvas id="aprev" width="48" height="48"></canvas></div>
+  ${S.sheet?`<div class="mute" style="margin:6px 0 4px">Click a row of the sheet (${fr} frames wide):</div><div style="max-height:220px;overflow:auto;background:#000;border-radius:6px"><canvas id="sheetC"></canvas></div>`:'<div class="mute" style="margin-top:6px">Load the animated sheet (e.g. overworld-animated.png) to pick rows visually and preview them.</div>'}`;
+ const put=(c,r)=>{snap();S.anim[S.sel]=[c,r];save();panel();redraw();prepAnim();};
+ $('#aset').onclick=()=>put(parseInt($('#ac').value)||0,parseInt($('#ar').value)||0);
+ if(A)$('#aclr').onclick=()=>{snap();delete S.anim[S.sel];save();panel();redraw();prepAnim();};
+ if(S.sheet){const c=$('#sheetC'),k=2;c.width=S.sheet.width*k;c.height=S.sheet.height*k;const g=c.getContext('2d');g.imageSmoothingEnabled=false;
+  g.drawImage(S.sheet,0,0,c.width,c.height);g.strokeStyle='rgba(255,255,255,.25)';
+  for(let y=0;y<c.height;y+=32){g.strokeRect(0,y+.5,c.width,0);}
+  if(A){g.strokeStyle='#ffd23a';g.lineWidth=2;g.strokeRect(A[0]*32+1,A[1]*32+1,c.width-A[0]*32-2,30);}
+  c.onclick=e=>{const r=c.getBoundingClientRect();put(Math.floor((e.clientX-r.left)/32),Math.floor((e.clientY-r.top)/32));};}
+}
+function findNext(){
+ if(S.sel<0||!S.ids)return;const n=S.ids.length;
+ for(let j=0;j<n;j++){const i=(S.findIx+j)%n;if(S.ids[i]===S.sel){S.findIx=i+1;const w=$('#mapwrap'),z=S.z;
+  w.scrollTo({left:(i%S.W)*16*z-w.clientWidth/2,top:Math.floor(i/S.W)*16*z-w.clientHeight/2,behavior:'smooth'});return;}}
+}
+
+// --- animation preview: cycle the frames of each linked row on its own layer ---
+let animCells=[];
+function prepAnim(){animCells=[];if(!S.ids)return;for(let i=0;i<S.ids.length;i++){const a=S.anim[S.ids[i]];if(a)animCells.push(i,a[0],a[1]);}}
+function tick(){
+ S.frame++;const fr=S.sheet?Math.max(1,Math.floor(S.sheet.width/16)):1;
+ const pv=$('#aprev');if(pv&&S.sheet&&S.anim[S.sel]){const[a,b]=S.anim[S.sel],g=pv.getContext('2d');g.imageSmoothingEnabled=false;g.clearRect(0,0,48,48);g.drawImage(S.sheet,((a+S.frame)%fr)*16,b*16,16,16,0,0,48,48);}
+ if(!S.animOn||!S.sheet)return;const g=animL.getContext('2d');g.imageSmoothingEnabled=false;
+ for(let j=0;j<animCells.length;j+=3){const i=animCells[j],c=(animCells[j+1]+S.frame)%fr;
+  g.drawImage(S.sheet,c*16,animCells[j+2]*16,16,16,(i%S.W)*16,Math.floor(i/S.W)*16,16,16);}
+}
+setInterval(tick,220);
+
+// --- loading ---
+function loadJSON(text,hint){
+ const o=JSON.parse(text),v=Object.values(o)[0];
+ const kind=typeof v==='string'?'terr':Array.isArray(v)?'anim':'inter';
+ if(hint&&hint!==kind)throw new Error('That JSON looks like '+kind+' data, not '+hint+'.');
+ snap();S[kind]=o;return kind;
+}
+function nameFrom(f){return f.name.replace(/\.png$/i,'').replace(/[-_]?tile[-_]?ids$/i,'')||'map';}
+async function takeFiles(files){
+ const msgs=[];
+ // images first, so a map loaded in the same drop doesn't wipe the JSON labels
+ files=[...files].sort((a,b)=>a.name.toLowerCase().endsWith('.json')-b.name.toLowerCase().endsWith('.json'));
+ for(const f of files){
+  try{
+   const n=f.name.toLowerCase();
+   if(n.endsWith('.json')){msgs.push(f.name+' → '+loadJSON(await f.text()));continue;}
+   if(/tile[-_]?ids/.test(n)||f===$('#fIds').files[0]){await setIds(f);msgs.push(f.name+' → map');}
+   else if(/anim/.test(n)||f===$('#fAnim').files[0]){S.sheet=await bitmap(f);remember('sheet',f);msgs.push(f.name+' → animated sheet');}
+   else{S.atlas=await bitmap(f);remember('atlas',f);msgs.push(f.name+' → atlas');}
+  }catch(e){msgs.push(f.name+': '+e.message);}
+ }
+ prepAnim();renderBase();save();panel();
+ status(esc(msgs.join(' · '))+'<br>'+$('#status').innerHTML);
+}
+async function setIds(f){
+ decodeIds(await bitmap(f));S.name=nameFrom(f);remember('ids',f);remember('name',S.name);
+ S.sel=-1;S.inter={};S.terr={};S.anim={};S.undo=[];
+ try{const s=JSON.parse(localStorage.getItem('tl:'+S.name));if(s){S.inter=s.inter||{};S.terr=s.terr||{};S.anim=s.anim||{};}}catch(e){}
+}
+async function remember(k,v){try{localStorage.setItem('tl:last:'+k,typeof v==='string'?v:await toURL(v));}catch(e){}}
+
+$('#fIds').onchange=e=>takeFiles(e.target.files);$('#fAtlas').onchange=e=>takeFiles(e.target.files);
+$('#fAnim').onchange=e=>takeFiles(e.target.files);$('#fJson').onchange=e=>takeFiles(e.target.files);
+$('#cols').onchange=e=>{S.cols=Math.max(1,parseInt(e.target.value)||32);try{localStorage.setItem('tl:last:cols',S.cols)}catch(_){};renderBase();panel();};
+addEventListener('dragover',e=>{e.preventDefault();document.body.classList.add('drag');});
+addEventListener('dragleave',e=>{if(!e.relatedTarget)document.body.classList.remove('drag');});
+addEventListener('drop',e=>{e.preventDefault();document.body.classList.remove('drag');takeFiles([...e.dataTransfer.files]);});
+
+// --- map interaction ---
+function cellAt(e){const r=ov.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/(16*S.z)),y=Math.floor((e.clientY-r.top)/(16*S.z));
+ return x>=0&&y>=0&&x<S.W&&y<S.H?[x,y,S.ids[y*S.W+x]]:null;}
+ov.onclick=e=>{const c=cellAt(e);if(c)clicked(c[2]);};
+ov.onmousemove=e=>{const c=cellAt(e);if(!c)return;const id=c[2],L=S.inter[id];
+ $('#hover').textContent=`cell ${c[0]},${c[1]} · room ${Math.floor(c[0]/10)},${Math.floor(c[1]/8)} · tile #${id}`+(L?' · '+Object.keys(L).join(', '):'')+(S.terr[id]?' · '+S.terr[id]:'')+(S.anim[id]?' · animated ['+S.anim[id]+']':'');};
+document.querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>zoom(+b.dataset.z));
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{S.mode=b.dataset.m;S.pick=null;
+ document.querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('on',x===b));save();panel();redraw();});
+$('#ovBtn').onclick=e=>{S.ov=!S.ov;e.target.classList.toggle('on',S.ov);redraw();};
+$('#animBtn').onclick=e=>{S.animOn=!S.animOn;e.target.classList.toggle('on',S.animOn);animL.getContext('2d').clearRect(0,0,animL.width,animL.height);
+ if(S.animOn&&!S.sheet)status('Load the animated sheet first to see animations on the map.');};
+$('#findBtn').onclick=()=>{const v=parseInt($('#find').value);if(v>=0){S.sel=v;S.findIx=0;panel();redraw();findNext();}};
+$('#order').onchange=drawPal;
+function doUndo(){const u=S.undo.pop();if(!u)return;[S.inter,S.terr,S.anim]=JSON.parse(u);save();panel();redraw();prepAnim();}
+$('#undo').onclick=doUndo;
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='z'&&e.target.tagName!=='TEXTAREA'&&e.target.tagName!=='INPUT'){e.preventDefault();doUndo();}
+ if(e.key==='Escape'){S.pick=null;panel();}});
+$('#copy').onclick=async e=>{try{await navigator.clipboard.writeText($('#out').value);e.target.textContent='Copied';}catch(_){$('#out').select();e.target.textContent='Selected, press Ctrl+C';}setTimeout(()=>e.target.textContent='Copy',1500);};
+$('#loadTxt').onclick=()=>{try{loadJSON($('#out').value,S.mode);save();panel();redraw();prepAnim();}catch(e){status('Could not load: '+esc(e.message));}};
+new ResizeObserver(()=>drawPal()).observe($('#palwrap'));
+
+// --- reopen the last map from this browser ---
+(async()=>{try{
+ const g=k=>localStorage.getItem('tl:last:'+k);
+ if(g('cols')){S.cols=+g('cols');$('#cols').value=S.cols;}
+ if(g('atlas'))S.atlas=await fromURL(g('atlas'));
+ if(g('sheet'))S.sheet=await fromURL(g('sheet'));
+ if(g('ids')){decodeIds(await fromURL(g('ids')));S.name=g('name')||'map';
+  const s=JSON.parse(localStorage.getItem('tl:'+S.name)||'null');if(s){S.inter=s.inter||{};S.terr=s.terr||{};S.anim=s.anim||{};}
+  prepAnim();renderBase();save();}
+}catch(e){}panel();})();
+}
+</script>
+</body></html>

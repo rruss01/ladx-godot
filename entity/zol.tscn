@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://ce6wn7fnr0eul"]
+
+[ext_resource type="Script" uid="uid://muoti6k2j47g" path="res://entity/Zol.cs" id="1_jw64t"]
+[ext_resource type="Texture2D" uid="uid://c86m06md5wpjo" path="res://assets/entity/enemies.png" id="2_5gpcp"]
+[ext_resource type="PackedScene" uid="uid://l32op3b1qkto" path="res://entity/gel.tscn" id="2_hclx2"]
+[ext_resource type="AudioStream" uid="uid://bjmkmjthp5j80" path="res://audio/sfx/enemies/general/enemy_hit.wav" id="2_vo3up"]
+[ext_resource type="AudioStream" uid="uid://cti8qn4v0wpmb" path="res://audio/sfx/enemies/general/enemy_die.wav" id="3_hclx2"]
+[ext_resource type="AudioStream" uid="uid://cpygavm6a7paq" path="res://audio/sfx/enemies/general/enemy_fall.wav" id="4_2p5fb"]
+[ext_resource type="PackedScene" path="res://engine/fx/death_cloud.tscn" id="5_ktjb6"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_afjax"]
+atlas = ExtResource("2_5gpcp")
+region = Rect2(32, 400, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ov6s4"]
+atlas = ExtResource("2_5gpcp")
+region = Rect2(48, 400, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_d6d7a"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_afjax")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ov6s4")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 7.5
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vgjww"]
+size = Vector2(10, 10)
+
+[node name="Zol" type="CharacterBody2D" unique_id=1546655112]
+motion_mode = 1
+script = ExtResource("1_jw64t")
+GelScene = ExtResource("2_hclx2")
+HitSound = ExtResource("2_vo3up")
+DeathSound = ExtResource("3_hclx2")
+FallSound = ExtResource("4_2p5fb")
+DeathCloud = ExtResource("5_ktjb6")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1913151775]
+sprite_frames = SubResource("SpriteFrames_d6d7a")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=516314236]
+visible = false
+shape = SubResource("RectangleShape2D_vgjww")

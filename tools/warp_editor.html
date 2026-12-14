@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Warp editor</title>
+<meta name="claude:search" content="A browser tool for placing and editing warps (doors, stairs, cave entrances) on a room-based 2D game map, styled like a Windows XP program with a beige Luna window face, XP buttons and group boxes. Load map images and warp JSON files, see every warp as a box on the map, drag or resize them, and preview the destination room with the landing spot. Changes are copied out as JSON. Similar to a level editor's trigger or teleporter panel.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+/* VOICE: a 2002 desktop utility, earnest and tidy; the companion to the tile labeler.
+   IDEA: a Windows XP program window, Luna theme, maximized: beige face, group boxes, a peephole into the room on the other side.
+   PICTURE: the map, pixel-exact, in a sunken frame, with each warp as a box tinted by where it leads.
+   COLOUR and TYPE: Luna blue #0054e3, window face #ece9d8, maximized with no title bar; Tahoma throughout.
+   LAYOUT: one window; map left, inspector right; stacks below 980px. Same palette in light and dark (XP had no dark mode). */
+:root{color-scheme:light;--face:#ece9d8;--ink:#000;--mute:#4d4d4d;--line:#d0d0bf;--edge:#7f9db9;--blue:#0054e3;--grp:#0046d5;--acc:#ffd23a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:13px/1.4 Tahoma,"Segoe UI",Verdana,sans-serif;overflow-x:clip;background:var(--face)}
+h1,h2{margin:0;font-weight:bold}
+button,select{font:inherit;color:#000;background:linear-gradient(#fff,#f4f3ee 45%,#ece9d8 85%,#d6d0c5);border:1px solid #003c74;border-radius:3px;padding:3px 10px;min-height:26px;cursor:pointer}
+button:hover,select:hover{box-shadow:inset 0 0 0 1px #fde6a3,inset 0 -2px 0 1px #f8b636}
+button:active,button.on{background:linear-gradient(#e3e3db,#e5e4dd 60%,#f0efea);box-shadow:inset 1px 1px 2px rgba(0,0,0,.25)}
+button.on{border-color:#003c74;font-weight:bold}
+input,textarea{font:inherit;color:#000;background:#fff;border:1px solid var(--edge);border-radius:0;padding:3px 5px;min-height:24px}
+input[type=file]{border:0;background:none;padding:0}
+input[type=checkbox]{min-height:0;accent-color:#21a121}
+:focus-visible{outline:1px dotted #000;outline-offset:1px}
+canvas{image-rendering:pixelated;display:block}
+.mute{color:var(--mute);font-size:13px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.win{min-height:100vh;display:flex;flex-direction:column;background:var(--face)}
+@media(min-width:981px){.win{height:100vh}main{flex:1;min-height:0}main>section{display:flex;flex-direction:column;min-height:0}
+ #mapwrap{flex:1;height:auto!important;min-height:240px}aside{overflow:auto;padding-top:2px}}
+header{padding:8px 10px 6px;border-bottom:1px solid #fff;box-shadow:0 1px 0 #aca899}
+#load{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:end}
+#load label{display:flex;flex-direction:column;gap:2px}
+#load input[type=file]{max-width:240px}#mapSel{min-width:150px}
+#status{margin-top:6px;padding:3px 6px;background:#ffffe1;border:1px solid #000;font-size:13px}
+#imgs{margin-top:6px}#imgs summary{cursor:pointer;color:var(--grp)}
+#imgs .r{display:flex;gap:6px;align-items:center;margin-top:4px}#imgs input{width:140px}
+body.drag .win{outline:3px dashed #f8b636;outline-offset:-4px}
+</style>
+<div class="win">
+<header>
+ <div id="load">
+  <label>Map images (assets/maps/*.png):<input type="file" id="fImg" accept="image/png" multiple></label>
+  <label>Warp tables (maps/data/*-warps.json):<input type="file" id="fJson" accept=".json,application/json" multiple></label>
+  <label>Map:<select id="mapSel"></select></label>
+ </div>
+ <div id="status">Drop your map PNGs and warp JSON files anywhere on the window. The map name comes from the file name (<b>overworld.png</b> and <b>overworld-warps.json</b> are both "overworld").</div>
+ <details id="imgs"><summary>Which image is which map</summary><div id="imgList"></div></details>
+</header>
+
+<style>
+main{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:10px;padding:10px 10px 6px}
+@media(max-width:980px){main{grid-template-columns:minmax(0,1fr)}}
+.bar{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-bottom:6px}
+.bar .sep{width:2px;height:22px;border-left:1px solid #aca899;border-right:1px solid #fff;margin:0 4px}
+.sunk{border:2px solid;border-color:#7f9db9 #fff #fff #7f9db9;box-shadow:inset 1px 1px #404040}
+#mapwrap{height:min(72vh,800px);overflow:auto;background:#000}
+#inner{position:relative}#inner canvas{position:absolute;left:0;top:0}
+#ov{cursor:crosshair}
+</style>
+<main>
+<section>
+ <div class="bar">
+  <span>Zoom:</span><button data-z="0.5">½×</button><button data-z="1">1×</button><button data-z="2" class="on">2×</button><button data-z="3">3×</button>
+  <span class="sep"></span><span>Snap:</span><select id="snap"><option>1</option><option selected>8</option><option>16</option></select>
+  <span class="sep"></span><button id="addBtn">Add warp</button><button id="inBtn" class="on" title="Show where warps from other maps land here">Arrivals</button>
+  <span class="sep"></span><button id="undo" title="Ctrl+Z">Undo</button>
+ </div>
+ <div id="mapwrap" class="sunk"><div id="inner"><canvas id="base"></canvas><canvas id="ov"></canvas></div></div>
+</section>
+
+<style>
+aside{display:flex;flex-direction:column;gap:12px}
+.card{position:relative;border:1px solid var(--line);border-radius:3px;padding:12px 10px 10px;box-shadow:1px 1px 0 #fff inset,1px 1px 0 #fff}
+.legend{position:absolute;top:-9px;left:8px;padding:0 3px;background:var(--face);color:var(--grp);font-size:13px;font-weight:normal}
+.f{display:grid;grid-template-columns:64px minmax(0,1fr);gap:5px 8px;align-items:center}
+.f .two{display:flex;gap:5px;flex-wrap:wrap}.f input[type=number]{width:64px}
+#probs{color:#c00;margin-top:6px}
+#dest{width:100%;max-width:400px;aspect-ratio:5/4;background:#000;cursor:crosshair}
+#list{max-height:30vh;overflow:auto;background:#fff}
+#list button{display:flex;width:100%;justify-content:space-between;gap:8px;border:0;border-radius:0;min-height:24px;text-align:left;padding:2px 6px;background:none;box-shadow:none;font-weight:normal}
+#list button:hover{background:#e8eef9}#list button.on{background:#316ac5;color:#fff}#list button.on .mute{color:#dfe8f7}
+#list .sw{width:10px;height:10px;flex:none;align-self:center;border:1px solid #0003}
+#out{width:100%;height:110px;font:12px/1.4 "Lucida Console",Consolas,monospace;margin-top:6px}
+.sbar{display:flex;gap:3px;padding:2px 3px;border-top:1px solid #aca899;background:linear-gradient(#ece9d8,#e3dfcf)}
+.sbar>div{flex:1;padding:2px 6px;border:1px solid;border-color:#aca899 #fff #fff #aca899;min-height:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sbar>#saved{flex:0 1 auto}
+</style>
+<aside>
+ <div class="card" id="edit"><span class="legend">Warp</span><div id="noSel">Click a warp on the map, or pick one from the list below.</div>
+  <div id="form" hidden>
+   <div class="f">
+    <span>Name:</span><input type="text" id="wName">
+    <span>Room:</span><div class="two"><input type="number" id="wRx"><input type="number" id="wRy"></div>
+    <span>Area:</span><div class="two"><input type="number" id="wAx" title="x"><input type="number" id="wAy" title="y"><input type="number" id="wAw" title="width"><input type="number" id="wAh" title="height"></div>
+    <span>To map:</span><input type="text" id="wTo" list="mapNames"><datalist id="mapNames"></datalist>
+    <span>To room:</span><div class="two"><input type="number" id="wTrx"><input type="number" id="wTry"></div>
+    <span>Lands at:</span><div class="two"><input type="number" id="wPx"><input type="number" id="wPy"><span class="mute" style="align-self:center">Link's centre</span></div>
+    <span>Sound:</span><div class="two"><input type="text" id="wSnd" placeholder="(default)" style="width:130px"><label style="align-self:center"><input type="checkbox" id="wSil"> Silent</label></div>
+   </div>
+   <div id="probs"></div>
+   <div class="bar" style="margin:8px 0 0;justify-content:flex-end"><button id="dup">Duplicate</button><button id="del">Delete</button></div>
+  </div>
+ </div>
+ <div class="card"><span class="legend" id="destTitle">Destination</span>
+  <div class="bar" style="justify-content:flex-end"><button id="goDest" title="Open the destination map and show this room">Go there</button></div>
+  <canvas id="dest" width="320" height="256" class="sunk"></canvas>
+  <div class="mute" id="destNote" style="margin-top:4px">Click or drag in the room to set where Link lands.</div>
+ </div>
+ <div class="card"><span class="legend">Warps on this map</span>
+  <div class="bar" style="justify-content:flex-end"><input id="filter" type="search" placeholder="Filter" style="width:150px"></div>
+  <div id="list" class="sunk"></div></div>
+ <div class="card"><span class="legend" id="outName">Output</span>
+  <div class="bar" style="justify-content:flex-end;margin:0"><button id="copy">Copy</button><button id="loadTxt">Load pasted</button></div>
+  <textarea id="out" spellcheck="false"></textarea></div>
+</aside>
+</main>
+<div class="sbar"><div id="hover">Drag a box to move it, drag a corner to resize. Arrow keys nudge by the snap size, Shift+arrows by 1 px.</div><div id="saved"></div></div>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const RW=160,RH=128;                       // room size in px
+const ALIAS={caves_interiors:'caves'};     // image file name -> map name, when they differ
+const KEYS=['name','room','area','to','toRoom','toPos','sound','silent'];
+const HUES=['#ff5c5c','#4fc3ff','#b87cff','#ffa940','#5ee08a','#ff7ad9','#7af2e6','#ffffff'];
+const S={maps:{},cur:null,sel:-1,z:2,snap:8,add:false,showIn:true,undo:[],drag:null};
+const base=$('#base'),ov=$('#ov'),dest=$('#dest');
+const esc=v=>String(v).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const status=t=>$('#status').innerHTML=t;
+const hue=n=>{let h=0;for(const c of String(n))h=(h*31+c.charCodeAt(0))>>>0;return HUES[h%HUES.length];};
+const snapV=v=>Math.round(v/S.snap)*S.snap;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+function map(name){return S.maps[name]||(S.maps[name]={img:null,grid:0,rooms:[1,1],warps:null,file:''});}
+const cm=()=>S.cur&&S.maps[S.cur];
+const W=()=>{const m=cm();return m&&m.warps&&m.warps[S.sel];};
+
+// --- geometry: rooms may be separated by a 1-px grid line (overworld.png) or packed (tail_cave.png)
+function layout(m){
+ if(!m.img){let rw=1,rh=1;for(const w of m.warps||[]){rw=Math.max(rw,w.room[0]+1);rh=Math.max(rh,w.room[1]+1);}m.grid=0;m.rooms=[rw,rh];return;}
+ const w=m.img.width,h=m.img.height;m.grid=(w-1)%(RW+1)===0?1:0;
+ m.rooms=[Math.floor((w-m.grid)/(RW+m.grid)),Math.floor((h-m.grid)/(RH+m.grid))];
+}
+const origin=(m,rx,ry)=>[m.grid+rx*(RW+m.grid),m.grid+ry*(RH+m.grid)];
+function toRoom(m,ix,iy){const sx=RW+m.grid,sy=RH+m.grid,rx=Math.floor((ix-m.grid)/sx),ry=Math.floor((iy-m.grid)/sy);
+ return{rx,ry,lx:ix-m.grid-rx*sx,ly:iy-m.grid-ry*sy};}
+function size(m){return[m.img?m.img.width:m.rooms[0]*RW,m.img?m.img.height:m.rooms[1]*RH];}
+
+// --- drawing
+function renderBase(){
+ const m=cm();if(!m)return;layout(m);const[w,h]=size(m);
+ for(const c of [base,ov]){c.width=w;c.height=h;}
+ const g=base.getContext('2d');g.fillStyle='#111';g.fillRect(0,0,w,h);
+ if(m.img)g.drawImage(m.img,0,0);
+ else{g.strokeStyle='#333';for(let x=0;x<=m.rooms[0];x++){g.beginPath();g.moveTo(x*RW+.5,0);g.lineTo(x*RW+.5,h);g.stroke();}
+  for(let y=0;y<=m.rooms[1];y++){g.beginPath();g.moveTo(0,y*RH+.5);g.lineTo(w,y*RH+.5);g.stroke();}
+  g.fillStyle='#888';g.font='14px Inter,sans-serif';g.fillText('No image for "'+S.cur+'": drop '+S.cur+'.png to see the map.',12,24);}
+ zoom(S.z);draw();
+}
+function rectOf(m,w){const[ox,oy]=origin(m,w.room[0],w.room[1]);return[ox+w.area[0],oy+w.area[1],w.area[2],w.area[3]];}
+function arrivals(){const out=[];if(!S.showIn)return out;
+ for(const[name,m] of Object.entries(S.maps))(m.warps||[]).forEach((w,i)=>{if(w.to===S.cur)out.push({name,i,w});});return out;}
+function draw(){
+ const m=cm();if(!m)return;const g=ov.getContext('2d');g.clearRect(0,0,ov.width,ov.height);
+ const lw=Math.max(1,1/S.z);
+ for(const a of arrivals()){const[ox,oy]=origin(m,a.w.toRoom[0],a.w.toRoom[1]),x=ox+a.w.toPos[0],y=oy+a.w.toPos[1];
+  g.fillStyle=hue(a.name);g.strokeStyle='#000';g.lineWidth=lw;g.beginPath();g.moveTo(x,y-5);g.lineTo(x+5,y);g.lineTo(x,y+5);g.lineTo(x-5,y);g.closePath();g.fill();g.stroke();}
+ (m.warps||[]).forEach((w,i)=>{const[x,y,ww,hh]=rectOf(m,w),c=hue(w.to);
+  g.fillStyle=c+(i===S.sel?'88':'55');g.fillRect(x,y,ww,hh);
+  g.strokeStyle=i===S.sel?'#ffd23a':c;g.lineWidth=i===S.sel?2*lw:lw;g.strokeRect(x+.5,y+.5,ww-1,hh-1);
+  if(i===S.sel){g.fillStyle='#ffd23a';for(const[hx,hy] of corners(x,y,ww,hh))g.fillRect(hx-3*lw,hy-3*lw,6*lw,6*lw);}});
+ drawList();drawDest();
+}
+const corners=(x,y,w,h)=>[[x,y],[x+w,y],[x,y+h],[x+w,y+h]];
+function drawList(){
+ const m=cm(),f=$('#filter').value.toLowerCase(),L=$('#list');
+ L.innerHTML=(m&&m.warps||[]).map((w,i)=>({w,i})).filter(({w})=>!f||(w.name+' '+w.to).toLowerCase().includes(f))
+  .map(({w,i})=>`<button data-i="${i}" class="${i===S.sel?'on':''}"><span class="sw" style="background:${hue(w.to)}"></span><span style="flex:1">${esc(w.name||'(unnamed)')}</span><span class="mute">${w.room} → ${esc(w.to)} ${w.toRoom}</span></button>`).join('')
+  ||'<div class="mute">No warps loaded for this map yet. Drop its *-warps.json, or use Add warp.</div>';
+ L.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{select(+b.dataset.i,true);});
+}
+function drawDest(){
+ const w=W(),g=dest.getContext('2d');g.imageSmoothingEnabled=false;g.fillStyle='#000';g.fillRect(0,0,320,256);
+ if(!w){$('#destTitle').textContent='Destination';$('#destNote').textContent='Select a warp to see where it leads.';return;}
+ const dm=S.maps[w.to];$('#destTitle').textContent=`${w.to} room ${w.toRoom[0]},${w.toRoom[1]}`;
+ if(!dm||!dm.img){g.fillStyle='#888';g.font='14px Inter,sans-serif';g.fillText('Drop '+w.to+'.png to see this room.',16,30);}
+ else{layout(dm);const[ox,oy]=origin(dm,w.toRoom[0],w.toRoom[1]);g.drawImage(dm.img,ox,oy,RW,RH,0,0,320,256);
+  for(const o of dm.warps||[])if(o.room[0]===w.toRoom[0]&&o.room[1]===w.toRoom[1]){g.strokeStyle=hue(o.to);g.lineWidth=2;g.strokeRect(o.area[0]*2+1,o.area[1]*2+1,o.area[2]*2-2,o.area[3]*2-2);}}
+ const[px,py]=w.toPos;g.strokeStyle='#ffd23a';g.lineWidth=2;g.strokeRect((px-8)*2+1,(py-8)*2+1,30,30);
+ g.fillStyle='#ffd23a';g.fillRect(px*2-2,py*2-2,4,4);
+ $('#destNote').textContent=`Link lands at ${px},${py} (yellow box = his 16×16 sprite). Coloured boxes are that room's own warps. Click or drag to move the landing spot.`;
+}
+function zoom(z){S.z=z;const m=cm();if(!m)return;const[w,h]=size(m);for(const c of [base,ov]){c.style.width=w*z+'px';c.style.height=h*z+'px';}
+ $('#inner').style.width=w*z+'px';$('#inner').style.height=h*z+'px';
+ document.querySelectorAll('[data-z]').forEach(b=>b.classList.toggle('on',+b.dataset.z===z));draw();}
+
+// --- selection and the form
+function select(i,scroll){S.sel=i;form();draw();if(scroll&&W())centerOn(...rectOf(cm(),W()));}
+function centerOn(x,y,w,h){const mw=$('#mapwrap');mw.scrollTo({left:(x+w/2)*S.z-mw.clientWidth/2,top:(y+h/2)*S.z-mw.clientHeight/2,behavior:'smooth'});}
+const F={wName:w=>w.name,wRx:w=>w.room[0],wRy:w=>w.room[1],wAx:w=>w.area[0],wAy:w=>w.area[1],wAw:w=>w.area[2],wAh:w=>w.area[3],
+ wTo:w=>w.to,wTrx:w=>w.toRoom[0],wTry:w=>w.toRoom[1],wPx:w=>w.toPos[0],wPy:w=>w.toPos[1],wSnd:w=>w.sound||''};
+function form(){
+ const w=W();$('#form').hidden=!w;$('#noSel').hidden=!!w;if(!w)return;
+ for(const[id,get] of Object.entries(F)){const el=$('#'+id);if(document.activeElement!==el)el.value=get(w);}
+ $('#wSil').checked=!!w.silent;$('#probs').innerHTML=problems(w).map(p=>'⚠ '+esc(p)).join('<br>');
+}
+function problems(w){const p=[],[x,y,ww,hh]=w.area,m=cm();
+ if(ww<=0||hh<=0)p.push('Area has no size.');
+ if(x<0||y<0||x+ww>RW||y+hh>RH)p.push(`Area doesn't fit inside one ${RW}×${RH} room.`);
+ if(m&&m.img&&(w.room[0]>=m.rooms[0]||w.room[1]>=m.rooms[1]||w.room[0]<0||w.room[1]<0))p.push('Room is outside this map.');
+ const dm=S.maps[w.to];if(!w.to)p.push('No destination map.');
+ else if(dm&&dm.img){layout(dm);if(w.toRoom[0]<0||w.toRoom[1]<0||w.toRoom[0]>=dm.rooms[0]||w.toRoom[1]>=dm.rooms[1])p.push(`To room is outside ${w.to}.`);}
+ if(w.toPos[0]<0||w.toPos[1]<0||w.toPos[0]>RW||w.toPos[1]>RH)p.push('Landing spot is outside the room.');
+ return p;}
+function bindForm(){
+ for(const id of Object.keys(F))$('#'+id).addEventListener('change',e=>{const w=W();if(!w)return;snap();const v=e.target.value,n=parseInt(v)||0;
+  switch(id){case 'wName':w.name=v;break;case 'wTo':w.to=v.trim();break;case 'wSnd':if(v.trim())w.sound=v.trim();else delete w.sound;break;
+   case 'wRx':w.room[0]=n;break;case 'wRy':w.room[1]=n;break;case 'wAx':w.area[0]=n;break;case 'wAy':w.area[1]=n;break;
+   case 'wAw':w.area[2]=n;break;case 'wAh':w.area[3]=n;break;case 'wTrx':w.toRoom[0]=n;break;case 'wTry':w.toRoom[1]=n;break;
+   case 'wPx':w.toPos[0]=n;break;case 'wPy':w.toPos[1]=n;break;}
+  changed();});
+ $('#wSil').onchange=e=>{const w=W();if(!w)return;snap();if(e.target.checked)w.silent=true;else delete w.silent;changed();};
+}
+
+// --- edits, undo, output
+function snap(){S.undo.push(JSON.stringify({cur:S.cur,sel:S.sel,warps:cm().warps}));if(S.undo.length>200)S.undo.shift();}
+function changed(){form();draw();save();}
+function fmt(v){return Array.isArray(v)?'['+v.map(fmt).join(', ')+']':JSON.stringify(v);}
+// Same layout as warps_to_json.py: one warp per line, sorted by room, then by position in the room.
+function out(warps){
+ const s=[...warps].sort((a,b)=>a.room[1]-b.room[1]||a.room[0]-b.room[0]||a.area[1]-b.area[1]||a.area[0]-b.area[0]);
+ return '[\n'+s.map(w=>{const ks=[...KEYS.filter(k=>k in w),...Object.keys(w).filter(k=>!KEYS.includes(k))];
+  return '  {'+ks.map(k=>JSON.stringify(k)+': '+fmt(w[k])).join(', ')+'}';}).join(',\n')+'\n]\n';
+}
+function save(){
+ const m=cm();if(!m)return;$('#outName').textContent=S.cur+'-warps.json';document.title=S.cur+' - Warp editor';$('#out').value=m.warps?out(m.warps):'';
+ try{const all={};for(const[n,x] of Object.entries(S.maps))if(x.warps)all[n]=x.warps;localStorage.setItem('we:warps',JSON.stringify(all));localStorage.setItem('we:cur',S.cur);
+  $('#saved').textContent='Edits are kept in this browser until you load a new warp file for this map.';}catch(e){}
+}
+function doUndo(){const u=S.undo.pop();if(!u)return;const s=JSON.parse(u);map(s.cur).warps=s.warps;if(S.cur!==s.cur)setMap(s.cur);S.sel=s.sel;changed();}
+
+// --- mouse on the map: select, move, resize, add
+function imgPt(e){const r=ov.getBoundingClientRect();return[(e.clientX-r.left)/S.z,(e.clientY-r.top)/S.z];}
+ov.addEventListener('pointerdown',e=>{
+ const m=cm();if(!m)return;const[ix,iy]=imgPt(e),tol=6/S.z;m.warps=m.warps||[];
+ if(S.add){const p=toRoom(m,ix,iy);if(p.lx<0||p.ly<0||p.lx>=RW||p.ly>=RH)return;snap();
+  const lx=clamp(Math.floor(p.lx/Math.max(S.snap,8))*Math.max(S.snap,8),0,RW-16),ly=clamp(Math.floor(p.ly/Math.max(S.snap,8))*Math.max(S.snap,8),0,RH-16);
+  m.warps.push({name:'Warp_new',room:[p.rx,p.ry],area:[lx,ly,16,16],to:S.cur,toRoom:[p.rx,p.ry],toPos:[80,64]});
+  S.add=false;$('#addBtn').classList.remove('on');select(m.warps.length-1);save();return;}
+ const w=W();
+ if(w){const[x,y,ww,hh]=rectOf(m,w),k=corners(x,y,ww,hh).findIndex(([hx,hy])=>Math.abs(hx-ix)<=tol&&Math.abs(hy-iy)<=tol);
+  if(k>=0){S.drag={kind:'size',k,start:[ix,iy],orig:JSON.parse(JSON.stringify(w)),snapped:false};ov.setPointerCapture(e.pointerId);return;}}
+ // smallest box under the pointer wins, so a door inside a big area can still be picked
+ let best=-1,ba=1e9;m.warps.forEach((w,i)=>{const[x,y,ww,hh]=rectOf(m,w);if(ix>=x&&iy>=y&&ix<x+ww&&iy<y+hh&&ww*hh<ba){best=i;ba=ww*hh;}});
+ if(best>=0){select(best);S.drag={kind:'move',start:[ix,iy],orig:JSON.parse(JSON.stringify(m.warps[best])),snapped:false};ov.setPointerCapture(e.pointerId);return;}
+ for(const a of arrivals()){const am=S.maps[S.cur],[ox,oy]=origin(am,a.w.toRoom[0],a.w.toRoom[1]);
+  if(Math.abs(ox+a.w.toPos[0]-ix)<=6&&Math.abs(oy+a.w.toPos[1]-iy)<=6){setMap(a.name);select(a.i,true);return;}}
+ select(-1);
+});
+ov.addEventListener('pointermove',e=>{
+ const m=cm();if(!m)return;const[ix,iy]=imgPt(e),p=toRoom(m,ix,iy);
+ $('#hover').textContent=`room ${p.rx},${p.ry} · ${Math.floor(p.lx)},${Math.floor(p.ly)} in the room`;
+ const d=S.drag;if(!d)return;const w=W(),o=d.orig,dx=ix-d.start[0],dy=iy-d.start[1];
+ if(!d.snapped&&(Math.abs(dx)>=1||Math.abs(dy)>=1)){snap();d.snapped=true;}
+ if(d.kind==='move'){const[x0,y0]=rectOf(m,o),q=toRoom(m,x0+dx+o.area[2]/2,y0+dy+o.area[3]/2); // the room under the box's centre
+  q.rx=clamp(q.rx,0,m.rooms[0]-1);q.ry=clamp(q.ry,0,m.rooms[1]-1);const[rx0,ry0]=origin(m,q.rx,q.ry);
+  w.room=[q.rx,q.ry];w.area[0]=clamp(snapV(x0+dx-rx0),0,RW-o.area[2]);w.area[1]=clamp(snapV(y0+dy-ry0),0,RH-o.area[3]);}
+ else{let[x1,y1,x2,y2]=[o.area[0],o.area[1],o.area[0]+o.area[2],o.area[1]+o.area[3]];
+  if(d.k===0||d.k===2)x1=clamp(snapV(x1+dx),0,x2-1);else x2=clamp(snapV(x2+dx),x1+1,RW);
+  if(d.k<2)y1=clamp(snapV(y1+dy),0,y2-1);else y2=clamp(snapV(y2+dy),y1+1,RH);
+  w.area=[x1,y1,x2-x1,y2-y1];}
+ form();draw();
+});
+ov.addEventListener('pointerup',()=>{if(S.drag&&S.drag.snapped)save();S.drag=null;});
+
+// --- destination room: click or drag to set the landing spot
+let destDrag=false;
+function setLanding(e){const w=W();if(!w)return;const r=dest.getBoundingClientRect();
+ w.toPos=[clamp(Math.round((e.clientX-r.left)/r.width*RW),0,RW),clamp(Math.round((e.clientY-r.top)/r.height*RH),0,RH)];form();draw();}
+dest.addEventListener('pointerdown',e=>{if(!W())return;snap();destDrag=true;dest.setPointerCapture(e.pointerId);setLanding(e);});
+dest.addEventListener('pointermove',e=>{if(destDrag)setLanding(e);});
+dest.addEventListener('pointerup',()=>{if(destDrag)save();destDrag=false;});
+$('#goDest').onclick=()=>{const w=W();if(!w||!w.to)return;const fromName=S.cur,fromSel=S.sel;
+ setMap(w.to);S.sel=-1;const m=cm();const[ox,oy]=origin(m,w.toRoom[0],w.toRoom[1]);
+ status(`Showing where <b>${esc(map(fromName).warps[fromSel].name)}</b> lands. Its yellow diamond is an arrival marker; click it to go back to that warp.`);
+ setTimeout(()=>centerOn(ox,oy,RW,RH),50);};
+
+// --- keyboard
+addEventListener('keydown',e=>{
+ const t=e.target.tagName;if(t==='INPUT'||t==='TEXTAREA'||t==='SELECT')return;
+ if((e.ctrlKey||e.metaKey)&&e.key==='z'){e.preventDefault();doUndo();return;}
+ const w=W();if(!w)return;
+ const step=e.shiftKey?1:S.snap,d={ArrowLeft:[-step,0],ArrowRight:[step,0],ArrowUp:[0,-step],ArrowDown:[0,step]}[e.key];
+ if(d){e.preventDefault();snap();w.area[0]=clamp(w.area[0]+d[0],0,RW-w.area[2]);w.area[1]=clamp(w.area[1]+d[1],0,RH-w.area[3]);changed();}
+ if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();delWarp();}
+ if(e.key==='Escape'){S.add=false;$('#addBtn').classList.remove('on');}
+});
+function delWarp(){const m=cm();if(!W())return;snap();m.warps.splice(S.sel,1);S.sel=-1;changed();}
+
+// --- loading files (and keeping them in this browser between visits)
+function idb(){return new Promise((res,rej)=>{const r=indexedDB.open('warp-editor',1);r.onupgradeneeded=()=>r.result.createObjectStore('img');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});}
+async function idbPut(k,v){try{const db=await idb();db.transaction('img','readwrite').objectStore('img').put(v,k);}catch(e){}}
+async function idbAll(){try{const db=await idb();return await new Promise(res=>{const out=[],c=db.transaction('img').objectStore('img').openCursor();
+ c.onsuccess=()=>{const x=c.result;if(x){out.push([x.key,x.value]);x.continue();}else res(out);};c.onerror=()=>res(out);});}catch(e){return[];}}
+const mapNameOf=f=>{const n=f.replace(/\.(png|json)$/i,'').replace(/-warps$/i,'');return ALIAS[n]||n;};
+
+async function takeFiles(files){
+ const msgs=[];let first=null;
+ for(const f of files){
+  try{
+   if(/\.json$/i.test(f.name)){const d=JSON.parse(await f.text());if(!Array.isArray(d))throw new Error('expected a list of warps');
+    const n=mapNameOf(f.name);map(n).warps=d;msgs.push(`${f.name} → ${n} (${d.length} warps)`);first=first||n;}
+   else{const n=mapNameOf(f.name),m=map(n);m.img=await createImageBitmap(f);m.file=f.name;layout(m);idbPut(n,{file:f.name,blob:f});
+    msgs.push(`${f.name} → ${n} (${m.rooms[0]}×${m.rooms[1]} rooms${m.grid?', with grid lines':''})`);first=first||n;}
+  }catch(e){msgs.push(f.name+': '+e.message);}
+ }
+ refreshMaps();if(first&&(!S.cur||!cm().img&&!cm().warps))setMap(first);else{renderBase();save();}
+ status(esc(msgs.join(' · ')));
+}
+function refreshMaps(){
+ const names=Object.keys(S.maps).sort(),sel=$('#mapSel');
+ sel.innerHTML=names.map(n=>`<option ${n===S.cur?'selected':''}>${esc(n)}</option>`).join('');
+ $('#mapNames').innerHTML=names.map(n=>`<option value="${esc(n)}">`).join('');
+ $('#imgList').innerHTML=names.filter(n=>S.maps[n].img).map(n=>`<div class="r"><span class="mute" style="width:170px">${esc(S.maps[n].file)}</span> is map <input data-img="${esc(n)}" value="${esc(n)}"></div>`).join('')||'<div class="mute">No images yet.</div>';
+ document.querySelectorAll('[data-img]').forEach(i=>i.onchange=()=>{const from=i.dataset.img,to=i.value.trim();if(!to||to===from)return;
+  const m=map(to);m.img=S.maps[from].img;m.file=S.maps[from].file;S.maps[from].img=null;idbPut(to,{file:m.file,blob:null,from});
+  ALIAS[from]=to;try{localStorage.setItem('we:alias',JSON.stringify(ALIAS));}catch(e){}
+  if(!S.maps[from].warps)delete S.maps[from];refreshMaps();renderBase();draw();});
+}
+function setMap(n){S.cur=n;S.sel=-1;map(n);refreshMaps();renderBase();form();save();}
+
+$('#fImg').onchange=e=>takeFiles([...e.target.files]);$('#fJson').onchange=e=>takeFiles([...e.target.files]);
+$('#mapSel').onchange=e=>setMap(e.target.value);
+addEventListener('dragover',e=>{e.preventDefault();document.body.classList.add('drag');});
+addEventListener('dragleave',e=>{if(!e.relatedTarget)document.body.classList.remove('drag');});
+addEventListener('drop',e=>{e.preventDefault();document.body.classList.remove('drag');takeFiles([...e.dataTransfer.files]);});
+document.querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>zoom(+b.dataset.z));
+$('#snap').onchange=e=>S.snap=+e.target.value;
+$('#addBtn').onclick=e=>{S.add=!S.add;e.target.classList.toggle('on',S.add);if(S.add)$('#hover').textContent='Click a spot on the map to place a 16×16 warp there.';};
+$('#inBtn').onclick=e=>{S.showIn=!S.showIn;e.target.classList.toggle('on',S.showIn);draw();};
+$('#undo').onclick=doUndo;$('#del').onclick=delWarp;
+$('#dup').onclick=()=>{const m=cm(),w=W();if(!w)return;snap();const c=JSON.parse(JSON.stringify(w));c.name+='_copy';
+ c.area[0]=clamp(c.area[0]+16,0,RW-c.area[2]);m.warps.push(c);select(m.warps.length-1);save();};
+$('#filter').oninput=drawList;
+$('#copy').onclick=async e=>{try{await navigator.clipboard.writeText($('#out').value);e.target.textContent='Copied';}catch(_){$('#out').select();e.target.textContent='Selected, press Ctrl+C';}setTimeout(()=>e.target.textContent='Copy',1500);};
+$('#loadTxt').onclick=()=>{try{const d=JSON.parse($('#out').value);if(!Array.isArray(d))throw new Error('expected a list of warps');snap();cm().warps=d;S.sel=-1;changed();renderBase();}catch(e){status('Could not load: '+esc(e.message));}};
+bindForm();
+
+// --- reopen what was loaded last time
+(async()=>{
+ try{Object.assign(ALIAS,JSON.parse(localStorage.getItem('we:alias')||'{}'));}catch(e){}
+ for(const[n,v] of await idbAll()){if(!v.blob)continue;try{const m=map(ALIAS[n]||n);m.img=await createImageBitmap(v.blob);m.file=v.file;layout(m);}catch(e){}}
+ try{const all=JSON.parse(localStorage.getItem('we:warps')||'{}');for(const[n,w] of Object.entries(all))map(n).warps=w;}catch(e){}
+ const names=Object.keys(S.maps);if(names.length){let c=null;try{c=localStorage.getItem('we:cur');}catch(e){}setMap(c&&S.maps[c]?c:names[0]);}
+ else{refreshMaps();draw();}
+})();
+}
+</script>
+</body></html>

@@ -4,28 +4,35 @@ Turns a ripped map image into the two files the game reads: a tile atlas and a t
 Usage, from anywhere (paths are found from this script's place in tools/):
 
     python3 tools/build_tile_ids.py overworld
+    python3 tools/build_tile_ids.py overworld -xc FF0000 00FF00
 
   reads    assets/maps/overworld.png
   writes   assets/maps/tiles/overworld-atlas.png     every distinct 16x16 tile, 32 per row
            assets/maps/tiles/overworld-tile_ids.png  one pixel per map cell, id = R + G*256
 
-The map image has rooms of 10x8 tiles (16x16 px each). Two layouts are understood, and the
-script works out which from the image's width:
-  - with a 1-px grid line around every room (161 px per room + 1), like overworld.png
-  - rooms packed edge to edge (160 px per room), like tail_cave.png
+Two layouts are understood, and the script works out which from the image's width:
+  - with a 1-px grid line around every room (161 px per room + 1), like overworld.png (Mister Mike)
+  - rooms packed edge to edge (160 px per room), like tail_cave.png (direct rip from game)
 
-If the two output files already exist they are used, not ignored:
+If the two output files already exist they are used:
   - the old atlas is loaded first, so every tile keeps its id. Every JSON table (interactive,
     terrain, animated) is keyed by tile id, so renumbering would break every label. Extra atlas
     tiles that aren't on the map (like the dug hole) are kept too. New tiles go at the end.
   - the old tile-id map sets how many cells to read (so rooms drawn below the map, like the
     overworld's alternate rooms, are skipped), and the script reports which cells changed.
+
+-xc / --extra-colors adds solid-color tiles (6-digit hex, with or without #) to the atlas,
+e.g. a marker to paint with in an editor. Colours already in the atlas are reported, not
+added twice. Quote any color that starts with #, or the shell treats the rest as a comment.
+
 If they don't exist, they are created: ids start at 0 and the map size comes from ROOMS
 below, or from how many whole rooms fit in the image.
 
 Needs Pillow and NumPy:  pip install pillow numpy
 """
+import argparse
 import os
+import re
 import sys
 
 import numpy as np
@@ -34,10 +41,6 @@ from PIL import Image
 TILE = 16
 ROOM_TILES = (10, 8)   # tiles per room, x and y (a Game Boy screen is 160x128 px)
 COLS = 32              # atlas tiles per row (InteractiveTiles.AtlasColumns)
-
-# Solid-colour tiles to make sure the atlas has, e.g. a marker to paint with in an editor.
-# Added after the map's tiles if they aren't already there.
-EXTRA_COLORS = ["FF0000"]
 
 # Rooms across and down for maps whose image holds more than the map itself. Only used when
 # there's no old tile-id map to copy the size from.
@@ -110,11 +113,29 @@ def read_ids(path):
     return px[..., 0] | (px[..., 1] << 8)
 
 
+def hex_color(text):
+    """argparse type: '#FF0000' or 'ff0000' -> 'FF0000'. Rejects anything else."""
+    value = text.lstrip("#").upper()
+    if not re.fullmatch(r"[0-9A-F]{6}", value):
+        raise argparse.ArgumentTypeError(f"{text!r} isn't a 6-digit hex color like FF0000")
+    return value
+
+
+def parse_args():
+    parser = argparse.ArgumentParser(
+        description="Turn a ripped map image into a tile atlas and a tile-id map.",
+        epilog="Example: python3 tools/build_tile_ids.py overworld -xc FF0000 00FF00")
+    parser.add_argument("map", help='map name, e.g. "overworld" (reads assets/maps/<map>.png)')
+    parser.add_argument("-xc", "--extra-colors", "-extracolors", dest="extra_colors",
+                        nargs="+", type=hex_color, default=[], metavar="HEX",
+                        help="solid-color tiles to add to the atlas, e.g. FF0000 00FF00")
+    return parser.parse_args()
+
+
 def main():
     global GRID
-    if len(sys.argv) != 2 or sys.argv[1] in ("-h", "--help"):
-        sys.exit(__doc__)
-    map_id = os.path.splitext(os.path.basename(sys.argv[1]))[0]   # "overworld.png" works too
+    args = parse_args()
+    map_id = os.path.splitext(os.path.basename(args.map))[0]   # "overworld.png" works too
     map_path = os.path.join(MAPS, f"{map_id}.png")
     atlas_path = os.path.join(TILES, f"{map_id}-atlas.png")
     ids_path = os.path.join(TILES, f"{map_id}-tile_ids.png")
@@ -159,8 +180,8 @@ def main():
                 added.append((lookup[key], tx, ty))
             ids[ty, tx] = lookup[key]
 
-    for hexcol in EXTRA_COLORS:
-        rgb = [int(hexcol.lstrip("#")[k:k + 2], 16) for k in (0, 2, 4)]
+    for hexcol in args.extra_colors:
+        rgb = [int(hexcol[k:k + 2], 16) for k in (0, 2, 4)]
         t = np.full((TILE, TILE, 3), rgb, dtype=np.uint8)
         if t.tobytes() in lookup:
             print(f"#{hexcol} is already tile #{lookup[t.tobytes()]}")
