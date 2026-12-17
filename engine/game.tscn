@@ -77,6 +77,10 @@
 [ext_resource type="PackedScene" uid="uid://iy0f0bawcdju" path="res://entity/hardhat_beetle.tscn" id="73_m83jr"]
 [ext_resource type="PackedScene" uid="uid://ce6wn7fnr0eul" path="res://entity/zol.tscn" id="74_q0ssb"]
 [ext_resource type="PackedScene" uid="uid://l32op3b1qkto" path="res://entity/gel.tscn" id="75_02chc"]
+[ext_resource type="PackedScene" uid="uid://c541c28ir8wff" path="res://entity/stalfos_evasive.tscn" id="76_02chc"]
+[ext_resource type="PackedScene" uid="uid://f0w63y7csr8f" path="res://entity/mini_moldorm.tscn" id="77_52gdh"]
+[ext_resource type="PackedScene" uid="uid://bthtblrt46ltf" path="res://entity/rolling_bones.tscn" id="78_dsyce"]
+[ext_resource type="PackedScene" uid="uid://80qdugp5vyc3" path="res://entity/rolling_bones_bar.tscn" id="79_roar3"]
 
 [sub_resource type="Resource" id="Resource_7530g"]
 script = ExtResource("32_vae2l")
@@ -334,12 +338,17 @@ Scenes = Dictionary[String, PackedScene]({
 "Gel": ExtResource("75_02chc"),
 "HardhatBeetle": ExtResource("73_m83jr"),
 "Keese": ExtResource("68_2hnnv"),
+"MiniMoldorm": ExtResource("77_52gdh"),
 "Octorok": ExtResource("67_ptdrr"),
+"RollingBones": ExtResource("78_dsyce"),
+"RollingBonesBar": ExtResource("79_roar3"),
 "SparkClockwise": ExtResource("69_ao5y2"),
 "SparkCounterClockwise": ExtResource("70_qkgmc"),
 "SpikeTrap": ExtResource("71_qkgmc"),
+"StalfosEvasive": ExtResource("76_02chc"),
 "Zol": ExtResource("74_q0ssb")
 })
+DebugLog = true
 
 [node name="PickupSpawner" type="Node" parent="." unique_id=964669948 node_paths=PackedStringArray("Scroller")]
 script = ExtResource("66_ge6t4")

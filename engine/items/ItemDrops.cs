@@ -1,12 +1,5 @@
 using Godot;
 
-// Add as a child of the Game root (next to the Player) and fill in the fields.
-// It listens to InteractiveTiles.EntitySpawnRequested and rolls the drop.
-//
-// Original odds for a cut bush (LADX-Disassembly, bank0.asm ".dropRandomItem"):
-//   * 1 in 8 bushes drops anything at all  (random byte & 7 == 0)
-//   * if it does, it is a rupee or a heart, 50/50
-//   => 1/16 rupee, 1/16 heart, 7/8 nothing. Bushes never drop bombs or arrows.
 public partial class ItemDrops : Node
 {
 	[Export] public InteractiveTiles Tiles { get; set; }
@@ -39,6 +32,14 @@ public partial class ItemDrops : Node
 
 	private void OnSpawnRequested(string entityName, Vector2 position)
 	{
+		if (entityName is "heart" or "rupee")
+		{
+			PackedScene exact = entityName == "heart" ? HeartScene : RupeeScene;
+			if (exact != null)
+				Callable.From(() => Spawn(exact, position)).CallDeferred();
+			return;
+		}
+
 		// interactive_tiles.json says "hr" (heart or rupee) for bushes.
 		if (entityName != "hr")
 			return;

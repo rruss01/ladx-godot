@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://bthtblrt46ltf"]
+
+[ext_resource type="Script" uid="uid://uq5ygto835nt" path="res://entity/RollingBones.cs" id="1_pll6u"]
+[ext_resource type="AudioStream" uid="uid://b27x65dc5f57v" path="res://audio/sfx/enemies/general/enemy_jump.wav" id="2_all6h"]
+[ext_resource type="AudioStream" uid="uid://mlpmiiyjpdwi" path="res://audio/sfx/enemies/bosses/general/boss_hit.wav" id="3_5n4r6"]
+[ext_resource type="AudioStream" uid="uid://sitqniwe57hc" path="res://audio/sfx/enemies/bosses/general/boss_die.wav" id="4_w1r23"]
+[ext_resource type="Texture2D" uid="uid://dqp02ir4j8ijv" path="res://assets/entity/rolling_bones.png" id="5_srgyd"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qh1uv"]
+atlas = ExtResource("5_srgyd")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4g4mp"]
+atlas = ExtResource("5_srgyd")
+region = Rect2(24, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gysg5"]
+atlas = ExtResource("5_srgyd")
+region = Rect2(48, 0, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_d6d7a"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qh1uv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4g4mp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gysg5")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vgjww"]
+size = Vector2(10, 10)
+
+[node name="RollingBones" type="CharacterBody2D" unique_id=2119447016]
+motion_mode = 1
+script = ExtResource("1_pll6u")
+BounceSound = ExtResource("2_all6h")
+MaxHealth = 8
+ContactDamage = 2
+HitSound = ExtResource("3_5n4r6")
+DeathSound = ExtResource("4_w1r23")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=807283879]
+sprite_frames = SubResource("SpriteFrames_d6d7a")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1883269509]
+visible = false
+shape = SubResource("RectangleShape2D_vgjww")

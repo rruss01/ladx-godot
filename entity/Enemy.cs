@@ -297,7 +297,6 @@ public abstract partial class Enemy : CharacterBody2D
 		_recoilTicks = RecoilTicks;
 	}
 
-	// GetEntityDirectionToLink: whichever axis Link is farther along wins; a tie is vertical.
 	protected Vector2I DirectionToPlayer()
 	{
 		Vector2 d = Player.GlobalPosition - GlobalPosition;

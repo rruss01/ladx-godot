@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://80qdugp5vyc3"]
+
+[ext_resource type="Script" uid="uid://c5pnf5ikt01sl" path="res://entity/RollingBonesBar.cs" id="1_gwfhd"]
+[ext_resource type="Texture2D" uid="uid://dqp02ir4j8ijv" path="res://assets/entity/rolling_bones.png" id="1_rt0pj"]
+[ext_resource type="AudioStream" uid="uid://bssdy7cmuneol" path="res://audio/sfx/enemies/bosses/rollingbones_roller.wav" id="2_5srb0"]
+[ext_resource type="AudioStream" uid="uid://cu680fvl8x6kx" path="res://audio/sfx/player/player_rebound.wav" id="3_5g1tw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_irxny"]
+atlas = ExtResource("1_rt0pj")
+region = Rect2(72, 8, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dl61r"]
+atlas = ExtResource("1_rt0pj")
+region = Rect2(88, 8, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_d6d7a"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_irxny")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dl61r")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vgjww"]
+size = Vector2(12, 96)
+
+[node name="RollingBonesBar" type="CharacterBody2D" unique_id=930032914]
+motion_mode = 1
+safe_margin = 0.001
+script = ExtResource("1_gwfhd")
+RollSound = ExtResource("2_5srb0")
+BumpSound = ExtResource("3_5g1tw")
+HitboxHalf = Vector2i(6, 48)
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1234856297]
+sprite_frames = SubResource("SpriteFrames_d6d7a")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=538972672]
+visible = false
+shape = SubResource("RectangleShape2D_vgjww")
