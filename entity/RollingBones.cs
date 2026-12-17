@@ -160,9 +160,7 @@ public partial class RollingBones : Enemy
 	private void UpdateDeath()
 	{
 		_deathTicks--;
-		bool flash = (_deathTicks & 4) != 0;
-		if (Sprite != null)
-			Sprite.SelfModulate = flash ? new Color(1f, 0.35f, 0.35f) : Colors.White;
+		ShowHurtPalette((_deathTicks & 4) != 0);
 
 		if (_deathTicks < DeathPuffsBelow && (_deathTicks & 7) == 0)
 			Poof(GlobalPosition + new Vector2(Random(15) - 8, Random(15) - 8));

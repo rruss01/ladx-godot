@@ -58,6 +58,8 @@ public partial class Player : CharacterBody2D
 	public override void _Ready()
 	{
 		AddToGroup("player");
+		CollisionLayer = PhysicsLayers.Player;
+		CollisionMask = PhysicsLayers.World;
 		ProcessPhysicsPriority = -1;
 		_sprite = GetNode<AnimatedSprite2D>("Sprite");
 		GlobalPosition = GlobalPosition.Round();

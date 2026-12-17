@@ -91,6 +91,7 @@ public abstract partial class Enemy : CharacterBody2D
 	protected bool IgnoresSword { get; set; }
 	protected bool Intangible { get; set; }
 	protected int FlashTicks => _flashTicks;
+	private ShaderMaterial _normalMaterial, _hurtMaterial;
 	public bool IsFalling => _fallTicks > 0;
 	private int _fallTicks;
 	private Vector2 _fallTarget;
@@ -109,6 +110,9 @@ public abstract partial class Enemy : CharacterBody2D
 		AddToGroup("enemy");
 		Health = MaxHealth;
 		Sprite = GetNodeOrNull<AnimatedSprite2D>("Sprite");
+		if (Sprite != null && Sprite.Material == null)
+			(_normalMaterial, _hurtMaterial) = PaletteAnalyzer.MaterialsFor(Sprite.SpriteFrames);
+		ShowHurtPalette(false);
 		Player = GetTree().GetFirstNodeInGroup("player") as Player;
 		GlobalPosition = GlobalPosition.Round();
 
@@ -123,9 +127,8 @@ public abstract partial class Enemy : CharacterBody2D
 			_hasRoom = true;
 		}
 
-		CollisionLayer = 0;
-		if (Player != null)
-			AddCollisionExceptionWith(Player);
+		CollisionLayer = PhysicsLayers.Enemies;
+		CollisionMask = PhysicsLayers.World;
 	}
 
 	// "sealed" stops subclasses overriding this. They write Think() instead, so the order
@@ -258,8 +261,7 @@ public abstract partial class Enemy : CharacterBody2D
 		_flashTicks = 0;
 		Vector2 cell = (GlobalPosition / 16).Floor() * 16;
 		_fallTarget = cell + new Vector2(8, 8);
-		if (Sprite != null)
-			Sprite.SelfModulate = Colors.White;
+		ShowHurtPalette(false);
 	}
 
 	private void UpdateFalling()
@@ -358,13 +360,13 @@ public abstract partial class Enemy : CharacterBody2D
 	{
 		if (_flashTicks > 0)
 			_flashTicks--;
-		if (Sprite == null)
-			return;
+		ShowHurtPalette(_flashTicks > 0 && (_flashTicks & 4) != 0);
+	}
 
-		// Stand-in look: the original swaps to a hurt palette. When you give enemies the
-		// palette shader that Link uses, change this to swap palettes instead.
-		bool hurt = _flashTicks > 0 && (_flashTicks & 4) != 0;
-		Sprite.SelfModulate = hurt ? new Color(1f, 0.35f, 0.35f) : Colors.White;
+	protected void ShowHurtPalette(bool hurt)
+	{
+		if (Sprite != null && _normalMaterial != null)
+			Sprite.Material = hurt ? _hurtMaterial : _normalMaterial;
 	}
 
 	private void StartDeathCloud()

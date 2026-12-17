@@ -28,7 +28,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vgjww"]
-size = Vector2(12, 96)
+size = Vector2(12, 16)
 
 [node name="RollingBonesBar" type="CharacterBody2D" unique_id=930032914]
 motion_mode = 1

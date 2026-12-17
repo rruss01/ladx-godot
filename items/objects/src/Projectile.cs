@@ -5,7 +5,7 @@ public partial class Projectile : Area2D
 {
 	public enum Side { Player, Enemy } // affiliation
 
-	[Export] public uint WallMask { get; set; } = 1;
+	[Export] public uint WallMask { get; set; } = PhysicsLayers.World;
 	[Export] public Side Affiliation { get; set; } = Side.Player;
 	[Export] public int Damage { get; set; } = 2;
 	public int Speed = 32;

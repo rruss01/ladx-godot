@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System.Text.Json;
 using Godot;
 
-public partial class EntitySpawner : Node
+public partial class EntitySpawner : Node2D
 {
 	private const string DataPath = "res://maps/data/room_entities.json";
 	private const int RecentRoomSlots = 6;   // wRecentRooms

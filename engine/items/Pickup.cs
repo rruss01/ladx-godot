@@ -47,6 +47,8 @@ public partial class Pickup : Area2D
 			QueueFree();
 			return;
 		}
+		CollisionLayer = 0;
+		CollisionMask = PhysicsLayers.Player;
 		BodyEntered += OnBodyEntered;
 	}
 	
