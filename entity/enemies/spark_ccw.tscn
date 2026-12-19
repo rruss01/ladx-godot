@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bdkr13x4i0kry"]
 
-[ext_resource type="Script" uid="uid://ddjjcg34xfyvj" path="res://entity/Spark.cs" id="1_ixj25"]
+[ext_resource type="Script" uid="uid://ddjjcg34xfyvj" path="res://entity/enemies/src/Spark.cs" id="1_ixj25"]
 [ext_resource type="Texture2D" uid="uid://c86m06md5wpjo" path="res://assets/entity/enemies.png" id="2_b864l"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_s44q7"]

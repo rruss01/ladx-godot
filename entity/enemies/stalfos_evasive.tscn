@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c541c28ir8wff"]
 
-[ext_resource type="Script" uid="uid://bnfyxkmacs8ov" path="res://entity/StalfosEvasive.cs" id="1_vcymi"]
+[ext_resource type="Script" uid="uid://bnfyxkmacs8ov" path="res://entity/enemies/src/StalfosEvasive.cs" id="1_vcymi"]
 [ext_resource type="Texture2D" uid="uid://c86m06md5wpjo" path="res://assets/entity/enemies.png" id="2_sbmjw"]
 [ext_resource type="AudioStream" uid="uid://b27x65dc5f57v" path="res://audio/sfx/enemies/general/enemy_jump.wav" id="2_veq36"]
 [ext_resource type="AudioStream" uid="uid://bjmkmjthp5j80" path="res://audio/sfx/enemies/general/enemy_hit.wav" id="3_jrlqf"]

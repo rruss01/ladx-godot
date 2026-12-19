@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bthtblrt46ltf"]
 
-[ext_resource type="Script" uid="uid://uq5ygto835nt" path="res://entity/RollingBones.cs" id="1_pll6u"]
+[ext_resource type="Script" uid="uid://uq5ygto835nt" path="res://entity/enemies/src/RollingBones.cs" id="1_pll6u"]
 [ext_resource type="AudioStream" uid="uid://b27x65dc5f57v" path="res://audio/sfx/enemies/general/enemy_jump.wav" id="2_all6h"]
 [ext_resource type="AudioStream" uid="uid://mlpmiiyjpdwi" path="res://audio/sfx/enemies/bosses/general/boss_hit.wav" id="3_5n4r6"]
 [ext_resource type="AudioStream" uid="uid://sitqniwe57hc" path="res://audio/sfx/enemies/bosses/general/boss_die.wav" id="4_w1r23"]

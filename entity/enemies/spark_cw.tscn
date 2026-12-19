@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bpq4mpbsmqtgd"]
 
 [ext_resource type="Texture2D" uid="uid://c86m06md5wpjo" path="res://assets/entity/enemies.png" id="1_pl70h"]
-[ext_resource type="Script" uid="uid://ddjjcg34xfyvj" path="res://entity/Spark.cs" id="1_s44q7"]
+[ext_resource type="Script" uid="uid://ddjjcg34xfyvj" path="res://entity/enemies/src/Spark.cs" id="1_s44q7"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_s44q7"]
 atlas = ExtResource("1_pl70h")

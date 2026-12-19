@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://iy0f0bawcdju"]
 
-[ext_resource type="Script" uid="uid://b8284fhr60r83" path="res://entity/HardhatBeetle.cs" id="1_4mw62"]
+[ext_resource type="Script" uid="uid://b8284fhr60r83" path="res://entity/enemies/src/HardhatBeetle.cs" id="1_4mw62"]
 [ext_resource type="AudioStream" uid="uid://bjmkmjthp5j80" path="res://audio/sfx/enemies/general/enemy_hit.wav" id="2_hcj1n"]
 [ext_resource type="Texture2D" uid="uid://c86m06md5wpjo" path="res://assets/entity/enemies.png" id="2_vmprq"]
 [ext_resource type="AudioStream" uid="uid://cpygavm6a7paq" path="res://audio/sfx/enemies/general/enemy_fall.wav" id="3_xppu8"]

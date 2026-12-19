@@ -178,7 +178,7 @@ public partial class InteractiveTiles : Node
 		return ReactAt(cell, kind, power, allowSpawns);
 	}
 
-	public bool ReactAt(Vector2I cell, Interaction kind, int power, bool allowSpawns)
+	private bool ReactAt(Vector2I cell, Interaction kind, int power, bool allowSpawns)
 	{
 		if (!_current.TryGetValue(cell, out int id) || id < 0)
 		{
@@ -425,7 +425,7 @@ public partial class InteractiveTiles : Node
 		if (!_behaviors.TryGetValue(id, out TileBehavior b))
 			return false;
 		foreach (Interaction kind in b.Reactions.Keys)
-			if (kind is not Interaction.Shovel or Interaction.Close)
+			if (kind is not (Interaction.Shovel or Interaction.Close))
 				return true;   // something that can be cut, lifted, bombed...
 		return false;
 	}

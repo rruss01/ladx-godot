@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://crnbeli3aeocr"]
 
-[ext_resource type="Script" uid="uid://dem342xx3ijsg" path="res://entity/Moldorm.cs" id="1_p1xdf"]
+[ext_resource type="Script" uid="uid://dem342xx3ijsg" path="res://entity/enemies/src/Moldorm.cs" id="1_p1xdf"]
 [ext_resource type="AudioStream" uid="uid://bbbj3tvqaj8iy" path="res://audio/sfx/enemies/bosses/moldorm_speedy.wav" id="2_dv6tf"]
 [ext_resource type="Texture2D" uid="uid://bue85rs4dey6c" path="res://assets/entity/moldorm.png" id="2_pglih"]
 [ext_resource type="PackedScene" uid="uid://eg8a746ndkvn" path="res://items/pickups/heart_container.tscn" id="3_qn0w5"]

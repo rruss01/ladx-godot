@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://80qdugp5vyc3"]
 
-[ext_resource type="Script" uid="uid://c5pnf5ikt01sl" path="res://entity/RollingBonesBar.cs" id="1_gwfhd"]
+[ext_resource type="Script" uid="uid://c5pnf5ikt01sl" path="res://entity/enemies/src/RollingBonesBar.cs" id="1_gwfhd"]
 [ext_resource type="Texture2D" uid="uid://dqp02ir4j8ijv" path="res://assets/entity/rolling_bones.png" id="1_rt0pj"]
 [ext_resource type="AudioStream" uid="uid://bssdy7cmuneol" path="res://audio/sfx/enemies/bosses/rollingbones_roller.wav" id="2_5srb0"]
 [ext_resource type="AudioStream" uid="uid://cu680fvl8x6kx" path="res://audio/sfx/player/player_rebound.wav" id="3_5g1tw"]

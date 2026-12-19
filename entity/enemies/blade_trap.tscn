@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bwcmawoaokmk4"]
 
-[ext_resource type="Script" uid="uid://bsmtxg2r5bkrp" path="res://entity/BladeTrap.cs" id="1_kbf12"]
+[ext_resource type="Script" uid="uid://bsmtxg2r5bkrp" path="res://entity/enemies/src/BladeTrap.cs" id="1_kbf12"]
 [ext_resource type="Texture2D" uid="uid://c86m06md5wpjo" path="res://assets/entity/enemies.png" id="1_sm73g"]
 [ext_resource type="AudioStream" uid="uid://cu8j1pbal5qea" path="res://audio/sfx/enemies/bladetrap.wav" id="2_7yk4g"]
 [ext_resource type="AudioStream" uid="uid://dh0ltk7prq6ub" path="res://audio/sfx/player/items/sword/sword_tap.wav" id="3_sa1gg"]
