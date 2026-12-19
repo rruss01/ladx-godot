@@ -35,7 +35,7 @@ public partial class Player
 
 	public void StartHurtFlash(int ticks) => _flashTicks = ticks;
 
-	public bool Hurt(int halfHearts, Vector2 source)
+	public bool Hurt(int halfHearts, Vector2 source, int knockbackSpeed = 20)
 	{
 		if (_invincibleTicks > 0 || IsGettingItem || IsInHazard) return false;
 
@@ -45,7 +45,7 @@ public partial class Player
 		StartHurtFlash(InvincibleTicks);
 		ResetBoots();
 
-		Vector2 away = (GlobalPosition - source).Normalized() * KnockbackSpeed;
+		Vector2 away = (GlobalPosition - source).Normalized() * knockbackSpeed;
 		_knockback = new Vector2I(Mathf.RoundToInt(away.X), Mathf.RoundToInt(away.Y));
 		_knockbackTicks = KnockbackTicks;
 		return true;

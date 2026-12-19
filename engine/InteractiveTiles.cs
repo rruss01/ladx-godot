@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Text.Json;
 using Godot;
 
-public enum Interaction { Slash, Lift, Push, Bomb, Powder, Fire, Shovel, Open }
+public enum Interaction { Slash, Lift, Push, Bomb, Powder, Fire, Shovel, Open, Unlock, Close, Clear }
 
 // What the player is now holding after lifting a tile: enough to draw it and to break it later.
 public readonly record struct LiftedTile(int TileId, Vector2I Cell, Texture2D Art, string BreakEffect, string Spawns);
@@ -25,6 +25,7 @@ public sealed class TileBehavior
 	public bool Permanent; // flag
 	public bool Solid; // stays solid after interaction
 	public bool Hookable; // hookshot can attach
+	public bool Grouped;
 }
 
 public sealed class TileIdGrid
@@ -96,6 +97,10 @@ public partial class InteractiveTiles : Node
 	[Export] public PackedScene PoofScene { get; set; }
 	[Export] public AudioStream PoofSound { get; set; }
 
+	[ExportGroup("Doors")]
+	[Export] public AudioStream DoorSound { get; set; }
+	[Export] public AudioStream UnlockSound { get; set; }
+
 	// Audio bus the effect sounds play on.
 	[Export] public StringName SoundBus { get; set; } = "Master";
 
@@ -111,6 +116,8 @@ public partial class InteractiveTiles : Node
 
 	private int[] _ids;
 	private Vector2I _gridSize;
+	private bool _closePending;
+	public void CloseShuttersWhenClear() => _closePending = true;
 
 	private Vector2I CellsPerRoom => new Vector2I(Loader.RoomSize.X / CellSize, Loader.RoomSize.Y / CellSize);
 
@@ -124,6 +131,8 @@ public partial class InteractiveTiles : Node
 		// Wait for the collision to be built first, so erasing cells actually sticks.
 		Loader.RoomLoaded += OnRoomLoaded;
 	}
+
+	private static readonly Vector2I[] Neighbours = { Vector2I.Right, Vector2I.Left, Vector2I.Up, Vector2I.Down };
 
 	// Called by MapManager each time a map is loaded. Permanent changes are remembered
 	// per map id, so leaving a map and coming back keeps them.
@@ -166,9 +175,14 @@ public partial class InteractiveTiles : Node
 			Mathf.FloorToInt(worldPoint.X / CellSize),
 			Mathf.FloorToInt(worldPoint.Y / CellSize));
 
+		return ReactAt(cell, kind, power, allowSpawns);
+	}
+
+	public bool ReactAt(Vector2I cell, Interaction kind, int power, bool allowSpawns)
+	{
 		if (!_current.TryGetValue(cell, out int id) || id < 0)
 		{
-			Log($"{kind} at {worldPoint} -> cell {cell}: nothing interactive there");
+			Log($"{kind} at cell {cell}: nothing interactive there");
 			return false;
 		}
 		if (!_behaviors.TryGetValue(id, out TileBehavior behavior))
@@ -199,7 +213,52 @@ public partial class InteractiveTiles : Node
 		if (reaction.Effect != "")
 			SpawnEffect(reaction.Effect, new Vector2(cell.X * CellSize, cell.Y * CellSize));
 
+		if (behavior.Grouped)
+		{
+			foreach (Vector2I step in Neighbours)
+				if (IsGroupedPartner(cell + step, kind))
+					ReactAt(cell + step, kind, power, allowSpawns);
+		}
 		return true;
+	}
+
+	private bool IsGroupedPartner(Vector2I cell, Interaction kind) =>
+		_current.TryGetValue(cell, out int id) && id >= 0
+		&& _behaviors.TryGetValue(id, out TileBehavior b)
+		&& b.Grouped && b.Reactions.ContainsKey(kind);
+
+	public int InteractAll(Interaction kind, AudioStream sound = null)
+	{
+		int groupedTiles = 0;
+		var keys = new List<Vector2I>(_current.Keys);
+		foreach (Vector2I tile in keys)
+			if (ReactAt(tile, kind, 0, true))
+				groupedTiles++;
+		
+		if (groupedTiles > 0 && sound != null)
+			Sfx.Play(sound);
+		return groupedTiles;
+	}
+
+	public override void _PhysicsProcess(double delta)
+	{
+		if (!_closePending)
+			return;
+		if (GetTree().GetFirstNodeInGroup("player") is not Node2D player)
+			return;
+
+		Vector2 body = player.GlobalPosition + new Vector2(0, 3);
+		Vector2[] corners =
+		{
+			body + new Vector2(-4, -5), body + new Vector2(3.9f, -5),
+			body + new Vector2(-4, 4.9f), body + new Vector2(3.9f, 4.9f),
+		};
+		foreach (Vector2 corner in corners)
+			if (CanInteract(corner, Interaction.Close))
+				return;
+
+		_closePending = false;
+		InteractAll(Interaction.Close, DoorSound);
 	}
 
 	// TryInteract but only ASKS
@@ -359,14 +418,14 @@ public partial class InteractiveTiles : Node
 				ApplyResult(change.Key, change.Value);
 	}
 	
-	// Tiles whose ONLY reaction is Shovel are plain ground: you can walk on them.
+	// solid if it reacts to something that needs it in the way
 	private bool BlocksMovement(int id) {
 		if (_noCollision.Contains(id))
 			return false;
 		if (!_behaviors.TryGetValue(id, out TileBehavior b))
 			return false;
 		foreach (Interaction kind in b.Reactions.Keys)
-			if (kind != Interaction.Shovel)
+			if (kind is not Interaction.Shovel or Interaction.Close)
 				return true;   // something that can be cut, lifted, bombed...
 		return false;
 	}
@@ -543,6 +602,11 @@ public partial class InteractiveTiles : Node
 				if (entry.Name == "hookshot")
 				{
 					behavior.Hookable = entry.Value.GetBoolean();
+					continue;
+				}
+				if (entry.Name == "grouped")
+				{
+					behavior.Grouped = entry.Value.GetBoolean();
 					continue;
 				}
 

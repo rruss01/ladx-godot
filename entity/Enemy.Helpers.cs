@@ -3,6 +3,7 @@ using Godot;
 public abstract partial class Enemy
 {
 	public bool IsIntangible => Intangible;
+	public virtual bool CountsForRoomClear => true;
 	protected Rect2 RoomRect => _roomRect;
 
 	protected void StartFlash(int ticks) => _flashTicks = ticks;

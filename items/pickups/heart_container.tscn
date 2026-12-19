@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://eg8a746ndkvn"]
+
+[ext_resource type="PackedScene" uid="uid://ddgvalf0xdxqq" path="res://engine/items/pickup.tscn" id="1_bnvp5"]
+[ext_resource type="Texture2D" uid="uid://ymqmrut5ed5r" path="res://assets/items/textures/heart_container.tres" id="2_kh7qe"]
+
+[node name="Heart Container" unique_id=580516138 instance=ExtResource("1_bnvp5")]
+Item = 74
+OnceFlag = "hc-d1"
+
+[node name="Sprite" parent="." index="0" unique_id=84373112]
+texture = ExtResource("2_kh7qe")

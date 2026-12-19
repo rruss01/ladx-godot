@@ -83,6 +83,9 @@ public partial class Player
 		if (whole.X != 0) blocked |= MoveAxis(new Vector2(whole.X, 0));
 		if (whole.Y != 0) blocked |= MoveAxis(new Vector2(0, whole.Y));
 
+		if (blocked && !InAir)
+			TryUnlockDoor();
+
 		bool slashed = false;
 		if (IsDashing && SwordForward)
 		{

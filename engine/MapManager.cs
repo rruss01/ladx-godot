@@ -185,6 +185,9 @@ public partial class MapManager : Node
 
 			// Order matters: the camera bounds first, then the systems that read the map.
 			Scroller.SetBounds(_current.MinRoom, _current.MaxRoom, _current.RoomSize);
+			if (Inventory.Instance != null)
+				Inventory.Instance.CurrentDungeon = _current.DungeonId;
+			
 			Collision.SetMap(_current);
 			Tiles.SetMap(_current);
 			Animated?.SetMap(_current);

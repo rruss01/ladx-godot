@@ -25,6 +25,7 @@
 [ext_resource type="PackedScene" uid="uid://by788y2bia6y0" path="res://engine/fx/animated_tiles.tscn" id="13_iqdlx"]
 [ext_resource type="Texture2D" uid="uid://8vgclhw0t58u" path="res://assets/hud/hearts/heart_empty.tres" id="14_h10dc"]
 [ext_resource type="Texture2D" uid="uid://cr4qq76gb2tfj" path="res://assets/hud/digits/digit_0.tres" id="15_vae2l"]
+[ext_resource type="PackedScene" uid="uid://crnbeli3aeocr" path="res://entity/moldorm.tscn" id="16_mwso0"]
 [ext_resource type="Texture2D" uid="uid://now2ie3kqonn" path="res://assets/hud/digits/digit_1.tres" id="16_v0ycv"]
 [ext_resource type="Texture2D" uid="uid://c4yxmclw4s37v" path="res://assets/hud/digits/digit_2.tres" id="17_v2ahj"]
 [ext_resource type="Texture2D" uid="uid://cl6gidvm823bk" path="res://assets/hud/digits/digit_3.tres" id="18_l5u62"]
@@ -262,6 +263,7 @@ Scenes = Dictionary[String, PackedScene]({
 "HardhatBeetle": ExtResource("73_m83jr"),
 "Keese": ExtResource("68_2hnnv"),
 "MiniMoldorm": ExtResource("77_52gdh"),
+"Moldorm": ExtResource("16_mwso0"),
 "Octorok": ExtResource("67_ptdrr"),
 "RollingBones": ExtResource("78_dsyce"),
 "RollingBonesBar": ExtResource("79_roar3"),

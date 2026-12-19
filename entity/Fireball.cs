@@ -2,6 +2,7 @@ using Godot;
 
 public partial class Fireball : Enemy
 {
+	public override bool CountsForRoomClear => false;
 	private const int DissolveTicks = 16;
 
 	private int _dissolveTicks;

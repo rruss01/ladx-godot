@@ -1,9 +1,12 @@
 using System.Collections.Generic;
 using System.Text.Json;
 using Godot;
+using Microsoft.VisualBasic;
 
 public partial class EntitySpawner : Node2D
 {
+	[Signal] public delegate void RoomClearedEventHandler(Vector2I room);
+
 	private const string DataPath = "res://maps/data/room_entities.json";
 	private const int RecentRoomSlots = 6;   // wRecentRooms
 	private const int RememberedPerRoom = 8; // one bit each in wEntitiesClearedRooms
@@ -33,6 +36,7 @@ public partial class EntitySpawner : Node2D
 
 	private string _mapId = "";
 	private Vector2I _roomSize = new(160, 128);
+	private Vector2I? _announceCleared;
 
 	public override void _Ready()
 	{
@@ -63,7 +67,17 @@ public partial class EntitySpawner : Node2D
 		Callable.From(() => Spawn(next)).CallDeferred();
 
 	private void OnRoomChanged(Vector2I room) =>
-		Callable.From(() => { Prune(room); Spawn(room); }).CallDeferred();
+		Callable.From(() => { Prune(room); Spawn(room); 
+		OnEnteredRoom(room); }).CallDeferred();
+
+	private void OnEnteredRoom(Vector2I room)
+	{
+		_announceCleared = null;
+		if (HasEnemiesLeft(room, null))
+			InteractiveTiles.Instance?.CloseShuttersWhenClear();
+		else
+			AnnounceCleared(room);
+	}
 
 	private string KeyFor(Vector2I room) => $"{_mapId}:{room.X:X}{room.Y:X}";
 
@@ -99,13 +113,21 @@ public partial class EntitySpawner : Node2D
 			// A lambda "captures" key and i, so each enemy remembers which bit is its own.
 			int index = i;
 			if (node is Enemy enemy)
-				enemy.Killed += () => MarkKilled(key, index);
+				enemy.Killed += () => { MarkKilled(key, index); CheckRoomCleared(room, enemy); };
 			_slots[node] = (key, index);
 
 			AddChild(node);
 			_live.Add(new Live(node, room));
 			Log($"{key} #{i} {def.Type}: spawned at {node.Position}");
 		}
+	}
+	
+	private void CheckRoomCleared(Vector2I room, Enemy justDied)
+	{
+		if (Scroller == null || Scroller.CurrentRoom != room)
+			return;
+		if (!HasEnemiesLeft(room, justDied))
+			AnnounceCleared(room);
 	}
 
 	public void Adopt(Node2D child, Node2D parent)
@@ -118,12 +140,27 @@ public partial class EntitySpawner : Node2D
 		{
 			_slots[child] = slot;
 			if (child is Enemy enemy)
-				enemy.Killed += () => MarkKilled(slot.Key, slot.Index);
+				enemy.Killed += () => { MarkKilled(slot.Key, slot.Index); CheckRoomCleared(room, enemy); };
 		}
 
 		CallDeferred(Node.MethodName.AddChild, child);
 		_live.Add(new Live(child, room));
 	}
+
+	// may need to tweak sound effect?
+	private void AnnounceCleared(Vector2I room)
+	{
+		if (_announceCleared == room) return;
+
+		_announceCleared = room;
+		InteractiveTiles iTiles = InteractiveTiles.Instance;
+		iTiles?.InteractAll(Interaction.Clear, iTiles.DoorSound);
+		EmitSignal(SignalName.RoomCleared, room);
+	}
+
+	private bool HasEnemiesLeft(Vector2I room, Enemy ignore) =>
+		_live.Exists(l => l.Room == room && l.Node is Enemy e && e != ignore
+		&& IsInstanceValid(e) && !e.IsQueuedForDeletion() && !e.IsDying && e.CountsForRoomClear);
 
 	private void MarkKilled(string key, int index)
 	{

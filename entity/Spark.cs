@@ -3,6 +3,7 @@ using Godot;
 public partial class Spark : Enemy
 {
 	[Export] public bool Clockwise { get; set; }
+	public override bool CountsForRoomClear => false;
 
 	private const int SpeedPerTick = 16;
 	private const int CornerDelayTicks = 9;

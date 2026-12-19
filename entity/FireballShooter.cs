@@ -5,6 +5,8 @@ public partial class FireballShooter : Enemy
 {
 	[Export] public PackedScene FireballScene { get; set; }
 
+	public override bool CountsForRoomClear => false;
+
 	private const int SafeRange = 32;
 	private const int FireEveryTicks = 128;
 	private const int FireballSpeed = 20;

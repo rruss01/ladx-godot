@@ -10,6 +10,7 @@ public partial class MapInfo : Node2D
 	[Export] public Vector2I MinRoom { get; set; } = Vector2I.Zero;
 	[Export] public Vector2I MaxRoom { get; set; } = Vector2I.Zero;
 	[Export] public Vector2I RoomSize { get; set; } = new Vector2I(160, 128);
+	[Export] public int DungeonId { get; set; } = -1;
 
 	[ExportGroup("Tile Data")]
 	[Export] public Texture2D CollisionMask { get; set; }

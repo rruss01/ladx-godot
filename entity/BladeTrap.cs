@@ -6,6 +6,8 @@ public partial class BladeTrap : Enemy
 	[Export] public AudioStream LaunchSound { get; set; }
 	[Export] public AudioStream StopSound { get; set; }
 
+	public override bool CountsForRoomClear => false;
+
 	private const int SightRange = 18;
 	private const int HorizontalChargeTicks = 24;
 	private const int VerticalChargeTicks = 16;
