@@ -33,6 +33,9 @@ public partial class Pickup : Area2D
 		
 		_collected = true;
 		GameState.Instance.Set(OnceFlag);
+		if (_item >= ItemId.Instrument1 && _item <= ItemId.Instrument8)
+			MusicManager.Instance?.EndAfterBoss();
+		
 		Sprite2D sprite = GetNode<Sprite2D>("Sprite");
 		player.BeginGetItem(_item, sprite.Texture, sprite.Material, rise: false, ItemMessages.KeysFor(_item, completesHeart));
 		QueueFree();

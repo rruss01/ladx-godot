@@ -36,6 +36,8 @@
 [ext_resource type="Texture2D" uid="uid://estpmd2d3wn4" path="res://assets/hud/digits/digit_7.tres" id="22_vkxd7"]
 [ext_resource type="Texture2D" uid="uid://c3gdi2arn7ell" path="res://assets/hud/digits/digit_8.tres" id="23_rud78"]
 [ext_resource type="Texture2D" uid="uid://d0v337whncvmo" path="res://assets/hud/digits/digit_9.tres" id="24_35au3"]
+[ext_resource type="AudioStream" uid="uid://bdh2qxk4j2mto" path="res://audio/sfx/dungeon/dungeon_doorslam.wav" id="27_7me3j"]
+[ext_resource type="AudioStream" uid="uid://xr8c0edjws5t" path="res://audio/sfx/player/events/chest_open.wav" id="28_mysvt"]
 [ext_resource type="Script" uid="uid://deiyc2rnwjkyq" path="res://engine/music/MusicManager.cs" id="31_hpu6b"]
 [ext_resource type="Script" uid="uid://dsnadbfx2gjk4" path="res://engine/music/MusicEntry.cs" id="32_vae2l"]
 [ext_resource type="AudioStream" uid="uid://dwkc2rga5yomw" path="res://audio/music/overworld/sword_search.ogg" id="33_v0ycv"]
@@ -82,6 +84,8 @@
 [ext_resource type="PackedScene" uid="uid://f0w63y7csr8f" path="res://entity/enemies/mini_moldorm.tscn" id="77_52gdh"]
 [ext_resource type="PackedScene" uid="uid://bthtblrt46ltf" path="res://entity/enemies/rolling_bones.tscn" id="78_dsyce"]
 [ext_resource type="PackedScene" uid="uid://80qdugp5vyc3" path="res://entity/enemies/rolling_bones_bar.tscn" id="79_roar3"]
+[ext_resource type="AudioStream" uid="uid://ltioryai8axr" path="res://audio/music/dungeon/boss_battle.ogg" id="83_7xa35"]
+[ext_resource type="AudioStream" uid="uid://dn430vsiibti8" path="res://audio/music/dungeon/after_boss.ogg" id="84_tx0i1"]
 
 [sub_resource type="Resource" id="Resource_7530g"]
 script = ExtResource("32_vae2l")
@@ -245,6 +249,18 @@ Track = 27
 Stream = ExtResource("66_ko3c3")
 metadata/_custom_type_script = "uid://dsnadbfx2gjk4"
 
+[sub_resource type="Resource" id="Resource_7jaao"]
+script = ExtResource("32_vae2l")
+Track = 28
+Stream = ExtResource("83_7xa35")
+metadata/_custom_type_script = "uid://dsnadbfx2gjk4"
+
+[sub_resource type="Resource" id="Resource_7me3j"]
+script = ExtResource("32_vae2l")
+Track = 29
+Stream = ExtResource("84_tx0i1")
+metadata/_custom_type_script = "uid://dsnadbfx2gjk4"
+
 [node name="Game" type="Node2D" unique_id=1010168778]
 script = ExtResource("1_wc71s")
 
@@ -300,6 +316,8 @@ RockTexture = ExtResource("8_8ri5x")
 RockSound = ExtResource("10_kefuq")
 PoofScene = ExtResource("11_rud78")
 PoofSound = ExtResource("12_35au3")
+DoorSound = ExtResource("27_7me3j")
+UnlockSound = ExtResource("28_mysvt")
 
 [node name="AnimatedTiles" parent="." unique_id=1033738700 node_paths=PackedStringArray("Loader", "Scroller") instance=ExtResource("13_iqdlx")]
 Loader = NodePath("../CollisionLoader")
@@ -349,7 +367,7 @@ Scroller = NodePath("../ScreenScroller")
 
 [node name="MusicManager" type="Node" parent="." unique_id=681281925 node_paths=PackedStringArray("Scroller")]
 script = ExtResource("31_hpu6b")
-Tracks = Array[ExtResource("32_vae2l")]([SubResource("Resource_7530g"), SubResource("Resource_rjwnk"), SubResource("Resource_wsdf4"), SubResource("Resource_4akcr"), SubResource("Resource_h10dc"), SubResource("Resource_vae2l"), SubResource("Resource_v2ahj"), SubResource("Resource_l5u62"), SubResource("Resource_vw3e5"), SubResource("Resource_ouy2d"), SubResource("Resource_8s3fr"), SubResource("Resource_2g2ts"), SubResource("Resource_q13ld"), SubResource("Resource_jn4kc"), SubResource("Resource_geb6c"), SubResource("Resource_h7c73"), SubResource("Resource_dib8j"), SubResource("Resource_wodsf"), SubResource("Resource_pgd06"), SubResource("Resource_kyirt"), SubResource("Resource_176cm"), SubResource("Resource_0dmh1"), SubResource("Resource_aq0hs"), SubResource("Resource_dkk7e"), SubResource("Resource_hq6fp"), SubResource("Resource_puub1"), SubResource("Resource_8ptv1")])
+Tracks = Array[ExtResource("32_vae2l")]([SubResource("Resource_7530g"), SubResource("Resource_rjwnk"), SubResource("Resource_wsdf4"), SubResource("Resource_4akcr"), SubResource("Resource_h10dc"), SubResource("Resource_vae2l"), SubResource("Resource_v2ahj"), SubResource("Resource_l5u62"), SubResource("Resource_vw3e5"), SubResource("Resource_ouy2d"), SubResource("Resource_8s3fr"), SubResource("Resource_2g2ts"), SubResource("Resource_q13ld"), SubResource("Resource_jn4kc"), SubResource("Resource_geb6c"), SubResource("Resource_h7c73"), SubResource("Resource_dib8j"), SubResource("Resource_wodsf"), SubResource("Resource_pgd06"), SubResource("Resource_kyirt"), SubResource("Resource_176cm"), SubResource("Resource_0dmh1"), SubResource("Resource_aq0hs"), SubResource("Resource_dkk7e"), SubResource("Resource_hq6fp"), SubResource("Resource_puub1"), SubResource("Resource_8ptv1"), SubResource("Resource_7jaao"), SubResource("Resource_7me3j")])
 Scroller = NodePath("../ScreenScroller")
 
 [node name="PickupSpawner" type="Node" parent="." unique_id=964669948 node_paths=PackedStringArray("Scroller")]

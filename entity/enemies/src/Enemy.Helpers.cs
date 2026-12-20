@@ -2,6 +2,7 @@ using Godot;
 
 public abstract partial class Enemy
 {
+	public virtual bool IsBoss => false;
 	public bool IsIntangible => Intangible;
 	public virtual bool CountsForRoomClear => true;
 	protected Rect2 RoomRect => _roomRect;

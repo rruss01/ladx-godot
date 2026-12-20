@@ -141,6 +141,7 @@ motion_mode = 1
 script = ExtResource("1_p1xdf")
 RoamSound = ExtResource("2_dv6tf")
 HeartContainerScene = ExtResource("3_qn0w5")
+DefeatedFlag = "tail_cave-boss"
 HitSound = ExtResource("4_igodx")
 DeathSound = ExtResource("5_fjgcf")
 

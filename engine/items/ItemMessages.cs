@@ -93,7 +93,7 @@ public static class ItemMessages
 		return [key];
 	}
 
-	// Follow-ups that depend on game state, not on the item alone.
+	// Follow-ups that depend on item + game state
 	public const string FourthHeartPiece = "DLG_050";  // "You collected four Pieces of Heart..."
 	public const string FinalGoldenLeaf = "DLG_0E9";   // the fifth leaf plays this instead of DLG_0E8
 }

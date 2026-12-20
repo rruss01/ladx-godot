@@ -5,10 +5,12 @@ public partial class Moldorm : MoldormBase
 	[Export] public AudioStream RoamSound { get; set; }
 	[Export] public PackedScene HeartContainerScene { get; set; }
 
+	public override bool IsBoss => true;
+
 	private static readonly int[] SegmentLags = { 12, 24, 36, 46 };
 	private static readonly Vector2[] ExplosionOffsets =
 	{
-		new(0, -8), new(6, -6), new(8, 0), new(6, 6), new(0, 8), new(-6, 6), new(-8, 0), new(-6, -6),
+		new(0, -8), new(6, -6), new(8, 0), new(6, 6), new(0, 8), new(-6, 6), new(-8, 0), new(-6, -6)
 	};
 
 	private const int HistorySize = 128;
@@ -153,6 +155,7 @@ public partial class Moldorm : MoldormBase
 		_deathTicks = DeathFlashTicks + SegmentPopTicks * 4 + ExplosionTicks;
 		Intangible = true;
 		Speed = Vector2I.Zero;
+		Sfx.Play(DeathSound);
 	}
 
 	private void UpdateDeath()
@@ -184,6 +187,7 @@ public partial class Moldorm : MoldormBase
 		DropHeartContainer();
 		EmitSignal(SignalName.Killed);
 		QueueFree();
+		MusicManager.Instance?.BeginAfterBoss();
 	}
 
 	private void DropHeartContainer()

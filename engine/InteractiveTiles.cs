@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Text.Json;
 using Godot;
 
-public enum Interaction { Slash, Lift, Push, Bomb, Powder, Fire, Shovel, Open, Unlock, Close, Clear }
+public enum Interaction { Slash, Lift, Push, Bomb, Powder, Fire, Shovel, Open, Unlock, Close, Clear, After }
 
 // What the player is now holding after lifting a tile: enough to draw it and to break it later.
 public readonly record struct LiftedTile(int TileId, Vector2I Cell, Texture2D Art, string BreakEffect, string Spawns);
@@ -17,6 +17,7 @@ public sealed class TileReaction
 	public string Effect = "";  // named visual effect, e.g. "leaves"
 	public int Power;           // minimum power level the caller must have
 	public Vector2I Sprite = new(-1, -1); // Lift only: cell in the throwables sheet; (-1,-1) = none
+	public int Ticks;
 }
 
 public sealed class TileBehavior
@@ -108,6 +109,7 @@ public partial class InteractiveTiles : Node
 	private readonly Dictionary<Vector2I, int> _current = new(); // this room: cell -> tile id (-1 = inert)
 	private readonly Dictionary<Vector2I, int> _shown = new();
 	private Dictionary<Vector2I, int> _permanent = new(); // this map: cell -> result tile id
+	private readonly Dictionary<Vector2I, int> _timers = new();
 	private readonly Dictionary<string, Dictionary<Vector2I, int>> _permanentByMap = new(); // kept per map
 	private readonly int[] _noCollision = [4, 50, 259];
 
@@ -205,7 +207,7 @@ public partial class InteractiveTiles : Node
 		ApplyResult(cell, reaction.Result);
 
 		if (behavior.Permanent)
-			_permanent[cell] = reaction.Result;
+			_permanent[cell] = FinalResult(reaction.Result);
 
 		if (allowSpawns && reaction.Spawns != "")
 			EmitSignal(SignalName.EntitySpawnRequested, reaction.Spawns, CellCenter(cell));
@@ -220,6 +222,18 @@ public partial class InteractiveTiles : Node
 					ReactAt(cell + step, kind, power, allowSpawns);
 		}
 		return true;
+	}
+
+	private int FinalResult(int id)
+	{
+	    for (int guard = 0; guard < 8; guard++)
+	    {
+	        if (id < 0 || !_behaviors.TryGetValue(id, out TileBehavior b)
+	            || !b.Reactions.TryGetValue(Interaction.After, out TileReaction after))
+	            return id;
+	        id = after.Result;
+	    }
+	    return id;
 	}
 
 	private bool IsGroupedPartner(Vector2I cell, Interaction kind) =>
@@ -241,6 +255,31 @@ public partial class InteractiveTiles : Node
 	}
 
 	public override void _PhysicsProcess(double delta)
+	{
+		TickTimers();
+		TryCloseShutters();
+	}
+
+	private void TickTimers()
+	{
+		if (_timers.Count == 0)
+			return;
+
+		foreach (Vector2I cell in new List<Vector2I>(_timers.Keys))
+		{
+			int left = _timers[cell] - 1;
+			if (left > 0)
+			{
+				_timers[cell] = left;
+				continue;
+			}
+			_timers.Remove(cell);
+			ReactAt(cell, Interaction.After, 0, true);
+		}
+
+	}
+
+	private void TryCloseShutters()
 	{
 		if (!_closePending)
 			return;
@@ -380,6 +419,8 @@ public partial class InteractiveTiles : Node
 
 	private void OnRoomLoaded(Vector2I room)
 	{
+		_closePending = false;
+		_timers.Clear();
 		_current.Clear();
 		if (Objects == null || _ids == null)
 			return;
@@ -442,6 +483,11 @@ public partial class InteractiveTiles : Node
 		_current[cell] = stillInteractive ? result : -1;
 
 		SetCollision(cell, result >= 0 && BlocksMovement(result));
+		if (result >= 0 && _behaviors.TryGetValue(result, out TileBehavior next)
+			&& next.Reactions.TryGetValue(Interaction.After, out TileReaction after))
+			_timers[cell] = after.Ticks;
+		else
+			_timers.Remove(cell);
 	}
 
 	// A 16x16 cell covers 2x2 of the 8x8 collision cells.
@@ -620,6 +666,8 @@ public partial class InteractiveTiles : Node
 				if (entry.Value.TryGetProperty("fx", out JsonElement fx)) reaction.Effect = fx.GetString() ?? "";
 				if (entry.Value.TryGetProperty("s", out JsonElement sp) && sp.GetArrayLength() == 2)
 					reaction.Sprite = new Vector2I(sp[0].GetInt32(), sp[1].GetInt32());
+
+				if (entry.Value.TryGetProperty("t", out JsonElement t)) reaction.Ticks = t.GetInt32();
 				behavior.Reactions[kind] = reaction;
 			}
 

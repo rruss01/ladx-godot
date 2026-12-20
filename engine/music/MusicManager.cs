@@ -33,6 +33,8 @@ public partial class MusicManager : Node
 	private AudioStream _queued;
 	private bool _hasQueued;
 	private AudioStream _fadingTo;
+	private MusicTrack _baseTrack;
+	private bool _bossActive, _afterBoss;
 
 	private const string Sword1Path = "res://items/data/sword1.tres";
 	private const string Sword2Path = "res://items/data/sword2.tres";
@@ -62,6 +64,42 @@ public partial class MusicManager : Node
 
 		if (Scroller != null)
 			Scroller.RoomChanged += OnRoomChanged;
+	}
+
+	private void SetBase(MusicTrack track)
+	{
+		_baseTrack = track;
+		Resolve();
+	}
+
+	public void SetBossActive(bool active)
+	{
+		if (_bossActive == active)
+			return;
+		_bossActive = active;
+		Resolve();
+	}
+
+	public void BeginAfterBoss()
+	{
+		_afterBoss = true;
+		Resolve();
+	}
+
+	public void EndAfterBoss()
+	{
+		_afterBoss = false;
+		Resolve();
+	}
+
+	private void Resolve()
+	{
+		if (_bossActive)
+			Play(MusicTrack.BossBattle);
+		else if (_afterBoss)
+			Play(MusicTrack.AfterBoss);
+		else
+			Play(_baseTrack);
 	}
 
 	private static bool HasSword()

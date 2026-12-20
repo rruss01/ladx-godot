@@ -72,6 +72,7 @@ public partial class EntitySpawner : Node2D
 	private void OnEnteredRoom(Vector2I room)
 	{
 		_announceCleared = null;
+		MusicManager.Instance?.SetBossActive(HasBoss(room));
 		if (HasEnemiesLeft(room, null))
 			InteractiveTiles.Instance?.CloseShuttersWhenClear();
 		else
@@ -106,6 +107,11 @@ public partial class EntitySpawner : Node2D
 			}
 
 			Node2D node = scene.Instantiate<Node2D>();
+			if (node is Enemy beat && GameState.Instance != null && GameState.Instance.Has(beat.DefeatedFlag))
+			{
+				node.Free();
+				continue;
+			}
 			// Tile (x, y) means the 16x16 cell, and our entities are centered on their origin.
 			node.Position = origin + new Vector2(def.Tile.X * 16 + 8, def.Tile.Y * 16 + 8);
 
@@ -120,6 +126,10 @@ public partial class EntitySpawner : Node2D
 			Log($"{key} #{i} {def.Type}: spawned at {node.Position}");
 		}
 	}
+
+	private bool HasBoss(Vector2I room) =>
+		_live.Exists(l => l.Room == room && l.Node is Enemy e
+			&& IsInstanceValid(e) && !e.IsQueuedForDeletion() && !e.IsDying && e.IsBoss);
 	
 	private void CheckRoomCleared(Vector2I room, Enemy justDied)
 	{

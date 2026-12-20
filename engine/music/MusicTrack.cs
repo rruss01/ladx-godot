@@ -29,5 +29,7 @@ public enum MusicTrack
 	EvilEagleBattle,
 	TurtleRock,
 	FileSelect,
-	OverworldIntro
+	OverworldIntro,
+	BossBattle,
+	AfterBoss
 }

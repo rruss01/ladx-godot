@@ -7,8 +7,8 @@ public abstract partial class Enemy : CharacterBody2D
 {
 
 	public enum Weapon { Sword, SwordStrong }
-
 	[Signal] public delegate void KilledEventHandler();
+	[Export] public string DefeatedFlag { get; set; } = "";
 
 	[ExportGroup("Stats")]
 	[Export] public int MaxHealth { get; set; } = 1;
@@ -44,13 +44,9 @@ public abstract partial class Enemy : CharacterBody2D
 	public bool IsRecoiling => _recoilTicks > 0;
 	public bool IsDying { get; private set; }
 
-	// The 10x10 box the sword is tested against. It's centered on the sprite and lifted by
-	// Height, the same way the original uses hActiveEntityVisualPosY (Y minus Z).
 	public Rect2 Hitbox => new(
-		GlobalPosition.X - HitboxHalf.X,
-		GlobalPosition.Y - Height - HitboxHalf.Y,
-		HitboxHalf.X * 2,
-		HitboxHalf.Y * 2);
+		GlobalPosition.X - HitboxHalf.X, GlobalPosition.Y - Height - HitboxHalf.Y, 
+		HitboxHalf.X * 2, HitboxHalf.Y * 2);
 
 	protected Player Player { get; private set; }
 	protected AnimatedSprite2D Sprite { get; private set; }
@@ -63,6 +59,7 @@ public abstract partial class Enemy : CharacterBody2D
 	public Vector2I HomeRoom { get; private set; }
 	private Rect2 _roomRect;
 	private bool _hasRoom;
+	private readonly List<CanvasItem> _sprites = new();
 
 	protected abstract void Think();
 	protected virtual int DamageFrom(Weapon weapon) => weapon == Weapon.SwordStrong ? 2 : 1;
@@ -104,14 +101,17 @@ public abstract partial class Enemy : CharacterBody2D
 			.Where(e => e != this && e.HomeRoom == HomeRoom && !e.IsDying);
 	
 	// ---- The shared machinery ----
-
 	public override void _Ready()
 	{
 		AddToGroup("enemy");
+		Killed += () => GameState.Instance?.Set(DefeatedFlag);
 		Health = MaxHealth;
 		Sprite = GetNodeOrNull<AnimatedSprite2D>("Sprite");
 		if (Sprite != null && Sprite.Material == null)
 			(_normalMaterial, _hurtMaterial) = PaletteAnalyzer.MaterialsFor(Sprite.SpriteFrames);
+		foreach (Node child in GetChildren())
+			if (child is Sprite2D or AnimatedSprite2D)
+				_sprites.Add((CanvasItem)child);
 		ShowHurtPalette(false);
 		Player = GetTree().GetFirstNodeInGroup("player") as Player;
 		GlobalPosition = GlobalPosition.Round();
@@ -365,8 +365,10 @@ public abstract partial class Enemy : CharacterBody2D
 
 	protected void ShowHurtPalette(bool hurt)
 	{
-		if (Sprite != null && _normalMaterial != null)
-			Sprite.Material = hurt ? _hurtMaterial : _normalMaterial;
+		if (_normalMaterial == null) return;
+
+		foreach (CanvasItem part in _sprites)
+			part.Material = hurt ? _hurtMaterial : _normalMaterial;
 	}
 
 	private void StartDeathCloud()
