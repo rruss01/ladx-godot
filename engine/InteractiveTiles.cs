@@ -112,6 +112,7 @@ public partial class InteractiveTiles : Node
 	private readonly Dictionary<Vector2I, int> _timers = new();
 	private readonly Dictionary<string, Dictionary<Vector2I, int>> _permanentByMap = new(); // kept per map
 	private readonly int[] _noCollision = [4, 50, 259];
+	private readonly HashSet<Vector2I> _shutterCells = new();
 
 	// From the current map's MapInfo. Null when the map has no image-based interactive tiles.
 	private TileMapLayer Objects;
@@ -167,6 +168,8 @@ public partial class InteractiveTiles : Node
 	{
 		if (IsInstanceValid(Loader))
 			Loader.RoomLoaded -= OnRoomLoaded;
+
+		Scroller.ScrollStarted += PreviewRoom;
 	}
 
 	// The one entry point. Returns true if the point hit a tile that reacted.
@@ -223,6 +226,19 @@ public partial class InteractiveTiles : Node
 		}
 		return true;
 	}
+
+	private bool TryGetShutterOpen(int id, out int open )
+	{
+		open = -1;
+		if (id < 0 || !_behaviors.TryGetValue(id, out TileBehavior b)
+		|| b.Reactions.TryGetValue(Interaction.Clear, out TileReaction clear))
+			return false;
+		open = FinalResult(clear.Result);
+		return true;
+	}
+
+	private static Vector2I CellAt(Vector2 point) => 
+		new Vector2I(Mathf.FloorToInt(point.X / CellSize), Mathf.FloorToInt(point.Y / CellSize));
 
 	private int FinalResult(int id)
 	{
@@ -297,7 +313,29 @@ public partial class InteractiveTiles : Node
 				return;
 
 		_closePending = false;
-		InteractAll(Interaction.Close, DoorSound);
+		if (_shutterCells.Count == 0)
+			return;
+		foreach (Vector2I cell in _shutterCells)
+			ApplyResult(cell, TileIdAt(cell));
+		Sfx.Play(DoorSound);	
+	}
+
+	private void PreviewRoom(Vector2I room)
+	{
+	    if (Objects == null || _ids == null)
+	        return;
+	    Vector2I perRoom = CellsPerRoom;
+	    Vector2I origin = room * perRoom;
+	    for (int ty = 0; ty < perRoom.Y; ty++)
+	    {
+	        for (int tx = 0; tx < perRoom.X; tx++)
+	        {
+	            Vector2I cell = origin + new Vector2I(tx, ty);
+	            if (_permanent.TryGetValue(cell, out int shown) || TryGetShutterOpen(TileIdAt(cell), out shown))
+	                if (shown >= 0)
+	                    Objects.SetCell(cell, AtlasSourceId, AtlasCoords(shown));
+	        }
+	    }
 	}
 
 	// TryInteract but only ASKS
@@ -421,6 +459,13 @@ public partial class InteractiveTiles : Node
 	{
 		_closePending = false;
 		_timers.Clear();
+		foreach (Vector2I cell in new List<Vector2I>(_current.Keys))
+		{
+			if (!TryGetShutterOpen(_current[cell], out int open))
+				continue;
+			_shutterCells.Add(cell);
+			ApplyResult(cell, open);
+		}
 		_current.Clear();
 		if (Objects == null || _ids == null)
 			return;
@@ -457,6 +502,14 @@ public partial class InteractiveTiles : Node
 		foreach (KeyValuePair<Vector2I, int> change in _permanent)
 			if (_current.ContainsKey(change.Key))
 				ApplyResult(change.Key, change.Value);
+
+		foreach (Vector2I cell in new List<Vector2I>(_current.Keys))
+		{
+			if (!TryGetShutterOpen(_current[cell], out int open))
+				continue;
+			_shutterCells.Add(cell);
+			ApplyResult(cell, open);
+		}
 	}
 	
 	// solid if it reacts to something that needs it in the way

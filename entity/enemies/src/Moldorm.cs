@@ -58,6 +58,7 @@ public partial class Moldorm : MoldormBase
 			_history[i] = GlobalPosition;
 		PlaceSegments();
 	}
+
 	protected override void OnShieldBash() { }
 
 	protected override void OnTouchPlayer() => Player.Hurt(ContactDamage, GlobalPosition, PushLinkSpeed);

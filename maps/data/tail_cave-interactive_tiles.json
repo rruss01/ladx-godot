@@ -3,50 +3,35 @@
  "35": { "clear": { "r": 123 }, "grouped": true },
  "122":{ "after": { "r": 98, "t": 8 } },
  "123":{ "after": { "r": 99, "t": 8 } },
+
  "30": { "clear": { "r": 126 }, "grouped": true },
  "31": { "clear": { "r": 127 }, "grouped": true },
  "126":{ "after": { "r": 51, "t": 8 } },
  "127":{ "after": { "r": 52, "t": 8 } },
+
  "42": { "clear": { "r": 104 }, "grouped": true },
  "45": { "clear": { "r": 110 }, "grouped": true },
  "104":{ "after": { "r": 75, "t": 8 } },
  "110":{ "after": { "r": 77, "t": 8 } }, 
+
  "84": { "clear": { "r": 101 }, "grouped": true },
  "86": { "clear": { "r": 107 }, "grouped": true },
  "101":{ "after": { "r": 41, "t": 8 } },
  "107":{ "after": { "r": 44, "t": 8 } }, 
 
- "112": { "unlock": {"r": 114}, "grouped": true },
- "113": { "unlock": {"r": 115}, "grouped": true },
- "114": { "after": {"r": 98, "t": 8 }, "perm": true },
- "115": { "after": {"r": 99, "t": 8 }, "perm": true },
+ "61": { "open": { "r": 130 }, "perm": true, "hookshot": true },
 
- "61": { "open": 
-	{ "r": 130, "e": "", "p": 0 }, 
-	"perm": true, "hookshot": true },
+ "74": { "unlock": { "r": 131 }, "grouped": true, "perm": true },
+ "76": { "unlock": { "r": 132 }, "grouped": true, "perm": true },
+ "131":{ "after": {"r": 133, "t": 8 } },
+ "132":{ "after": {"r": 134, "t": 8 } },
 
- "72": {
-  "bomb": {
-   "r": 20,
-   "e": "",
-   "p": 0
-  },
-  "perm": true
- },
- "73": {
-  "bomb": {
-   "r": 20,
-   "e": "",
-   "p": 0
-  },
-  "perm": true
- },
-"78": {
-	"slash": {
-		"r": 20,
-		"e": "",
-		"p": 0,
-		"fx": "rocks"
-		}
-	}
+ "53":  { "unlock": { "r": 114 }, "grouped": true, "perm": true },
+ "54":  { "unlock": { "r": 115 }, "grouped": true, "perm": true },
+ "114": { "after":  { "r": 98, "t": 8 } },
+ "115": { "after":  { "r": 99, "t": 8 } },
+
+ "72": { "bomb": { "r": 20, "e": "", "p": 0 }, "perm": true },
+ "73": { "bomb": { "r": 20, "e": "", "p": 0 }, "perm": true },
+ "78": { "slash": { "r": 20, "e": "", "p": 0, "fx": "rocks"	} }
 }

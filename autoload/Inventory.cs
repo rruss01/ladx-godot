@@ -52,14 +52,14 @@ public partial class Inventory : Node
 	[Signal] public delegate void CollectiblesChangedEventHandler();
 	[Signal] public delegate void PlayerDiedEventHandler();
 
-	// --- Passive items (nothing to equip) ---
-	public bool HasFlippers  { get; private set; } // wHasFlippers
-	public bool HasMedicine  { get; private set; } // wHasMedicine
+	// --- Passive items ---
+	public bool HasFlippers  { get; private set; }
+	public bool HasMedicine  { get; private set; }
 
 	// --- Trading sequence, and what you swapped for the boomerang ---
 	public TradeItem Trade { get; private set; } = TradeItem.None;
 	// The original stores the item you traded away so you get it back when you trade back.
-	// Add this when you build the boomerang trade (it's null/None until then).
+	// Add this when building the boomerang trade (it's null/None until then).
 	public TradeItem BoomerangTradedFor { get; private set; } = TradeItem.None;
 
 	// --- Counters ---
@@ -69,8 +69,8 @@ public partial class Inventory : Node
 
 	// --- Keys, instruments, songs, power-up ---
 	public KeyItems Keys { get; private set; }	   // 4 dungeon-entrance keys + Slime Key
-	public Songs KnownSongs { get; private set; }	// wOcarinaSongFlags
-	public Songs SelectedSong { get; private set; }  // wSelectedSongIndex (one bit set, or None)
+	public Songs KnownSongs { get; private set; }	
+	public Songs SelectedSong { get; private set; }
 	public PowerUp ActivePowerUp { get; private set; } // wActivePowerUp
 	public int PowerUpHits { get; private set; }	 // counts down; see section 5
 	private const int PowerUpMaxHits = 3;
