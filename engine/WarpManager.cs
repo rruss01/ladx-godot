@@ -19,6 +19,8 @@ public partial class WarpManager : Node
 	// Print what spawns on every room change.
 	[Export] public bool DebugLog { get; set; }
 
+	public static WarpManager Instance { get; private set; }
+
 	private readonly Dictionary<Vector2I, List<WarpData>> _byRoom = new();
 	private readonly List<WarpTrigger> _live = new();
 	private Vector2I _roomSize = new Vector2I(160, 128);
@@ -29,10 +31,24 @@ public partial class WarpManager : Node
 			Scroller.RoomChanged += OnRoomChanged;
 	}
 
+	public override void _EnterTree()
+	{
+		Instance = this;
+	}
+
 	public override void _ExitTree()
 	{
 		if (IsInstanceValid(Scroller))
 			Scroller.RoomChanged -= OnRoomChanged;
+	}
+
+	public WarpData FallWarpFor(Vector2I room)
+	{
+		if (_byRoom.TryGetValue(room, out List<WarpData> warps))
+			foreach (WarpData warp in warps)
+				if (warp.OnFall)
+					return warp;
+		return null;
 	}
 
 	// Called by MapManager each time a different map scene is loaded.
@@ -82,6 +98,9 @@ public partial class WarpManager : Node
 
 		foreach (WarpData warp in warps)
 		{
+			if (warp.OnFall)
+				continue;
+			
 			WarpTrigger trigger = new WarpTrigger
 			{
 				DestinationMap = warp.DestinationMap,

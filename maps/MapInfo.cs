@@ -62,8 +62,10 @@ public partial class MapInfo : Node2D
 			Warps.Add(new WarpData
 			{
 				Room = Vec(w, "room"),
-				Area = new Rect2I(w.GetProperty("area")[0].GetInt32(), w.GetProperty("area")[1].GetInt32(),
-								  w.GetProperty("area")[2].GetInt32(), w.GetProperty("area")[3].GetInt32()),
+				Area = w.TryGetProperty("area", out JsonElement a)
+					? new Rect2I(a[0].GetInt32(), a[1].GetInt32(), a[2].GetInt32(), a[3].GetInt32())
+					: new Rect2I(),
+					OnFall = w.TryGetProperty("fall", out JsonElement fall) && fall.GetBoolean(),
 				DestinationMap = $"res://maps/{w.GetProperty("to").GetString()}.tscn",
 				DestinationRoom = Vec(w, "toRoom"),
 				DestinationScreenPosition = Vec(w, "toPos"),

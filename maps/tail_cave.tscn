@@ -4,8 +4,33 @@
 [ext_resource type="Texture2D" uid="uid://bldx51xppb1r8" path="res://assets/maps/tail_cave.png" id="2_70vch"]
 [ext_resource type="Texture2D" uid="uid://khgcdym0tdtm" path="res://assets/maps/collision/tail_cave-collision.png" id="2_tjsqr"]
 [ext_resource type="Texture2D" uid="uid://dbjokhh7a8dc6" path="res://assets/maps/tiles/tail_cave-tile_ids.png" id="3_tjsqr"]
+[ext_resource type="Script" uid="uid://b02tqobym0hxl" path="res://engine/music/MusicRegionEntry.cs" id="4_y7yfm"]
 [ext_resource type="Texture2D" uid="uid://cl0dvvhdtppj4" path="res://assets/maps/tiles/tail_cave-atlas.png" id="5_0joyu"]
 [ext_resource type="TileSet" uid="uid://c0o8ao4fyy724" path="res://maps/candles.tres" id="5_71nrd"]
+[ext_resource type="Script" uid="uid://i35eoecuq4p4" path="res://engine/music/MusicRegions.cs" id="5_dvbpo"]
+
+[sub_resource type="Resource" id="Resource_tx0i1"]
+script = ExtResource("4_y7yfm")
+Letter = "T"
+Track = 13
+metadata/_custom_type_script = "uid://b02tqobym0hxl"
+
+[sub_resource type="Resource" id="Resource_asuoh"]
+script = ExtResource("4_y7yfm")
+Letter = "C"
+Track = 8
+metadata/_custom_type_script = "uid://b02tqobym0hxl"
+
+[sub_resource type="Resource" id="Resource_7xa35"]
+script = ExtResource("5_dvbpo")
+Default = 13
+Grid = "CCCCTTT
+TTTTTTT
+TTTTTTT
+TTTTTTT
+TTTTTTT"
+Legend = Array[ExtResource("4_y7yfm")]([SubResource("Resource_tx0i1"), SubResource("Resource_asuoh")])
+metadata/_custom_type_script = "uid://i35eoecuq4p4"
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0joyu"]
 texture = ExtResource("2_70vch")
@@ -252,6 +277,7 @@ AnimatedTilesTable = "res://maps/data/tail_cave-animated_tiles.json"
 TerrainTable = "res://maps/data/tail_cave-terrain.json"
 Animated = NodePath("Animated")
 Objects = NodePath("Objects")
+MusicRegions = SubResource("Resource_7xa35")
 Music = 13
 WarpTable = "res://maps/data/tail_cave-warps.json"
 

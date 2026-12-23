@@ -156,20 +156,23 @@ public partial class MusicManager : Node
 	{
 		_regions = map.MusicRegions;
 		_origin = map.MinRoom;
-		Play(_regions != null ? TrackFor(room) : map.Music);
+		_bossActive = false;
+		if (map.DungeonId < 0)
+			_afterBoss = false;
+		SetBase(_regions != null ? TrackFor(room) : map.Music);
 	}
-
-	// For code that wants one fixed song and no regions.
+	
 	public void EnterMap(MusicTrack track)
 	{
 		_regions = null;
-		Play(track);
+		_bossActive = false;
+		SetBase(track);
 	}
-
+	
 	private void OnRoomChanged(Vector2I room)
 	{
 		if (_regions != null)
-			Play(TrackFor(room));
+			SetBase(TrackFor(room));
 	}
 
 	private MusicTrack TrackFor(Vector2I room)

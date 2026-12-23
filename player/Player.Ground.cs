@@ -10,6 +10,7 @@ public partial class Player
 	public float Sink => _terrain == TerrainType.ShallowWater ? ShallowWaterSink : 0f;
 	private TerrainType _terrain = TerrainType.Floor;
 	private bool _terrainSlowed;
+	private bool _fallWarping;
 	private int _steps = 7;   // the original's wConsecutiveStepsCount: +1 per tick with a direction held
 	private Sprite2D _grassFx, _rippleFx;
 
@@ -117,9 +118,13 @@ public partial class Player
 	{
 		int slot = _stateTicks >> 4;
 
+		if (_fallWarping)
+			return;
+		
 		if (slot >= 6)
 		{
-			Respawn(1);
+			if (!TryFallWarp())
+				Respawn(1);
 			return;
 		}
 
@@ -130,6 +135,18 @@ public partial class Player
 		}
 
 		ShowFrame("falling", Mathf.Min(slot, 2));
+	}
+
+	private bool TryFallWarp()
+	{
+		WarpData warp = WarpManager.Instance?.FallWarpFor(_room);
+		if (warp == null || MapManager.Instance == null)
+			return false;
+
+		_fallWarping = true;
+		MapManager.Instance.GoTo(warp.DestinationMap, warp.DestinationRoom, 
+			warp.DestinationScreenPosition, warp.Sound, silent: true);
+		return true;
 	}
 
 	private void StartDrowning()

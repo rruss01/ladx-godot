@@ -52,6 +52,7 @@ public partial class Player : CharacterBody2D
 
 	// Y starts at 8 to fix diagonal jitter
 	private Vector2I _subpixel = new Vector2I(0, 8);
+	private Vector2I _room;
 
 	public Vector2 SpriteTopLeftOffset { get; set; } = new Vector2(-8, -8);
 
@@ -124,7 +125,13 @@ public partial class Player : CharacterBody2D
 
 	private void OnRoomChanged(Vector2I room) 
 	{
+		_room = room;
 		_entryPosition = GlobalPosition;
+		if (_fallWarping)
+		{
+			_fallWarping = false;
+			ChangeState(PlayerState.Normal);
+		}
 		bool sideView = MapManager.Instance?.IsSideView(room) ?? false;
 		if (sideView != IsSideView)
 			SetSideView(sideView);

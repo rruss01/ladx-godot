@@ -81,7 +81,10 @@ public partial class Player
 			if (InAir)
 			{
 				InAir = false;
-				PlayOneShot(LandSound);
+				if (IsBouncing)
+					IsBouncing = false;
+				else
+					PlayOneShot(LandSound);
 			}
 		}
 		else
@@ -109,7 +112,11 @@ public partial class Player
 		_subpixel = new(_subpixel.X & 15, _subpixel.Y & 15);
 
 		if (whole.X != 0 && MoveAndCollide(new Vector2(whole.X, 0)) != null)
+		{
 			_sideSpeed.X = 0;
+			if (IsDashing && !InAir)
+				StartSideBounce();
+		}
 
 		int step = Mathf.Sign(whole.Y);
 
@@ -154,22 +161,58 @@ public partial class Player
 		}
 
 		int target = dpad.Opposing ? 0 : dpad.X * SideWalkSpeed;
-		
-		if (!InAir)
+
+		if (IsBouncing)
+		{
+		}
+		else if (IsDashing)
+		{
+			if (!InAir)
+				_sideSpeed.X = _facing.X * DashSpeed;
+		}
+		else if (!InAir)
 			_sideSpeed.X = target;
 		else if (dpad.X != 0 && _sideSpeed.X != target)
 			_sideSpeed.X += Mathf.Sign(target - _sideSpeed.X);
+
+		bool bootsActive = BootsCharge > 0 || IsDashing;
+		_sprite.SpeedScale = !bootsActive ? 1f : (!IsDashing && dpad.Count > 0) ? 3f : 2f;
 		
-		if (dpad.X != 0 && !dpad.Opposing && !SwordOut)
+		if (dpad.X != 0 && !dpad.Opposing && !SwordOut && !IsDashing)
 			_facing = new Vector2I(dpad.X, 0);
 		else if (_facing.Y != 0)
 			_facing = Vector2I.Right;
 
-		if (InAir && ShowJumpPose())
+		if (InAir && ShowSideJumpPose())
 			return;
 
 		_sprite.Play((dpad.X != 0 ? "walk" : "idle") + "-right");
 		_sprite.FlipH = _facing.X < 0;
+	}
+
+	private bool ShowSideJumpPose()
+	{
+		const string animation = "jump-right";
+		if (SwordOut || IsBouncing)
+			return false;
+
+		int frame = _sideSpeed.Y < -8 ? 0 : _sideSpeed.Y <= 8 ? 1 : 2;
+		frame = Mathf.Min(frame, _sprite.SpriteFrames.GetFrameCount(animation) - 1);
+
+		_sprite.Animation = animation;
+		_sprite.Frame = frame;
+		_sprite.Pause();
+		_sprite.FlipH = _facing.X < 0;
+		return true;
+	}
+
+	private void StartSideBounce()
+	{
+		StartBounce();
+		_z = 0;
+		_vz = 0;
+		_sideSpeed = new Vector2I(_bounceSpeed.X, -BounceVelocity);
+		ApplySpriteOffset();
 	}
 
 	private void UpdateClimbing(DPad dpad)

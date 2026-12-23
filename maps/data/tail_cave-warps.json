@@ -5,5 +5,7 @@
 	{ "room": [1, 1], "area": [128, 16, 16, 16], "to": "tail_cave", "toRoom": [1, 0],  "toPos": [120, 16] },
 	{ "room": [1, 0], "area": [112, 0, 16, 8],   "to": "tail_cave", "toRoom": [1, 1],  "toPos": [136, 40] },
 	{ "room": [6, 2], "area": [80, 48, 16, 16],  "to": "tail_cave", "toRoom": [3, 0],  "toPos": [120, 16] },
-	{ "room": [3, 0], "area": [112, 0, 16, 8],   "to": "tail_cave", "toRoom": [6, 2],  "toPos": [88, 40] }
+	{ "room": [3, 0], "area": [112, 0, 16, 8],   "to": "tail_cave", "toRoom": [6, 2],  "toPos": [88, 40] },
+	
+	{ "room": [6, 1], "fall": true, "to": "tail_cave", "toRoom": [2, 0], "toPos": [40, 19] }
 ]

@@ -11,6 +11,7 @@ public partial class WarpData : Resource
 
 	// The trigger's rectangle, in pixels from the top-left of THAT room (0,0 - 160,128).
 	[Export] public Rect2I Area { get; set; } = new Rect2I(0, 0, 16, 16);
+	[Export] public bool OnFall { get; set; } = false;
 
 	[ExportGroup("Destination")]
 	[Export(PropertyHint.File, "*.tscn")] public string DestinationMap { get; set; } = "";

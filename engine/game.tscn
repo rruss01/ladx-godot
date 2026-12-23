@@ -345,8 +345,8 @@ Warps = NodePath("../WarpManager")
 Terrain = NodePath("../TerrainMap")
 Pickups = NodePath("../PickupSpawner")
 Entities = NodePath("../EntitySpawner")
-StartMap = "uid://ffsh41po7lb3"
-StartRoom = Vector2i(2, 10)
+StartMap = "uid://l283ft8lf15v"
+StartRoom = Vector2i(6, 1)
 StartScreenPosition = Vector2i(88, 92)
 DefaultWarpSound = ExtResource("19_n780a")
 
