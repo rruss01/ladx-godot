@@ -109,9 +109,13 @@ public partial class Player : CharacterBody2D
 		UpdatePaletteFlash();
 		if (_invincibleTicks > 0) _invincibleTicks--;
 		UpdateBoots();
-		UpdateAir();
-		UpdateTerrain();
+		
+		if (IsSideView)
+			UpdateSideViewPhysics();
+		else
+			UpdateAir();
 
+		UpdateTerrain();
 		if (CheckGround())
 			return;
 

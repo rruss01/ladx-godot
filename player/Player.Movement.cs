@@ -36,6 +36,12 @@ public partial class Player
 
 	private void UpdateMovement()
 	{
+		if (IsSideView)
+		{
+			UpdateSideMovement();
+			return;
+		}
+		
 		DPad dpad = ReadDpad();
 		bool bootsActive = BootsCharge > 0 || IsDashing;
 

@@ -1,3 +1,9 @@
 [
-  {"name": "Resource_gswwe", "room": [3, 5], "area": [64, 112, 32, 16], "to": "overworld", "toRoom": [3, 13], "toPos": [104, 34]}
+	{ "room": [3, 5], "area": [64, 112, 32, 16], "to": "overworld", "toRoom": [3, 13], "toPos": [104, 34] },
+	{ "room": [0, 4], "area": [64, 80, 16, 16],  "to": "tail_cave", "toRoom": [0, 0],  "toPos": [40, 16] },
+	{ "room": [0, 0], "area": [32, 0, 16, 8],    "to": "tail_cave", "toRoom": [0, 4],  "toPos": [72, 104] },
+	{ "room": [1, 1], "area": [128, 16, 16, 16], "to": "tail_cave", "toRoom": [1, 0],  "toPos": [120, 16] },
+	{ "room": [1, 0], "area": [112, 0, 16, 8],   "to": "tail_cave", "toRoom": [1, 1],  "toPos": [136, 40] },
+	{ "room": [6, 2], "area": [80, 48, 16, 16],  "to": "tail_cave", "toRoom": [3, 0],  "toPos": [120, 16] },
+	{ "room": [3, 0], "area": [112, 0, 16, 8],   "to": "tail_cave", "toRoom": [6, 2],  "toPos": [88, 40] }
 ]

@@ -66,7 +66,7 @@ public partial class Player
 
 	private bool CheckGround()
 	{
-		if (State is PlayerState.Falling or PlayerState.Drowning
+		if (IsSideView || State is PlayerState.Falling or PlayerState.Drowning
 			or PlayerState.GettingItem or PlayerState.SwordCeremony)
 			return false;
 

@@ -73,7 +73,7 @@ public partial class Player
 
 	private void ApplySpriteOffset()
 	{
-		_shadow.Visible = InAir;
+		_shadow.Visible = InAir && !IsSideView;
 		Vector2 lift = new Vector2(0, -Mathf.Round(_z / 16f));
 		Vector2 sink = new(0, Sink);
 		_sprite.Offset = _spriteBase + lift + sink;

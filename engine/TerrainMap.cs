@@ -3,7 +3,7 @@ using System.Text.Json;
 using Godot;
 
 public enum TerrainType { Floor, TallGrass, ShallowWater, DeepWater, Pit, Ledge, TallGrassYellow,
-	LedgeRight, LedgeLeft, LedgeUp, LedgeDown }
+	LedgeRight, LedgeLeft, LedgeUp, LedgeDown, Ladder }
 
 public partial class TerrainMap : Node
 {
@@ -14,6 +14,7 @@ public partial class TerrainMap : Node
 	[Export] public ScreenScroller Scroller { get; set; }
 
 	private readonly Dictionary<int, TerrainType> _table = new();
+	private MapInfo _map;
 	private TileIdGrid _grid;
 
 	public static Vector2I HopDirection(TerrainType t) => t switch
@@ -32,6 +33,7 @@ public partial class TerrainMap : Node
 	{
 		_table.Clear();
 		_grid = null;
+		_map = map;
 
 		// No tile-id image or no table: this map is Floor everywhere.
 		if (map.TileIds == null || string.IsNullOrEmpty(map.TerrainTable))
@@ -67,6 +69,10 @@ public partial class TerrainMap : Node
 			id = _grid.At(cell - Scroller.MinRoom * perRoom);
 		}
 
-		return _table.GetValueOrDefault(id, TerrainType.Floor);
+		TerrainType type = _table.GetValueOrDefault(id, TerrainType.Floor);
+		if (_map != null && _map.IsSideViewAt(worldPoint))
+			return type == TerrainType.Ladder ? TerrainType.Ladder : TerrainType.Floor;
+		return type;
+
 	}
 }

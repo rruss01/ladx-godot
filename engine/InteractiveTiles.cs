@@ -231,8 +231,9 @@ public partial class InteractiveTiles : Node
 	{
 		open = -1;
 		if (id < 0 || !_behaviors.TryGetValue(id, out TileBehavior b)
-		|| b.Reactions.TryGetValue(Interaction.Clear, out TileReaction clear))
+		|| !b.Reactions.TryGetValue(Interaction.Clear, out TileReaction clear))
 			return false;
+		
 		open = FinalResult(clear.Result);
 		return true;
 	}
@@ -242,14 +243,14 @@ public partial class InteractiveTiles : Node
 
 	private int FinalResult(int id)
 	{
-	    for (int guard = 0; guard < 8; guard++)
-	    {
-	        if (id < 0 || !_behaviors.TryGetValue(id, out TileBehavior b)
-	            || !b.Reactions.TryGetValue(Interaction.After, out TileReaction after))
-	            return id;
-	        id = after.Result;
-	    }
-	    return id;
+		for (int guard = 0; guard < 8; guard++)
+		{
+			if (id < 0 || !_behaviors.TryGetValue(id, out TileBehavior b)
+				|| !b.Reactions.TryGetValue(Interaction.After, out TileReaction after))
+				return id;
+			id = after.Result;
+		}
+		return id;
 	}
 
 	private bool IsGroupedPartner(Vector2I cell, Interaction kind) =>
@@ -322,20 +323,20 @@ public partial class InteractiveTiles : Node
 
 	private void PreviewRoom(Vector2I room)
 	{
-	    if (Objects == null || _ids == null)
-	        return;
-	    Vector2I perRoom = CellsPerRoom;
-	    Vector2I origin = room * perRoom;
-	    for (int ty = 0; ty < perRoom.Y; ty++)
-	    {
-	        for (int tx = 0; tx < perRoom.X; tx++)
-	        {
-	            Vector2I cell = origin + new Vector2I(tx, ty);
-	            if (_permanent.TryGetValue(cell, out int shown) || TryGetShutterOpen(TileIdAt(cell), out shown))
-	                if (shown >= 0)
-	                    Objects.SetCell(cell, AtlasSourceId, AtlasCoords(shown));
-	        }
-	    }
+		if (Objects == null || _ids == null)
+			return;
+		Vector2I perRoom = CellsPerRoom;
+		Vector2I origin = room * perRoom;
+		for (int ty = 0; ty < perRoom.Y; ty++)
+		{
+			for (int tx = 0; tx < perRoom.X; tx++)
+			{
+				Vector2I cell = origin + new Vector2I(tx, ty);
+				if (_permanent.TryGetValue(cell, out int shown) || TryGetShutterOpen(TileIdAt(cell), out shown))
+					if (shown >= 0)
+						Objects.SetCell(cell, AtlasSourceId, AtlasCoords(shown));
+			}
+		}
 	}
 
 	// TryInteract but only ASKS
@@ -459,13 +460,7 @@ public partial class InteractiveTiles : Node
 	{
 		_closePending = false;
 		_timers.Clear();
-		foreach (Vector2I cell in new List<Vector2I>(_current.Keys))
-		{
-			if (!TryGetShutterOpen(_current[cell], out int open))
-				continue;
-			_shutterCells.Add(cell);
-			ApplyResult(cell, open);
-		}
+		_shutterCells.Clear();
 		_current.Clear();
 		if (Objects == null || _ids == null)
 			return;

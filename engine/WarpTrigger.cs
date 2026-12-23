@@ -18,6 +18,7 @@ public partial class WarpTrigger : Area2D
 	public bool PlayerInside { get; private set; }
 
 	private Player _player;
+	private int _age;
 	private bool _fired;   // so a trigger can only fire once per visit
 	
 	public override void _Ready()
@@ -34,6 +35,8 @@ public partial class WarpTrigger : Area2D
 	
 		PlayerInside = true;
 		_player = player;
+		if (_age < 2)
+			_fired = true;
 		TryFire();   // fires right away if he walked in; waits if he arrived in the air
 	}
 	
@@ -48,7 +51,11 @@ public partial class WarpTrigger : Area2D
 	}
 	
 	// BodyEntered only fires once, so if Link arrived in the air we have to keep asking until he lands.
-	public override void _PhysicsProcess(double delta) => TryFire();
+	public override void _PhysicsProcess(double delta)
+	{
+		_age++;
+		TryFire();
+	}
 	
 	private void TryFire()
 	{

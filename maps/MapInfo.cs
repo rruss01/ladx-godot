@@ -5,12 +5,15 @@ using System.Text.Json;
 public partial class MapInfo : Node2D
 {
 	// Unique name
+	[ExportGroup("Map Data")]
 	[Export] public string MapId { get; set; } = "";
-
 	[Export] public Vector2I MinRoom { get; set; } = Vector2I.Zero;
 	[Export] public Vector2I MaxRoom { get; set; } = Vector2I.Zero;
 	[Export] public Vector2I RoomSize { get; set; } = new Vector2I(160, 128);
 	[Export] public int DungeonId { get; set; } = -1;
+
+	[ExportGroup("Side View")]
+	[Export] public Godot.Collections.Array<Vector2I> SideViewRooms = new();
 
 	[ExportGroup("Tile Data")]
 	[Export] public Texture2D CollisionMask { get; set; }
@@ -38,6 +41,16 @@ public partial class MapInfo : Node2D
 		LoadWarps();
 		if (MapId == "")
 			GD.PushWarning($"MapInfo on '{Name}' has no Map Id; permanent changes won't be kept apart.");
+	}
+
+	public bool IsSideView(Vector2I room) => SideViewRooms.Contains(room);
+
+	public bool IsSideViewAt(Vector2 world)
+	{
+		if (SideViewRooms.Count == 0) return false;
+		return SideViewRooms.Contains(new Vector2I(
+			Mathf.FloorToInt(world.X / RoomSize.X),
+			Mathf.FloorToInt(world.Y / RoomSize.Y)));
 	}
 	
 	public void LoadWarps()

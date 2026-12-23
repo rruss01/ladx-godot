@@ -141,6 +141,12 @@ public partial class Player
 		if (TryThrow())
 			return;
 
+		if (_isClimbing)
+		{
+			UpdateMovement();
+			return;
+		}
+
 		if (_gelClinging)
 		{
 			if (_canMove)
