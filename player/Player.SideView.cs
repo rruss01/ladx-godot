@@ -1,7 +1,7 @@
 using Godot;
 using System;
 
-public partial class Player()
+public partial class Player
 {
 	private const int LadderSpeedX = 8;
 	private const int LadderSpeedY = 16;
@@ -66,9 +66,7 @@ public partial class Player()
 			_facing = Vector2I.Up;
 		else if (on && _facing.Y != 0)
 			_facing = Vector2I.Right;
-
-		if (on && _facing.Y != 0)
-			_facing = Vector2I.Right;
+            
 		ApplySpriteOffset();
 	}
 

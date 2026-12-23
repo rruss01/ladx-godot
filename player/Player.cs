@@ -122,7 +122,13 @@ public partial class Player : CharacterBody2D
 		UpdateState();
 	}
 
-	private void OnRoomChanged(Vector2I room) => _entryPosition = GlobalPosition;
+	private void OnRoomChanged(Vector2I room) 
+	{
+		_entryPosition = GlobalPosition;
+		bool sideView = MapManager.Instance?.IsSideView(room) ?? false;
+		if (sideView != IsSideView)
+			SetSideView(sideView);
+	}
 
 	private Sprite2D MakeOverlay(Vector2 topLeft)
 	{
