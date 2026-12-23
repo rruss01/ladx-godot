@@ -51,6 +51,7 @@ public partial class Player
 		PlayOneShot(JumpSound);
 	}
 
+	public bool IsStomping => IsSideView && InAir && _sideSpeed.Y >= 0;
 	public bool IsSideView { get; private set; }
 
 	private void SetSideView(bool on)
@@ -68,6 +69,12 @@ public partial class Player
 			_facing = Vector2I.Right;
 			
 		ApplySpriteOffset();
+	}
+
+	public void BounceOffEnemy()
+	{
+		_sideSpeed.Y = -16;
+		InAir = true;
 	}
 
 	private void UpdateSideViewPhysics()
@@ -160,21 +167,26 @@ public partial class Player
 			return;
 		}
 
-		int target = dpad.Opposing ? 0 : dpad.X * SideWalkSpeed;
-
-		if (IsBouncing)
-		{
-		}
+		if (IsBouncing) {} // intentionally blank
 		else if (IsDashing)
 		{
 			if (!InAir)
 				_sideSpeed.X = _facing.X * DashSpeed;
 		}
-		else if (!InAir)
-			_sideSpeed.X = target;
-		else if (dpad.X != 0 && _sideSpeed.X != target)
-			_sideSpeed.X += Mathf.Sign(target - _sideSpeed.X);
-
+		if (_knockbackTicks > 0)
+		{
+			_knockbackTicks--;
+			_sideSpeed.X = _knockback.X;
+		}
+		else
+		{
+			int target = dpad.Opposing ? 0 : dpad.X * SideWalkSpeed;
+			if (!InAir)
+				_sideSpeed.X = target;
+			else if (dpad.X != 0 && _sideSpeed.X != target)
+				_sideSpeed.X += Mathf.Sign(target - _sideSpeed.X);
+		}
+		
 		bool bootsActive = BootsCharge > 0 || IsDashing;
 		_sprite.SpeedScale = !bootsActive ? 1f : (!IsDashing && dpad.Count > 0) ? 3f : 2f;
 		

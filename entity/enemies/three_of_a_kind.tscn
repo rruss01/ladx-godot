@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://jhhdkdubp3on"]
+
+[ext_resource type="Script" uid="uid://d05tvpbrdi1qv" path="res://entity/enemies/src/ThreeOfAKind.cs" id="1_vwqro"]
+[ext_resource type="Texture2D" uid="uid://c86m06md5wpjo" path="res://assets/entity/enemies.png" id="2_dyrsh"]
+[ext_resource type="AudioStream" uid="uid://blkel2rw0ykqd" path="res://audio/sfx/engine/error.wav" id="2_qpefx"]
+[ext_resource type="AudioStream" uid="uid://bbs1hqbfqqgsv" path="res://audio/sfx/misc/trendy_game-win.wav" id="3_xtjba"]
+[ext_resource type="AudioStream" uid="uid://bjmkmjthp5j80" path="res://audio/sfx/enemies/general/enemy_hit.wav" id="4_xphmj"]
+[ext_resource type="AudioStream" uid="uid://cti8qn4v0wpmb" path="res://audio/sfx/enemies/general/enemy_die.wav" id="5_2fpsl"]
+[ext_resource type="AudioStream" uid="uid://cpygavm6a7paq" path="res://audio/sfx/enemies/general/enemy_fall.wav" id="6_u8elw"]
+[ext_resource type="PackedScene" path="res://engine/fx/death_cloud.tscn" id="7_jgmy3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_glpi8"]
+atlas = ExtResource("2_dyrsh")
+region = Rect2(224, 368, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5x4ad"]
+atlas = ExtResource("2_dyrsh")
+region = Rect2(240, 368, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w1nwh"]
+atlas = ExtResource("2_dyrsh")
+region = Rect2(0, 384, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bn5e7"]
+atlas = ExtResource("2_dyrsh")
+region = Rect2(16, 384, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_d6d7a"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_glpi8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5x4ad")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w1nwh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bn5e7")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vgjww"]
+size = Vector2(10, 10)
+
+[node name="ThreeOfAKind" type="CharacterBody2D" unique_id=631062446]
+motion_mode = 1
+script = ExtResource("1_vwqro")
+WrongSound = ExtResource("2_qpefx")
+SolvedSound = ExtResource("3_xtjba")
+HitSound = ExtResource("4_xphmj")
+DeathSound = ExtResource("5_2fpsl")
+FallSound = ExtResource("6_u8elw")
+DeathCloud = ExtResource("7_jgmy3")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=114021114]
+sprite_frames = SubResource("SpriteFrames_d6d7a")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=998963945]
+visible = false
+shape = SubResource("RectangleShape2D_vgjww")

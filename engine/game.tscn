@@ -27,9 +27,12 @@
 [ext_resource type="Texture2D" uid="uid://cr4qq76gb2tfj" path="res://assets/hud/digits/digit_0.tres" id="15_vae2l"]
 [ext_resource type="PackedScene" uid="uid://crnbeli3aeocr" path="res://entity/enemies/moldorm.tscn" id="16_mwso0"]
 [ext_resource type="Texture2D" uid="uid://now2ie3kqonn" path="res://assets/hud/digits/digit_1.tres" id="16_v0ycv"]
+[ext_resource type="PackedScene" uid="uid://cevavavt5je1c" path="res://entity/enemies/goomba.tscn" id="17_tx0i1"]
 [ext_resource type="Texture2D" uid="uid://c4yxmclw4s37v" path="res://assets/hud/digits/digit_2.tres" id="17_v2ahj"]
+[ext_resource type="PackedScene" uid="uid://jhhdkdubp3on" path="res://entity/enemies/three_of_a_kind.tscn" id="18_4yhr4"]
 [ext_resource type="Texture2D" uid="uid://cl6gidvm823bk" path="res://assets/hud/digits/digit_3.tres" id="18_l5u62"]
 [ext_resource type="AudioStream" uid="uid://bb2awtprfrwo6" path="res://audio/sfx/player/events/stairs.wav" id="19_n780a"]
+[ext_resource type="PackedScene" uid="uid://c46wxlshv5due" path="res://entity/enemies/spiked_beetle.tscn" id="19_q02uu"]
 [ext_resource type="Texture2D" uid="uid://dlge7ng5pjmpo" path="res://assets/hud/digits/digit_4.tres" id="19_vw3e5"]
 [ext_resource type="Texture2D" uid="uid://c87mspg6myvw2" path="res://assets/hud/digits/digit_5.tres" id="20_ouy2d"]
 [ext_resource type="Texture2D" uid="uid://b4phcu7hkkj4" path="res://assets/hud/digits/digit_6.tres" id="21_8s3fr"]
@@ -276,6 +279,7 @@ script = ExtResource("66_o8vf0")
 Scroller = NodePath("../ScreenScroller")
 Scenes = Dictionary[String, PackedScene]({
 "Gel": ExtResource("75_02chc"),
+"Goomba": ExtResource("17_tx0i1"),
 "HardhatBeetle": ExtResource("73_m83jr"),
 "Keese": ExtResource("68_2hnnv"),
 "MiniMoldorm": ExtResource("77_52gdh"),
@@ -286,7 +290,9 @@ Scenes = Dictionary[String, PackedScene]({
 "SparkClockwise": ExtResource("69_ao5y2"),
 "SparkCounterClockwise": ExtResource("70_qkgmc"),
 "SpikeTrap": ExtResource("71_qkgmc"),
+"SpikedBeetle": ExtResource("19_q02uu"),
 "StalfosEvasive": ExtResource("76_02chc"),
+"ThreeOfAKind": ExtResource("18_4yhr4"),
 "Zol": ExtResource("74_q0ssb")
 })
 DebugLog = true

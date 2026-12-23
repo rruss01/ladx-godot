@@ -3932,6 +3932,22 @@
    ]
   }
  ],
+"tail_cave:00": [
+	{
+		"type": "Goomba", 
+		"tile": [5, 6]
+	}
+],
+"tail_cave:10": [
+	{
+		"type": "Goomba", 
+		"tile": [2, 6]
+	}, 
+	{
+		"type": "Goomba", 
+		"tile": [5, 6]
+	}
+],
  "tail_cave:31": [
   {
    "type": "SparkClockwise",

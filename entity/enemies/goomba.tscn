@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://cevavavt5je1c"]
+
+[ext_resource type="Script" uid="uid://d2hfxiucqmvdq" path="res://entity/enemies/src/Goomba.cs" id="1_srojd"]
+[ext_resource type="Texture2D" uid="uid://c86m06md5wpjo" path="res://assets/entity/enemies.png" id="2_144oh"]
+[ext_resource type="AudioStream" uid="uid://dqnrlmn3p7t1a" path="res://audio/sfx/dungeon/dungeon_switch.wav" id="2_gmncg"]
+[ext_resource type="AudioStream" uid="uid://bjmkmjthp5j80" path="res://audio/sfx/enemies/general/enemy_hit.wav" id="3_b3gy3"]
+[ext_resource type="AudioStream" uid="uid://cti8qn4v0wpmb" path="res://audio/sfx/enemies/general/enemy_die.wav" id="4_qb3do"]
+[ext_resource type="PackedScene" path="res://engine/fx/death_cloud.tscn" id="5_b84ay"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wynvo"]
+atlas = ExtResource("2_144oh")
+region = Rect2(128, 304, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ah84s"]
+atlas = ExtResource("2_144oh")
+region = Rect2(112, 304, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_d6d7a"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wynvo")
+}],
+"loop": 1,
+"name": &"squashed",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ah84s")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vgjww"]
+size = Vector2(10, 10)
+
+[node name="Goomba" type="CharacterBody2D" unique_id=1808688049]
+script = ExtResource("1_srojd")
+StompSound = ExtResource("2_gmncg")
+HitSound = ExtResource("3_b3gy3")
+DeathSound = ExtResource("4_qb3do")
+DeathCloud = ExtResource("5_b84ay")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=339191022]
+sprite_frames = SubResource("SpriteFrames_d6d7a")
+animation = &"squashed"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=529501574]
+visible = false
+shape = SubResource("RectangleShape2D_vgjww")

@@ -342,7 +342,7 @@ public abstract partial class Enemy : CharacterBody2D
 		// all check on the same tick. XOR with our instance id gives the same spread.
 		if (((Engine.GetPhysicsFrames() ^ GetInstanceId()) & 1) != 0)
 			return;
-		if (Player.InAir || ContactDamage <= 0)
+		if ((Player.InAir && !Player.IsSideView) || ContactDamage <= 0)
 			return;
 
 		// CheckLinkCollisionWithEnemy: Link's hurtbox is 8x8 around his center.
