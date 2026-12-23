@@ -26,7 +26,7 @@ public partial class Droppable : Area2D
 
 	public override void _Ready()
 	{
-		AddToGroup("droppable"); // ItemDrops clears these when the screen scrolls
+		AddToGroup("droppable"); // cleared by ItemDrops on screen scroll
 		CollisionLayer = 0;
 		CollisionMask = PhysicsLayers.Player;
 		_sprite = GetNodeOrNull<Node2D>("Sprite");

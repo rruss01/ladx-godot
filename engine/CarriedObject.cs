@@ -15,25 +15,25 @@ public partial class CarriedObject : CharacterBody2D
 		new[] { (-1, 0, 0), (-1, 0, 0), (-1, 8, 0), (-1, 0, 14) }, // down
 	};
 
-	private const int ThrowSpeed = 3;   // $30 = 48 sixteenths = 3 px per tick
-	private const int ThrowSpeedZ = 4;  // starting upward speed, in 1/16 px per tick
-	private const int Gravity = 2;      // speed drops by 2 every tick (same as the heart's hop)
+	private const int ThrowSpeed = 3;
+	private const int ThrowSpeedZ = 4;
+	private const int Gravity = 2;
 
 	private Player _player;
 	private LiftedTile _tile;
-	private int _direction;             // 0 right, 1 left, 2 up, 3 down (Link's facing when lifted)
-	private int _stageTicks;            // how long stages 2 and 3 last (8, or 4 with bracelet 2)
+	private int _direction;
+	private int _stageTicks;
 
 	private Phase _phase = Phase.Lifting;
 	private int _tick;
-	private Vector2 _step;              // thrown: pixels per tick
-	private int _z16;                   // thrown: height in 1/16 px
-	private int _vz;                    // thrown: vertical speed in 1/16 px per tick
+	private Vector2 _step;
+	private int _z16;
+	private int _vz;
 
-	private const int ThrowSpeed16 = 48;     // $30
-	private const int MinBounceVz = 7;       // ground bounce stops below this
-	private Vector2I _speed16;               // thrown: horizontal speed in 1/16 px per tick
-	private Vector2I _sub16;                 // thrown: leftover fraction, 0..15 per axis
+	private const int ThrowSpeed16 = 48;     
+	private const int MinBounceVz = 7;
+	private Vector2I _speed16;
+	private Vector2I _sub16;
 
 	private bool Bounces => _bomb != null;
 
@@ -154,8 +154,7 @@ public partial class CarriedObject : CharacterBody2D
 		_sprite.Position = new Vector2(0, -Mathf.Round(pixels));
 	}
 
-	// Called by Player when the button is pressed again. 'facing' is the way Link looks NOW,
-	// not the way he faced when he lifted it.
+	// called by Player with current facing direction
 	public void Throw(Vector2I facing)
 	{
 		_phase = Phase.Thrown;
@@ -165,7 +164,6 @@ public partial class CarriedObject : CharacterBody2D
 		_z16 = Mathf.RoundToInt(-_sprite.Position.Y * 16f);
 		_vz = ThrowSpeedZ;
 
-		// From now on walls stop it, but Link himself never does.
 		CollisionMask = _player.CollisionMask;
 		AddCollisionExceptionWith(_player);
 		_bomb?.OnThrown();
@@ -221,9 +219,9 @@ public partial class CarriedObject : CharacterBody2D
 		SetHeight(_z16 >> 4);
 }
 
-	// The original's `sra` halving, with its quirk: -1 is forced to 0 (an arithmetic shift would
+	// The original's `sra` halving: -1 is forced to 0 (an arithmetic shift would
 	// leave -1 stuck at -1 forever, so a slow object moving left would never stop).
-	private static int Halve(int v){
+	private static int Halve(int v) {
 		v >>= 1;
 		return v == -1 ? 0 : v;
 	}

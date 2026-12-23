@@ -37,7 +37,8 @@
 			"e": "hr",
 			"p": 0,
 			"fx": "leaves"
-		}
+		},
+		"walk": true
 	},
 	"6": {
 		"shovel": {
@@ -207,7 +208,8 @@
 			"e": "hr",
 			"p": 0,
 			"fx": "leaves"
-		}
+		},
+		"walk": true
 	},
 	"64": {
 		"shovel": {
@@ -718,7 +720,8 @@
 			"e": "hr",
 			"p": 0,
 			"fx": "leaves"
-		}
+		},
+		"walk": true
 	},
 	"263": {
 		"shovel": {

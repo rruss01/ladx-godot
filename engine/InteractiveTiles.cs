@@ -27,6 +27,7 @@ public sealed class TileBehavior
 	public bool Solid; // stays solid after interaction
 	public bool Hookable; // hookshot can attach
 	public bool Grouped;
+	public bool Walkable;
 }
 
 public sealed class TileIdGrid
@@ -56,7 +57,7 @@ public sealed class TileIdGrid
 // Makes tiles of the baked map react to the sword, bombs, lifting and pushing.
 //
 // How it works: for the current room, every interactive 16x16 cell gets an identical
-// copy of its art on the "Objects" layer, drawn above the baked map. A reaction swaps
+// copy of its art on the "Objects" layer, drawn above the TileMapLayer. A reaction swaps
 // that copy for the result tile and erases the collision cells underneath it.
 // Callers (sword, bombs, ...) only ever call TryInteract().
 public partial class InteractiveTiles : Node
@@ -111,7 +112,6 @@ public partial class InteractiveTiles : Node
 	private Dictionary<Vector2I, int> _permanent = new(); // this map: cell -> result tile id
 	private readonly Dictionary<Vector2I, int> _timers = new();
 	private readonly Dictionary<string, Dictionary<Vector2I, int>> _permanentByMap = new(); // kept per map
-	private readonly int[] _noCollision = [4, 50, 259];
 	private readonly HashSet<Vector2I> _shutterCells = new();
 
 	// From the current map's MapInfo. Null when the map has no image-based interactive tiles.
@@ -146,7 +146,7 @@ public partial class InteractiveTiles : Node
 		_behaviors.Clear();
 		_ids = null;
 		Objects = null;
-		_liftArt.Clear();     // fallback art depends on the map's atlas
+		_liftArt.Clear();
 
 		if (!_permanentByMap.TryGetValue(map.MapId, out Dictionary<Vector2I, int> remembered))
 		{
@@ -172,8 +172,7 @@ public partial class InteractiveTiles : Node
 		Scroller.ScrollStarted += PreviewRoom;
 	}
 
-	// The one entry point. Returns true if the point hit a tile that reacted.
-	// 'power' is the caller's strength (e.g. power bracelet level); reactions can demand more.
+	// Returns true if the point hit a tile that reacted. Power = item level (bracelet/sword)
 	public bool TryInteract(Vector2 worldPoint, Interaction kind, int power = 0, bool allowSpawns = true)
 	{
 		Vector2I cell = new Vector2I(
@@ -509,13 +508,12 @@ public partial class InteractiveTiles : Node
 	
 	// solid if it reacts to something that needs it in the way
 	private bool BlocksMovement(int id) {
-		if (_noCollision.Contains(id))
-			return false;
 		if (!_behaviors.TryGetValue(id, out TileBehavior b))
 			return false;
+		if (b.Walkable) return false;
 		foreach (Interaction kind in b.Reactions.Keys)
 			if (kind is not (Interaction.Shovel or Interaction.Close))
-				return true;   // something that can be cut, lifted, bombed...
+				return true;
 		return false;
 	}
 
@@ -702,6 +700,10 @@ public partial class InteractiveTiles : Node
 				{
 					behavior.Grouped = entry.Value.GetBoolean();
 					continue;
+				}
+				if (entry.Name == "walk")
+				{
+					behavior.Walkable = entry.Value.GetBoolean();
 				}
 
 				if (!Enum.TryParse(entry.Name, true, out Interaction kind))

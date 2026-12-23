@@ -15,6 +15,6 @@ public static class FlagKeys
 	public static string Seashell(int number) => $"seashell:{number:D2}";
 	public static string Photo(int number) => $"photo:{number:D2}";
 
-	public static string NpcStage(string npc) => $"npc:{npc}:stage";
+	public static string NpcStage(string npc, int index) => $"npc:{npc}:stage:{index}";
 	
 }
