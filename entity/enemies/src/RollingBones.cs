@@ -3,6 +3,7 @@ using Godot;
 public partial class RollingBones : Enemy
 {
 	[Export] public AudioStream BounceSound { get; set; }
+	public override MusicTrack BossMusic => MusicTrack.MiniBossBattle;
 
 	private enum BonesState { Approach, WindUp, Kicked, Hop }
 
@@ -30,6 +31,7 @@ public partial class RollingBones : Enemy
 	private int _deathTicks;
 	private RollingBonesBar _bar;
 
+	protected override float FootY => 12;
 	public bool IsDefeated => _deathTicks > 0;
 
 	public RollingBones()

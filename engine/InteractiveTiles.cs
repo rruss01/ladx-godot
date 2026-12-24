@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Text.Json;
 using Godot;
 
-public enum Interaction { Slash, Lift, Push, Bomb, Powder, Fire, Shovel, Open, Unlock, Close, Clear, After }
+public enum Interaction { Slash, Lift, Push, Bomb, Powder, Fire, Shovel, Open, Unlock, Close, Clear, After, BossUnlock }
 
 // What the player is now holding after lifting a tile: enough to draw it and to break it later.
 public readonly record struct LiftedTile(int TileId, Vector2I Cell, Texture2D Art, string BreakEffect, string Spawns);
@@ -28,6 +28,7 @@ public sealed class TileBehavior
 	public bool Hookable; // hookshot can attach
 	public bool Grouped;
 	public bool Walkable;
+	public Vector2I Link;
 }
 
 public sealed class TileIdGrid
@@ -111,6 +112,7 @@ public partial class InteractiveTiles : Node
 	private readonly Dictionary<Vector2I, int> _shown = new();
 	private Dictionary<Vector2I, int> _permanent = new(); // this map: cell -> result tile id
 	private readonly Dictionary<Vector2I, int> _timers = new();
+	private readonly Dictionary<Vector2I, int> _covers = new();
 	private readonly Dictionary<string, Dictionary<Vector2I, int>> _permanentByMap = new(); // kept per map
 	private readonly HashSet<Vector2I> _shutterCells = new();
 
@@ -209,7 +211,10 @@ public partial class InteractiveTiles : Node
 		ApplyResult(cell, reaction.Result);
 
 		if (behavior.Permanent)
+		{
 			_permanent[cell] = FinalResult(reaction.Result);
+			SaveLinkedSide(cell, behavior, kind);
+		}
 
 		if (allowSpawns && reaction.Spawns != "")
 			EmitSignal(SignalName.EntitySpawnRequested, reaction.Spawns, CellCenter(cell));
@@ -224,6 +229,17 @@ public partial class InteractiveTiles : Node
 					ReactAt(cell + step, kind, power, allowSpawns);
 		}
 		return true;
+	}
+
+	private void SaveLinkedSide(Vector2I cell, TileBehavior behavior, Interaction kind)
+	{
+		if (behavior.Link == Vector2I.Zero)
+			return;
+
+		Vector2I linkedCell = cell + behavior.Link;
+		if (_behaviors.TryGetValue(TileIdAt(linkedCell), out TileBehavior partner)
+			&& partner.Reactions.TryGetValue(kind, out TileReaction reaction))
+				_permanent[linkedCell] = FinalResult(reaction.Result); 
 	}
 
 	private bool TryGetShutterOpen(int id, out int open )
@@ -331,11 +347,71 @@ public partial class InteractiveTiles : Node
 			for (int tx = 0; tx < perRoom.X; tx++)
 			{
 				Vector2I cell = origin + new Vector2I(tx, ty);
-				if (_permanent.TryGetValue(cell, out int shown) || TryGetShutterOpen(TileIdAt(cell), out shown))
+				if (_covers.TryGetValue(cell, out int shown) ||
+					_permanent.TryGetValue(cell, out shown) || 
+					TryGetShutterOpen(TileIdAt(cell), out shown))
 					if (shown >= 0)
 						Objects.SetCell(cell, AtlasSourceId, AtlasCoords(shown));
 			}
 		}
+	}
+
+	private Vector2I RoomOfCell(Vector2I cell)
+	{
+		Vector2I perRoom = CellsPerRoom;
+		return new Vector2I(Mathf.FloorToInt(cell.X / (float)perRoom.X),
+			Mathf.FloorToInt(cell.Y / (float)perRoom.Y));
+	}
+
+	public void Cover(Vector2I cell, int coverId) => _covers[cell] = coverId;
+
+	public void Uncover(Vector2I cell)
+	{
+		if (!_covers.Remove(cell))
+			return;
+
+		if (Scroller != null && Objects != null && RoomOfCell(cell) == Scroller.CurrentRoom)
+		{
+			ApplyResult(cell, TileIdAt(cell));
+			SpawnEffect("poof", new Vector2(cell.X * CellSize, cell.Y * CellSize));
+		}
+	}
+
+	public int ShownIdAt(Vector2I cell) => _shown.TryGetValue(cell, out int id) ? id : TileIdAt(cell);
+
+	public bool TrySlideTile(Vector2I from, Vector2I dir, int floorId, System.Action done = null)
+	{
+		Vector2I to = from + dir;
+		Vector2 toCenter = new(to.X * CellSize + CellSize / 2, to.Y * CellSize + CellSize / 2);
+		if (Objects == null || Loader.IsSolidAtWorld(toCenter))
+			return false;
+		if (Objects.TileSet?.GetSource(AtlasSourceId) is not TileSetAtlasSource atlas)
+			return false;
+
+		int id = ShownIdAt(from);
+		Objects.SetCell(from, AtlasSourceId, AtlasCoords(floorId));
+		SetCollision(from, false);
+
+		Sprite2D moving = new()
+		{
+			Texture = atlas.Texture,
+			RegionEnabled = true,
+			RegionRect = new Rect2(AtlasCoords(id) * CellSize, new Vector2(CellSize, CellSize)),
+			Centered = false,
+			Position = from * CellSize
+		};
+		Objects.AddChild(moving);
+
+		Tween tween = moving.CreateTween();
+		tween.TweenProperty(moving, "position", (Vector2)(to * CellSize), 16 / 60.0);
+		tween.TweenCallback(Callable.From(() =>
+		{
+			moving.QueueFree();
+			Objects.SetCell(to, AtlasSourceId, AtlasCoords(id));
+			SetCollision(to, true);
+			done?.Invoke();
+		}));
+		return true;
 	}
 
 	// TryInteract but only ASKS
@@ -496,6 +572,10 @@ public partial class InteractiveTiles : Node
 		foreach (KeyValuePair<Vector2I, int> change in _permanent)
 			if (_current.ContainsKey(change.Key))
 				ApplyResult(change.Key, change.Value);
+
+		foreach (KeyValuePair<Vector2I, int> cover in _covers)
+			if (RoomOfCell(cover.Key) == room)
+				ApplyResult(cover.Key, cover.Value);
 
 		foreach (Vector2I cell in new List<Vector2I>(_current.Keys))
 		{
@@ -704,6 +784,12 @@ public partial class InteractiveTiles : Node
 				if (entry.Name == "walk")
 				{
 					behavior.Walkable = entry.Value.GetBoolean();
+					continue;
+				}
+				if (entry.Name == "link")
+				{
+					behavior.Link = new Vector2I(entry.Value[0].GetInt32(), entry.Value[1].GetInt32());
+					continue;
 				}
 
 				if (!Enum.TryParse(entry.Name, true, out Interaction kind))

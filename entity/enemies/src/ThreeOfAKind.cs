@@ -39,6 +39,7 @@ public partial class ThreeOfAKind : Enemy
 		_timer = FrozenTicks;
 		Speed = Vector2I.Zero;
 		Intangible = true;
+		Sfx.Play(HitSound);
 	}
 
 	protected override void Think()

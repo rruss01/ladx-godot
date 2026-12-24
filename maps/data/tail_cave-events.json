@@ -1,0 +1,14 @@
+{
+ "11": { "trigger": "KillAll",   "effect": "RevealStairs", "cells": [[8, 1]], "cover": 20, "hint": "DLG_280" },
+ "21": { "trigger": "PushBlock", "effect": "OpenShutters", "block": [2, 3], "floor": 17, "hint": "DLG_288" },
+ "52": { "trigger": "KillAll",   "effect": "RevealChest",  "cells": [[8, 2]], "cover": 63, "hint": "DLG_280" },
+ "23": { "trigger": "KillAll",   "effect": "RevealChest",  "cells": [[8, 2]], "cover": 20 },
+ "34": { "trigger": "Button",    "effect": "RevealChest",  "button": [5, 3], "cells": [[8, 2]], "cover": 20 },
+ "44": { "trigger": "KillAll",   "effect": "RevealChest",  "cells": [[8, 2]], "cover": 20 },
+ "25": { "trigger": "KillAll",   "effect": "DropKey",      "cells": [[4, 4]] },
+ "63": { "trigger": "KillAll",   "effect": "ClearMidboss" },
+ "60": { "trigger": "KillAll",   "effect": "OpenShutters" },
+ "61": { "trigger": "KillAll",   "effect": "OpenShutters" },
+ "24": { "trigger": "KillAll",   "effect": "OpenShutters" },
+ "15": { "trigger": "KillAll",   "effect": "OpenShutters" }
+}

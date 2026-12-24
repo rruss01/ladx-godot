@@ -42,6 +42,7 @@ size = Vector2(10, 10)
 motion_mode = 1
 script = ExtResource("1_pll6u")
 BounceSound = ExtResource("2_all6h")
+DefeatedFlag = "tail_cave-miniboss"
 MaxHealth = 8
 ContactDamage = 2
 HitSound = ExtResource("3_5n4r6")

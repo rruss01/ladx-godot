@@ -4177,13 +4177,6 @@
  ],
  "tail_cave:63": [
   {
-   "type": "Warp",
-   "tile": [
-	4,
-	3
-   ]
-  },
-  {
    "type": "RollingBones",
    "tile": [
 	8,
@@ -4338,15 +4331,6 @@
    "tile": [
 	6,
 	2
-   ]
-  }
- ],
- "tail_cave:35": [
-  {
-   "type": "Warp",
-   "tile": [
-	4,
-	3
    ]
   }
  ],

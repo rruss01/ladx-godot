@@ -33,6 +33,4 @@ public static class PlayerTables
 	public const int SwordSwingFrames = 14; // sum of SwordSwingSteps
 	public static readonly Vector2[] ClinkOffsets = [new(10, -4), new(-26, -4), new(-12, -26), new(-4, 10)];
 
-	// --- Shadow ---
-	public static readonly string[] ShadowRows = [".######.", "########", ".######."];
 }

@@ -41,6 +41,7 @@ public partial class CarriedObject : CharacterBody2D
 	private ScreenScroller _scroller;
 	
 	private Bomb _bomb;
+	private GroundShadow _shadow;
 
 	// True once the object is over Link's head and he may walk and throw.
 	public bool IsLifted => _phase != Phase.Lifting;
@@ -76,6 +77,8 @@ public partial class CarriedObject : CharacterBody2D
 
 		_sprite = new Sprite2D { Texture = _tile.Art, TextureFilter = TextureFilterEnum.Nearest };
 		AddChild(_sprite);
+		_shadow = GroundShadow.AttachTo(this);
+		_shadow.ZIndex = -ZIndex;
 
 		// only collides once thrown
 		AddChild(new CollisionShape2D
@@ -163,6 +166,7 @@ public partial class CarriedObject : CharacterBody2D
 		_sub16 = Vector2I.Zero;
 		_z16 = Mathf.RoundToInt(-_sprite.Position.Y * 16f);
 		_vz = ThrowSpeedZ;
+		_shadow.Visible = !_player.IsSideView;
 
 		CollisionMask = _player.CollisionMask;
 		AddCollisionExceptionWith(_player);

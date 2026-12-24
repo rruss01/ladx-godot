@@ -12,13 +12,13 @@ public abstract partial class Enemy : CharacterBody2D
 
 	[ExportGroup("Stats")]
 	[Export] public int MaxHealth { get; set; } = 1;
-	[Export] public int ContactDamage { get; set; } = 1;            // half hearts
-	[Export] public Vector2I HitboxHalf { get; set; } = new(5, 5);  // HitboxPositions._00: 10x10
+	[Export] public int ContactDamage { get; set; } = 1;
+	[Export] public Vector2I HitboxHalf { get; set; } = new(5, 5);
 
 	[ExportGroup("Sounds")]
-	[Export] public AudioStream HitSound { get; set; }    // JINGLE_ENEMY_HIT
+	[Export] public AudioStream HitSound { get; set; }
 	[Export] public AudioStream DeathSound { get; set; }
-	[Export] public AudioStream FallSound { get; set; }   // JINGLE_ITEM_FALLING
+	[Export] public AudioStream FallSound { get; set; }
 
 	[ExportGroup("Death")]
 	// The original's death cloud: 4 poses, 8 ticks each. Until you've made that scene,
@@ -26,12 +26,12 @@ public abstract partial class Enemy : CharacterBody2D
 	[Export] public PackedScene DeathCloud { get; set; }
 
 	// ---- The original's shared timings (bank3.asm) ----
-	private const int HitFlashTicks = 24;    // $18: wEntitiesFlashCountdownTable after a hit
-	private const int RecoilTicks = 10;      // $0A: StartIgnoringHitsForEntity
-	private const int RecoilSpeed = 48;      // $30: SWORD_RECOIL_DEFAULT, 3 px per tick
-	private const int DeathCloudTicks = 32;  // the last $20 ticks of the $2F death countdown
+	private const int HitFlashTicks = 24;
+	private const int RecoilTicks = 10;      	
+	private const int RecoilSpeed = 48;      
+	private const int DeathCloudTicks = 32;  
 	private const int RoomEdgeMargin = 6;
-	private const int FallTicks = 111;                 // $6F
+	private const int FallTicks = 111;
 	private static readonly int[] FallSpeeds = { 0, 1, 3, 6 };
 	private static readonly float[] FallScales = { 0.5f, 0.5f, 0.75f, 1f };
 
@@ -59,6 +59,8 @@ public abstract partial class Enemy : CharacterBody2D
 	public Vector2I HomeRoom { get; private set; }
 	private Rect2 _roomRect;
 	private bool _hasRoom;
+	private GroundShadow _shadow;
+	protected virtual float FootY => 8;
 	private readonly List<CanvasItem> _sprites = new();
 
 	protected abstract void Think();
@@ -112,6 +114,7 @@ public abstract partial class Enemy : CharacterBody2D
 		foreach (Node child in GetChildren())
 			if (child is Sprite2D or AnimatedSprite2D)
 				_sprites.Add((CanvasItem)child);
+		_shadow = GroundShadow.AttachTo(this, FootY);
 		ShowHurtPalette(false);
 		Player = GetTree().GetFirstNodeInGroup("player") as Player;
 		GlobalPosition = GlobalPosition.Round();
@@ -179,6 +182,15 @@ public abstract partial class Enemy : CharacterBody2D
 		}
 
 		UpdateFlash();
+		UpdateSpriteHeight();
+	}
+
+	private void UpdateSpriteHeight()
+	{
+		if (Sprite != null)
+			Sprite.Position = new Vector2(0, -Mathf.Round(Height));
+
+		_shadow.Visible = Z > 0 && _cloudTicks < 0 && !Player.IsSideView;
 	}
 
 	// Called by the sword check now, and later by arrows, bombs, the boomerang...

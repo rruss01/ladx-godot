@@ -73,10 +73,7 @@ public partial class Player : CharacterBody2D
 		_wandBase = _wand.Offset;
 		_grassFx = MakeOverlay(GrassOverlayPos);
 		_rippleFx = MakeOverlay(RippleOverlayPos);
-		_shadow = new Node2D { Position = ShadowCenter, Visible = false };
-		AddChild(_shadow);
-		MoveChild(_shadow, 0);
-		_shadow.Draw += DrawShadow;
+		_shadow = GroundShadow.AttachTo(this);
 		_swordDebug = new Node2D { TopLevel = true, ZIndex = 100 };
 		AddChild(_swordDebug);
 		_swordDebug.Draw += DrawSwordDebug;

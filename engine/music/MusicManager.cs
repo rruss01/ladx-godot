@@ -34,7 +34,8 @@ public partial class MusicManager : Node
 	private bool _hasQueued;
 	private AudioStream _fadingTo;
 	private MusicTrack _baseTrack;
-	private bool _bossActive, _afterBoss;
+	private MusicTrack _bossTrack;
+	private bool _afterBoss;
 
 	private const string Sword1Path = "res://items/data/sword1.tres";
 	private const string Sword2Path = "res://items/data/sword2.tres";
@@ -72,11 +73,11 @@ public partial class MusicManager : Node
 		Resolve();
 	}
 
-	public void SetBossActive(bool active)
+	public void SetBossMusic(MusicTrack track)
 	{
-		if (_bossActive == active)
+		if (_bossTrack == track)
 			return;
-		_bossActive = active;
+		_bossTrack = track;
 		Resolve();
 	}
 
@@ -94,8 +95,8 @@ public partial class MusicManager : Node
 
 	private void Resolve()
 	{
-		if (_bossActive)
-			Play(MusicTrack.BossBattle);
+		if (_bossTrack != MusicTrack.None)
+			Play(_bossTrack);
 		else if (_afterBoss)
 			Play(MusicTrack.AfterBoss);
 		else
@@ -156,7 +157,7 @@ public partial class MusicManager : Node
 	{
 		_regions = map.MusicRegions;
 		_origin = map.MinRoom;
-		_bossActive = false;
+		_bossTrack = MusicTrack.None;
 		if (map.DungeonId < 0)
 			_afterBoss = false;
 		SetBase(_regions != null ? TrackFor(room) : map.Music);
@@ -165,7 +166,7 @@ public partial class MusicManager : Node
 	public void EnterMap(MusicTrack track)
 	{
 		_regions = null;
-		_bossActive = false;
+		_bossTrack = MusicTrack.None;
 		SetBase(track);
 	}
 	

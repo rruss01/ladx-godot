@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://f3rxm3mm1sx1"]
+
+[ext_resource type="Script" uid="uid://cw4kh8yccc04c" path="res://entity/enemies/src/HidingZol.cs" id="1_wf2l0"]
+[ext_resource type="AudioStream" uid="uid://b27x65dc5f57v" path="res://audio/sfx/enemies/general/enemy_jump.wav" id="2_t8sgq"]
+[ext_resource type="AudioStream" uid="uid://bjmkmjthp5j80" path="res://audio/sfx/enemies/general/enemy_hit.wav" id="3_mtk8f"]
+[ext_resource type="AudioStream" uid="uid://cti8qn4v0wpmb" path="res://audio/sfx/enemies/general/enemy_die.wav" id="4_0p7j2"]
+[ext_resource type="AudioStream" uid="uid://cpygavm6a7paq" path="res://audio/sfx/enemies/general/enemy_fall.wav" id="5_uxqjt"]
+[ext_resource type="PackedScene" path="res://engine/fx/death_cloud.tscn" id="6_i7jno"]
+[ext_resource type="Texture2D" uid="uid://c86m06md5wpjo" path="res://assets/entity/enemies.png" id="7_vlc6e"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mtk8f"]
+atlas = ExtResource("7_vlc6e")
+region = Rect2(32, 416, 8, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0p7j2"]
+atlas = ExtResource("7_vlc6e")
+region = Rect2(64, 400, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uxqjt"]
+atlas = ExtResource("7_vlc6e")
+region = Rect2(80, 400, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_d6d7a"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mtk8f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0p7j2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uxqjt")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 7.5
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vgjww"]
+size = Vector2(10, 10)
+
+[node name="Hiding Zol" type="CharacterBody2D" unique_id=1546655112]
+motion_mode = 1
+script = ExtResource("1_wf2l0")
+JumpSound = ExtResource("2_t8sgq")
+HitSound = ExtResource("3_mtk8f")
+DeathSound = ExtResource("4_0p7j2")
+FallSound = ExtResource("5_uxqjt")
+DeathCloud = ExtResource("6_i7jno")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1913151775]
+sprite_frames = SubResource("SpriteFrames_d6d7a")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=516314236]
+visible = false
+shape = SubResource("RectangleShape2D_vgjww")

@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://c1r8khlks5osy"]
+
+[ext_resource type="Script" uid="uid://bh8xbm7w47nkg" path="res://entity/enemies/src/FireballShooter.cs" id="1_3syte"]
+[ext_resource type="PackedScene" uid="uid://b3pbq6pxmvf3n" path="res://entity/enemies/fireball.tscn" id="2_vooqx"]
+
+[node name="FireballShooter" type="CharacterBody2D" unique_id=851815323]
+script = ExtResource("1_3syte")
+FireballScene = ExtResource("2_vooqx")

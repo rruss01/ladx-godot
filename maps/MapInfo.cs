@@ -21,6 +21,7 @@ public partial class MapInfo : Node2D
 	[Export(PropertyHint.File, "*.json")] public string TileLabels { get; set; } = "";
 	[Export(PropertyHint.File, "*.json")] public string AnimatedTilesTable { get; set; } = "";
 	[Export(PropertyHint.File, "*.json")] public string TerrainTable { get; set; } = "";
+	[Export(PropertyHint.File, "*.json")] public string EventTable { get; set; } = "";
 	[Export] public TileMapLayer Animated { get; set; }
 	[Export] public TileMapLayer Objects { get; set; } 
 
@@ -35,6 +36,11 @@ public partial class MapInfo : Node2D
 	[ExportGroup("Warps")]
 	[Export(PropertyHint.File, "*.json")] public string WarpTable { get; set; } = "";
 	[Export] public Godot.Collections.Array<WarpData> Warps { get; set; } = new();
+
+	[ExportGroup("Dungeon exit")]
+	[Export(PropertyHint.File, "*.tscn")] public string ExitMap { get; set; } = "";
+	[Export] public Vector2I ExitRoom { get; set; }
+	[Export] public Vector2I ExitPosition { get; set; }
 
 	public override void _Ready()
 	{
@@ -61,6 +67,8 @@ public partial class MapInfo : Node2D
 		{
 			Warps.Add(new WarpData
 			{
+				Teleport = w.TryGetProperty("teleport", out JsonElement teleport) && teleport.GetBoolean(),
+				RequiredFlag = w.TryGetProperty("flag", out JsonElement flag) ? flag.GetString() : "",
 				Room = Vec(w, "room"),
 				Area = w.TryGetProperty("area", out JsonElement a)
 					? new Rect2I(a[0].GetInt32(), a[1].GetInt32(), a[2].GetInt32(), a[3].GetInt32())

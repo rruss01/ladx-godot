@@ -8,6 +8,8 @@ public partial class Player
 
 	private bool _canMove = true;
 	private int _pushTicks;
+	public bool IsPushing => _pushTicks > 0 && State == PlayerState.Normal && !InAir;
+	public Vector2 FrontProbe => SwordHitbox.TileProbePoint(_facing, GlobalPosition + SpriteTopLeftOffset);
 
 	public void LockMovement() => _canMove = false;
 

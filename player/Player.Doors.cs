@@ -10,8 +10,17 @@ public partial class Player
 		if (iTiles == null || inventory == null || inventory.CurrentDungeon < 0) return;
 
 		Vector2 probe = SwordHitbox.TileProbePoint(_facing, GlobalPosition + SpriteTopLeftOffset);
+
 		if (!iTiles.CanInteract(probe, Interaction.Unlock))
 			return;
+		if (iTiles.CanInteract(probe, Interaction.BossUnlock))
+		{
+			if (!inventory.HasDungeonItem(inventory.CurrentDungeon, DungeonItem.BossKey))
+				return;
+			iTiles.TryInteract(probe, Interaction.BossUnlock);
+			PlayOneShot(iTiles.UnlockSound);
+			return;
+		}
 		if (!inventory.TrySpendSmallKey(inventory.CurrentDungeon))
 			return;
 			

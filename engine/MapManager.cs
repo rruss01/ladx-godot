@@ -23,6 +23,7 @@ public partial class MapManager : Node
 	[Export] public TerrainMap Terrain { get; set; }
 	[Export] public PickupSpawner Pickups { get; set; }
 	[Export] public EntitySpawner Entities { get; set; }
+	[Export] public RoomEvents Events { get; set; }
 
 	[ExportGroup("Starting point")]
 	[Export(PropertyHint.File, "*.tscn")] public string StartMap { get; set; } = "";
@@ -88,6 +89,12 @@ public partial class MapManager : Node
 
 		// Wait until every node's _Ready has run (the loader must be listening first).
 		CallDeferred(MethodName.LoadStart);
+	}
+	
+	public void LeaveDungeon()
+	{
+		if (_current != null && _current.ExitMap != "")
+			GoTo(_current.ExitMap, _current.ExitRoom, _current.ExitPosition);
 	}
 
 	private void LoadStart()
@@ -197,6 +204,7 @@ public partial class MapManager : Node
 			Warps?.SetMap(_current);
 			Pickups?.SetMap(_current);
 			Entities?.SetMap(_current);
+			Events?.SetMap(_current);
 
 			// Music: the map decides. A map with a MusicRegions table picks by room, any other map
 			// has one song. Play() ignores a song that is already playing, so e.g. two caves in a

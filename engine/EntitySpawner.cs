@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Text.Json;
 using Godot;
+using Microsoft.VisualBasic;
 
 public partial class EntitySpawner : Node2D
 {
@@ -72,7 +73,12 @@ public partial class EntitySpawner : Node2D
 	private void OnEnteredRoom(Vector2I room)
 	{
 		_announceCleared = null;
-		MusicManager.Instance?.SetBossActive(HasBoss(room));
+		MusicManager.Instance?.SetBossMusic(BossMusicIn(room));
+		bool close = RoomEvents.Instance?.ShouldCloseShutters(room) ?? HasEnemiesLeft(room, null);
+		if (close)
+			InteractiveTiles.Instance?.CloseShuttersWhenClear();
+		if (!HasEnemiesLeft(room, null))
+			AnnounceCleared(room);
 		if (HasEnemiesLeft(room, null))
 			InteractiveTiles.Instance?.CloseShuttersWhenClear();
 		else
@@ -127,10 +133,14 @@ public partial class EntitySpawner : Node2D
 		}
 	}
 
-	private bool HasBoss(Vector2I room) =>
-		_live.Exists(l => l.Room == room && l.Node is Enemy e
-			&& IsInstanceValid(e) && !e.IsQueuedForDeletion() && !e.IsDying && e.IsBoss);
-	
+	private MusicTrack BossMusicIn(Vector2I room)
+	{
+		foreach (Live l in _live)
+			if (l.Room == room && l.Node is Enemy e && IsInstanceValid(e) && !e.IsQueuedForDeletion()
+				&& !e.IsDying && e.BossMusic != MusicTrack.None)
+				return e.BossMusic;
+		return MusicTrack.None;
+	}	
 	private void CheckRoomCleared(Vector2I room, Enemy justDied)
 	{
 		if (Scroller == null || Scroller.CurrentRoom != room)
@@ -162,8 +172,11 @@ public partial class EntitySpawner : Node2D
 		if (_announceCleared == room) return;
 
 		_announceCleared = room;
-		InteractiveTiles iTiles = InteractiveTiles.Instance;
-		iTiles?.InteractAll(Interaction.Clear, iTiles.DoorSound);
+		if (RoomEvents.Instance == null)
+		{
+			InteractiveTiles iTiles = InteractiveTiles.Instance;
+			iTiles?.InteractAll(Interaction.Clear, iTiles.DoorSound);
+		}
 		EmitSignal(SignalName.RoomCleared, room);
 	}
 

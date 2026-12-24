@@ -6,6 +6,9 @@ using Godot;
 [GlobalClass]
 public partial class WarpData : Resource
 {
+	[Export] public string RequiredFlag { get; set; } = "";
+	[Export] public bool Teleport { get; set; } = false;
+
 	[ExportGroup("Source")]
 	[Export] public Vector2I Room { get; set; } = Vector2I.Zero;
 

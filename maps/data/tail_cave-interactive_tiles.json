@@ -31,7 +31,10 @@
  "114": { "after":  { "r": 98, "t": 8 } },
  "115": { "after":  { "r": 99, "t": 8 } },
 
- "72": { "bomb": { "r": 20, "e": "", "p": 0 }, "perm": true },
- "73": { "bomb": { "r": 20, "e": "", "p": 0 }, "perm": true },
- "78": { "slash": { "r": 20, "e": "", "p": 0, "fx": "rocks"	} }
+ "72": { "bomb": { "r": 20, "e": "", "p": 0 }, "perm": true, "link": [1, 0] },
+ "73": { "bomb": { "r": 20, "e": "", "p": 0 }, "perm": true, "link": [-1, 0] },
+ "78": { "slash": { "r": 20, "e": "", "p": 0, "fx": "rocks" } },
+
+ "57": { "bossunlock": { "r": 98 }, "grouped": true, "perm": true },
+ "58": { "bossunlock": { "r": 99 }, "grouped": true, "perm": true }
 }

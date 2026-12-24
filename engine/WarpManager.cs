@@ -15,7 +15,7 @@ public partial class WarpManager : Node
 
 	// Layers the triggers listen on. 0 = copy the player's own collision layer (recommended).
 	[Export(PropertyHint.Layers2DPhysics)] public uint TriggerMask { get; set; } = 0;
-
+	[Export] public Texture2D TeleportTexture { get; set; }
 	// Print what spawns on every room change.
 	[Export] public bool DebugLog { get; set; }
 
@@ -23,6 +23,7 @@ public partial class WarpManager : Node
 
 	private readonly Dictionary<Vector2I, List<WarpData>> _byRoom = new();
 	private readonly List<WarpTrigger> _live = new();
+	private readonly List<Sprite2D> _art = new();
 	private Vector2I _roomSize = new Vector2I(160, 128);
 
 	public override void _Ready()
@@ -40,6 +41,12 @@ public partial class WarpManager : Node
 	{
 		if (IsInstanceValid(Scroller))
 			Scroller.RoomChanged -= OnRoomChanged;
+	}
+
+	public void Refresh()
+	{
+		if (Scroller != null)
+			Rebuild(Scroller.CurrentRoom);
 	}
 
 	public WarpData FallWarpFor(Vector2I room)
@@ -61,6 +68,9 @@ public partial class WarpManager : Node
 		foreach (WarpData warp in map.Warps)
 		{
 			if (warp == null)
+				continue;
+
+			if (warp.RequiredFlag != "" && (GameState.Instance?.Has(warp.RequiredFlag) ?? false))
 				continue;
 
 			if (!_byRoom.TryGetValue(warp.Room, out List<WarpData> list))
@@ -108,7 +118,7 @@ public partial class WarpManager : Node
 				DestinationScreenPosition = warp.DestinationScreenPosition,
 				Sound = warp.Sound,
 				Silent = warp.Silent,
-				CollisionLayer = 0,        // nothing needs to collide WITH a trigger
+				CollisionLayer = 0,
 				CollisionMask = mask,
 				Monitorable = false,
 			};
@@ -120,6 +130,12 @@ public partial class WarpManager : Node
 
 			AddChild(trigger);
 			_live.Add(trigger);
+			if (warp.Teleport && TeleportTexture != null)
+			{
+				Sprite2D art = new() { Texture = TeleportTexture, Position = trigger.Position, ZIndex = -1 };
+				AddChild(art);
+				_art.Add(art);
+			}
 		}
 
 		Log($"room {room}: spawned {_live.Count} warps");
@@ -132,6 +148,10 @@ public partial class WarpManager : Node
 				trigger.QueueFree();
 
 		_live.Clear();
+		foreach (Sprite2D art in _art)
+			if (IsInstanceValid(art))
+				art.QueueFree();
+		_art.Clear();
 	}
 
 	private void Log(string message)

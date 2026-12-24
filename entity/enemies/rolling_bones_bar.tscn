@@ -36,6 +36,7 @@ safe_margin = 0.001
 script = ExtResource("1_gwfhd")
 RollSound = ExtResource("2_5srb0")
 BumpSound = ExtResource("3_5g1tw")
+DefeatedFlag = "tail_cave-miniboss"
 HitboxHalf = Vector2i(6, 48)
 
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1234856297]

@@ -33,6 +33,8 @@ public partial class Pickup : Area2D
 		
 		_collected = true;
 		GameState.Instance.Set(OnceFlag);
+		if (_item == ItemId.HeartContainer)
+			MusicManager.Instance?.BeginAfterBoss();
 		if (_item >= ItemId.Instrument1 && _item <= ItemId.Instrument8)
 			MusicManager.Instance?.EndAfterBoss();
 		

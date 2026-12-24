@@ -275,11 +275,15 @@ TileIds = ExtResource("3_tjsqr")
 TileLabels = "res://maps/data/tail_cave-interactive_tiles.json"
 AnimatedTilesTable = "res://maps/data/tail_cave-animated_tiles.json"
 TerrainTable = "res://maps/data/tail_cave-terrain.json"
+EventTable = "res://maps/data/tail_cave-events.json"
 Animated = NodePath("Animated")
 Objects = NodePath("Objects")
 MusicRegions = SubResource("Resource_7xa35")
 Music = 13
 WarpTable = "res://maps/data/tail_cave-warps.json"
+ExitMap = "uid://ffsh41po7lb3"
+ExitRoom = Vector2i(3, 13)
+ExitPosition = Vector2i(104, 34)
 
 [node name="Background" type="TileMapLayer" parent="." unique_id=1234633269]
 z_index = -4

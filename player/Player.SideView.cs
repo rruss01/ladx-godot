@@ -166,17 +166,16 @@ public partial class Player
 			UpdateClimbing(dpad);
 			return;
 		}
-
-		if (IsBouncing) {} // intentionally blank
-		else if (IsDashing)
-		{
-			if (!InAir)
-				_sideSpeed.X = _facing.X * DashSpeed;
-		}
 		if (_knockbackTicks > 0)
 		{
 			_knockbackTicks--;
 			_sideSpeed.X = _knockback.X;
+		}
+		else if (IsBouncing) {} // intentionally blank
+		else if (IsDashing)
+		{
+			if (!InAir)
+				_sideSpeed.X = _facing.X * DashSpeed;
 		}
 		else
 		{

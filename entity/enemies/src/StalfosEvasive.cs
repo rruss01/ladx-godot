@@ -16,6 +16,8 @@ public partial class StalfosEvasive : Enemy
 	private bool _inAir;
 	private bool _pickDirection = true;
 	private int _dodgeTicks;
+	
+	protected override float FootY => 6;
 
 	public StalfosEvasive()
 	{

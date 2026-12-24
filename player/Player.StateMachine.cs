@@ -141,6 +141,11 @@ public partial class Player
 		if (TryThrow())
 			return;
 
+		if (TryOpenChest())
+			return;
+		if (TryRead())
+			return;
+
 		if (_isClimbing)
 		{
 			UpdateMovement();

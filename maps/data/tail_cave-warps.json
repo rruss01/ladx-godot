@@ -7,5 +7,7 @@
 	{ "room": [6, 2], "area": [80, 48, 16, 16],  "to": "tail_cave", "toRoom": [3, 0],  "toPos": [120, 16] },
 	{ "room": [3, 0], "area": [112, 0, 16, 8],   "to": "tail_cave", "toRoom": [6, 2],  "toPos": [88, 40] },
 	
-	{ "room": [6, 1], "fall": true, "to": "tail_cave", "toRoom": [2, 0], "toPos": [40, 19] }
+	{ "room": [6, 1], "fall": true, "to": "tail_cave", "toRoom": [2, 0], "toPos": [40, 19] },
+	{ "room": [6, 3], "area": [64, 48, 16, 16], "flag": "tail_cave:event:63", "teleport": true, "to": "tail_cave", "toRoom": [3, 5], "toPos": [72, 56]},
+	{ "room": [3, 5], "area": [64, 48, 16, 16], "flag": "tail_cave:event:63", "teleport": true, "to": "tail_cave", "toRoom": [6, 3], "toPos": [72, 56]}
 ]

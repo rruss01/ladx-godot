@@ -44,7 +44,7 @@ HitSound = ExtResource("3_b3gy3")
 DeathSound = ExtResource("4_qb3do")
 DeathCloud = ExtResource("5_b84ay")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=339191022]
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=339191022]
 sprite_frames = SubResource("SpriteFrames_d6d7a")
 animation = &"squashed"
 

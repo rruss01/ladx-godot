@@ -5,7 +5,7 @@ public partial class Moldorm : MoldormBase
 	[Export] public AudioStream RoamSound { get; set; }
 	[Export] public PackedScene HeartContainerScene { get; set; }
 
-	public override bool IsBoss => true;
+	public override MusicTrack BossMusic => MusicTrack.BossBattle;
 
 	private static readonly int[] SegmentLags = { 12, 24, 36, 46 };
 	private static readonly Vector2[] ExplosionOffsets =

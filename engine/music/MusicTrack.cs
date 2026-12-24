@@ -31,5 +31,6 @@ public enum MusicTrack
 	FileSelect,
 	OverworldIntro,
 	BossBattle,
-	AfterBoss
+	AfterBoss,
+	MiniBossBattle
 }

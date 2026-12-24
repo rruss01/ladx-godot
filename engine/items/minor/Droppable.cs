@@ -23,15 +23,17 @@ public partial class Droppable : Area2D
 	private int _age, _z16;
 	private int _speedZ = HopSpeed;
 	private bool _resting;
+	private GroundShadow _shadow;
 
 	public override void _Ready()
 	{
-		AddToGroup("droppable"); // cleared by ItemDrops on screen scroll
+		AddToGroup("droppable"); // cleared by ItemDrops on scroll
 		CollisionLayer = 0;
 		CollisionMask = PhysicsLayers.Player;
 		_sprite = GetNodeOrNull<Node2D>("Sprite");
 		_shape = GetNodeOrNull<CollisionShape2D>("CollisionShape2D");
 		_player = GetTree().GetFirstNodeInGroup("player") as Player;
+		_shadow = GroundShadow.AttachTo(this, Kind == DropKind.Heart ? 4 : 8);
 	}
 
 	public override void _PhysicsProcess(double delta)
@@ -39,6 +41,9 @@ public partial class Droppable : Area2D
 		_age++;
 
 		if (_carrier == null) UpdateHop();
+
+		_shadow.Visible = _z16 > 0 && _carrier == null && _player?.IsSideView != true;
+
 		UpdateLifetime();
 		if (IsQueuedForDeletion()) return;
 
