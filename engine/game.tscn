@@ -48,6 +48,7 @@
 [ext_resource type="AudioStream" uid="uid://df6pletaft8mh" path="res://audio/sfx/player/events/get_rupee.wav" id="34_35au3"]
 [ext_resource type="AudioStream" uid="uid://kliu1pv5i6n2" path="res://audio/music/overworld/mabe_village.ogg" id="34_v2ahj"]
 [ext_resource type="AudioStream" uid="uid://d17gdjq5dhk41" path="res://audio/music/overworld/mysterious_woods.ogg" id="35_l5u62"]
+[ext_resource type="PackedScene" uid="uid://cboge07tyni1r" path="res://entity/objects/teleport_pad.tscn" id="35_sxhuy"]
 [ext_resource type="AudioStream" uid="uid://dhcko3ikm6h2o" path="res://audio/music/overworld/tal_tal_heights.ogg" id="36_vw3e5"]
 [ext_resource type="AudioStream" uid="uid://c4rm4hyet5ofl" path="res://audio/music/overworld/animal_kingdom.ogg" id="37_ouy2d"]
 [ext_resource type="PackedScene" uid="uid://jbban8q2ri8v" path="res://engine/text_box.tscn" id="37_wv0ax"]
@@ -344,6 +345,7 @@ Scroller = NodePath("../ScreenScroller")
 [node name="WarpManager" type="Node" parent="." unique_id=1702806432 node_paths=PackedStringArray("Scroller")]
 script = ExtResource("11_8s3fr")
 Scroller = NodePath("../ScreenScroller")
+TeleportScene = ExtResource("35_sxhuy")
 
 [node name="ItemDrops" type="Node" parent="." unique_id=455307854 node_paths=PackedStringArray("Tiles", "Scroller")]
 script = ExtResource("11_kefuq")
@@ -365,7 +367,7 @@ Pickups = NodePath("../PickupSpawner")
 Entities = NodePath("../EntitySpawner")
 Events = NodePath("../RoomEvents")
 StartMap = "uid://l283ft8lf15v"
-StartRoom = Vector2i(3, 5)
+StartRoom = Vector2i(6, 1)
 StartScreenPosition = Vector2i(88, 92)
 DefaultWarpSound = ExtResource("19_n780a")
 

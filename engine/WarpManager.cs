@@ -37,8 +37,7 @@ public partial class WarpManager : Node
 
 	public void Refresh()
 	{
-		if (Scroller != null)
-			Rebuild(Scroller.CurrentRoom);
+		Callable.From(() => Rebuild(Scroller.CurrentRoom)).CallDeferred();
 	}
 
 	public WarpData FallWarpFor(Vector2I room)
@@ -143,7 +142,7 @@ public partial class WarpManager : Node
 				trigger.QueueFree();
 
 		_live.Clear();
-		foreach (Sprite2D art in _art)
+		foreach (var art in _art)
 			if (IsInstanceValid(art))
 				art.QueueFree();
 		_art.Clear();
