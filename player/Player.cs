@@ -34,6 +34,7 @@ public partial class Player : CharacterBody2D
 	[Export] public AudioStream FallSound { get; set; }
 	[Export] public AudioStream DrownSound { get; set; }
 	[Export] public AudioStream LedgeHopSound { get; set; }
+	[Export] public AudioStream TeleportSound { get; set; }
 
 	[ExportGroup("Debug")]
 	[Export] public bool ShowSwordHitbox { get; set; } = false;

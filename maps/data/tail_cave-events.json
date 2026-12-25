@@ -5,7 +5,7 @@
  "23": { "trigger": "KillAll",   "effect": "RevealChest",  "cells": [[8, 2]], "cover": 20 },
  "34": { "trigger": "Button",    "effect": "RevealChest",  "button": [5, 3], "cells": [[8, 2]], "cover": 20 },
  "44": { "trigger": "KillAll",   "effect": "RevealChest",  "cells": [[8, 2]], "cover": 20 },
- "25": { "trigger": "KillAll",   "effect": "DropKey",      "cells": [[4, 4]] },
+ "25": { "trigger": "KillAll",   "effect": "DropKey",      "cells": [[2, 3]] },
  "63": { "trigger": "KillAll",   "effect": "ClearMidboss" },
  "60": { "trigger": "KillAll",   "effect": "OpenShutters" },
  "61": { "trigger": "KillAll",   "effect": "OpenShutters" },

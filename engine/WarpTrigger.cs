@@ -14,6 +14,7 @@ public partial class WarpTrigger : Area2D
 
 	[Export] public AudioStream Sound { get; set; }
 	[Export] public bool Silent { get; set; } = false;
+	[Export] public bool Teleport { get; set; } = false;
 
 	public bool PlayerInside { get; private set; }
 
@@ -61,6 +62,16 @@ public partial class WarpTrigger : Area2D
 	{
 		if (!PlayerInside || _fired || _player == null || _player.InAir)
 			return;
+
+		if (Teleport)
+		{
+		    Vector2 offset = _player.GlobalPosition - GlobalPosition;
+		    if (Mathf.Abs(offset.X) > 3 || Mathf.Abs(offset.Y) > 3)
+		        return;
+		    _fired = true;
+		    _player.StartTeleport(GlobalPosition, DestinationMap, DestinationRoom, DestinationScreenPosition);
+		    return;
+		}
 	
 		_fired = true;
 		MapManager.Instance.GoTo(DestinationMap, DestinationRoom, DestinationScreenPosition, Sound, Silent);

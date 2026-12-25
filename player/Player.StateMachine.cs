@@ -12,7 +12,8 @@ public enum PlayerState
 	SwordCeremony,
 	LedgeHopping,
 	Falling,
-	Drowning
+	Drowning,
+	Teleporting
 }
 
 public partial class Player
@@ -127,6 +128,7 @@ public partial class Player
 			case PlayerState.LedgeHopping:  UpdateLedgeHop(); break;
 			case PlayerState.Falling:       UpdateFalling(); break;
 			case PlayerState.Drowning:      UpdateDrowning(); break;
+			case PlayerState.Teleporting:   UpdateTeleporting(); break;
 		}
 	}
 

@@ -85,7 +85,10 @@ public partial class ThreeOfAKind : Enemy
 			Suit = (Suit + 1) & 3;
 
 		if (Sprite != null)
-			Sprite.Frame = Suit * 2 + ((_walkFrames >> 3) & 1);
+		{
+			Sprite.Frame = Suit;
+			Sprite.FlipH = ((_walkFrames >> 3) & 1) != 0;
+		}
 	}
 
 	private bool IsLeader() =>

@@ -1,21 +1,13 @@
 using Godot;
 using System.Collections.Generic;
 
-// Keeps one WarpTrigger alive per warp in the room the player is standing in.
-//
-//   MapInfo.Warps (all warps of the map, as data)
-//        |  SetMap(): sorted into a dictionary, room -> list
-//        v
-//   Scroller.RoomChanged  ->  delete the old triggers, spawn this room's
-//
-// Add as a child of Game and fill in Scroller. MapManager calls SetMap().
 public partial class WarpManager : Node
 {
 	[Export] public ScreenScroller Scroller { get; set; }
 
 	// Layers the triggers listen on. 0 = copy the player's own collision layer (recommended).
 	[Export(PropertyHint.Layers2DPhysics)] public uint TriggerMask { get; set; } = 0;
-	[Export] public Texture2D TeleportTexture { get; set; }
+	[Export] public PackedScene TeleportScene { get; set; }
 	// Print what spawns on every room change.
 	[Export] public bool DebugLog { get; set; }
 
@@ -23,7 +15,7 @@ public partial class WarpManager : Node
 
 	private readonly Dictionary<Vector2I, List<WarpData>> _byRoom = new();
 	private readonly List<WarpTrigger> _live = new();
-	private readonly List<Sprite2D> _art = new();
+	private readonly List<Node2D> _art = new();
 	private Vector2I _roomSize = new Vector2I(160, 128);
 
 	public override void _Ready()
@@ -70,9 +62,6 @@ public partial class WarpManager : Node
 			if (warp == null)
 				continue;
 
-			if (warp.RequiredFlag != "" && (GameState.Instance?.Has(warp.RequiredFlag) ?? false))
-				continue;
-
 			if (!_byRoom.TryGetValue(warp.Room, out List<WarpData> list))
 				_byRoom[warp.Room] = list = new List<WarpData>();
 
@@ -110,9 +99,13 @@ public partial class WarpManager : Node
 		{
 			if (warp.OnFall)
 				continue;
+
+			if (warp.RequiredFlag != "" && !(GameState.Instance?.Has(warp.RequiredFlag) ?? false))
+				continue;
 			
 			WarpTrigger trigger = new WarpTrigger
 			{
+				Teleport = warp.Teleport,
 				DestinationMap = warp.DestinationMap,
 				DestinationRoom = warp.DestinationRoom,
 				DestinationScreenPosition = warp.DestinationScreenPosition,
@@ -130,9 +123,11 @@ public partial class WarpManager : Node
 
 			AddChild(trigger);
 			_live.Add(trigger);
-			if (warp.Teleport && TeleportTexture != null)
+			if (warp.Teleport && TeleportScene != null)
 			{
-				Sprite2D art = new() { Texture = TeleportTexture, Position = trigger.Position, ZIndex = -1 };
+				Node2D art = TeleportScene.Instantiate<Node2D>();
+				art.Position = trigger.Position;
+				art.ZIndex = -1;
 				AddChild(art);
 				_art.Add(art);
 			}

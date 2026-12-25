@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://cboge07tyni1r"]
+
+[ext_resource type="Script" uid="uid://bqbeqjuwffgd2" path="res://engine/fx/src/TeleportPad.cs" id="1_mh420"]
+[ext_resource type="Texture2D" uid="uid://b28kbx8k1tfk5" path="res://assets/entity/teleport_pad.png" id="2_oae50"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rapgy"]
+atlas = ExtResource("2_oae50")
+region = Rect2(32, 0, 8, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oae50"]
+atlas = ExtResource("2_oae50")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b6baw"]
+atlas = ExtResource("2_oae50")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vgjww"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oae50")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b6baw")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="TeleportPad" type="Node2D" unique_id=399790277 node_paths=PackedStringArray("Pad")]
+script = ExtResource("1_mh420")
+Pad = NodePath("Sprite")
+SparkleTexture = SubResource("AtlasTexture_rapgy")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1627842812]
+sprite_frames = SubResource("SpriteFrames_vgjww")

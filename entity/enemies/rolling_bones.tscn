@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://uq5ygto835nt" path="res://entity/enemies/src/RollingBones.cs" id="1_pll6u"]
 [ext_resource type="AudioStream" uid="uid://b27x65dc5f57v" path="res://audio/sfx/enemies/general/enemy_jump.wav" id="2_all6h"]
 [ext_resource type="AudioStream" uid="uid://mlpmiiyjpdwi" path="res://audio/sfx/enemies/bosses/general/boss_hit.wav" id="3_5n4r6"]
+[ext_resource type="AudioStream" uid="uid://cti8qn4v0wpmb" path="res://audio/sfx/enemies/general/enemy_die.wav" id="3_iigho"]
 [ext_resource type="AudioStream" uid="uid://sitqniwe57hc" path="res://audio/sfx/enemies/bosses/general/boss_die.wav" id="4_w1r23"]
 [ext_resource type="Texture2D" uid="uid://dqp02ir4j8ijv" path="res://assets/entity/rolling_bones.png" id="5_srgyd"]
 
@@ -42,6 +43,7 @@ size = Vector2(10, 10)
 motion_mode = 1
 script = ExtResource("1_pll6u")
 BounceSound = ExtResource("2_all6h")
+PoofSound = ExtResource("3_iigho")
 DefeatedFlag = "tail_cave-miniboss"
 MaxHealth = 8
 ContactDamage = 2

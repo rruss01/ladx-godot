@@ -22,6 +22,8 @@ public partial class RollingBonesBar : Enemy
 	private int _crumbleTicks;
 	private RollingBones _boss;
 
+	protected override void UpdateSpriteHeight() { }
+
 	public RollingBonesBar()
 	{
 		ContactDamage = 1;

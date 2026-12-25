@@ -135,6 +135,7 @@ public partial class InteractiveTiles : Node
 	{
 		// Wait for the collision to be built first, so erasing cells actually sticks.
 		Loader.RoomLoaded += OnRoomLoaded;
+		Scroller.ScrollStarted += PreviewRoom;
 	}
 
 	private static readonly Vector2I[] Neighbours = { Vector2I.Right, Vector2I.Left, Vector2I.Up, Vector2I.Down };
@@ -145,6 +146,7 @@ public partial class InteractiveTiles : Node
 	{
 		_current.Clear();
 		_shown.Clear();
+		_covers.Clear();
 		_behaviors.Clear();
 		_ids = null;
 		Objects = null;
@@ -171,7 +173,8 @@ public partial class InteractiveTiles : Node
 		if (IsInstanceValid(Loader))
 			Loader.RoomLoaded -= OnRoomLoaded;
 
-		Scroller.ScrollStarted += PreviewRoom;
+		if (IsInstanceValid(Scroller))
+			Scroller.ScrollStarted -= PreviewRoom;
 	}
 
 	// Returns true if the point hit a tile that reacted. Power = item level (bracelet/sword)

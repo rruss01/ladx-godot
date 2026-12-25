@@ -9,13 +9,13 @@
 [ext_resource type="AudioStream" uid="uid://cpygavm6a7paq" path="res://audio/sfx/enemies/general/enemy_fall.wav" id="6_u8elw"]
 [ext_resource type="PackedScene" path="res://engine/fx/death_cloud.tscn" id="7_jgmy3"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_glpi8"]
-atlas = ExtResource("2_dyrsh")
-region = Rect2(224, 368, 16, 16)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_5x4ad"]
 atlas = ExtResource("2_dyrsh")
 region = Rect2(240, 368, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_glpi8"]
+atlas = ExtResource("2_dyrsh")
+region = Rect2(224, 368, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_w1nwh"]
 atlas = ExtResource("2_dyrsh")
@@ -29,10 +29,10 @@ region = Rect2(16, 384, 16, 16)
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_glpi8")
+"texture": SubResource("AtlasTexture_5x4ad")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_5x4ad")
+"texture": SubResource("AtlasTexture_glpi8")
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_w1nwh")

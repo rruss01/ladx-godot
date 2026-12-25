@@ -3,6 +3,7 @@ using Godot;
 public partial class RollingBones : Enemy
 {
 	[Export] public AudioStream BounceSound { get; set; }
+	[Export] public AudioStream PoofSound { get; set; }
 	public override MusicTrack BossMusic => MusicTrack.MiniBossBattle;
 
 	private enum BonesState { Approach, WindUp, Kicked, Hop }
@@ -45,6 +46,7 @@ public partial class RollingBones : Enemy
 		_deathTicks = DeathTicks;
 		Intangible = true;
 		Speed = Vector2I.Zero;
+		Sfx.Play(DeathSound);
 	}
 
 	protected override void Think()
@@ -164,8 +166,11 @@ public partial class RollingBones : Enemy
 		_deathTicks--;
 		ShowHurtPalette((_deathTicks & 4) != 0);
 
-		if (_deathTicks < DeathPuffsBelow && (_deathTicks & 7) == 0)
+		if (_deathTicks < DeathPuffsBelow && (_deathTicks & 7) == 0) 
+		{
 			Poof(GlobalPosition + new Vector2(Random(15) - 8, Random(15) - 8));
+			Sfx.Play(PoofSound);
+		}
 
 		if (_deathTicks > 0)
 			return;

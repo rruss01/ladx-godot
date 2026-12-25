@@ -185,7 +185,7 @@ public abstract partial class Enemy : CharacterBody2D
 		UpdateSpriteHeight();
 	}
 
-	private void UpdateSpriteHeight()
+	protected virtual void UpdateSpriteHeight()
 	{
 		if (Sprite != null)
 			Sprite.Position = new Vector2(0, -Mathf.Round(Height));

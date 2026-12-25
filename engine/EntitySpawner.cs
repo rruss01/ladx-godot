@@ -1,21 +1,16 @@
 using System.Collections.Generic;
 using System.Text.Json;
 using Godot;
-using Microsoft.VisualBasic;
 
 public partial class EntitySpawner : Node2D
 {
 	[Signal] public delegate void RoomClearedEventHandler(Vector2I room);
 
 	private const string DataPath = "res://maps/data/room_entities.json";
-	private const int RecentRoomSlots = 6;   // wRecentRooms
+	private const int RecentRoomSlots = 6; // wRecentRooms
 	private const int RememberedPerRoom = 8; // one bit each in wEntitiesClearedRooms
 
 	[Export] public ScreenScroller Scroller { get; set; }
-
-	// Which scene to make for each entity name in the JSON (e.g. "Octorok" -> octorok.tscn).
-	// Anything not listed here is skipped, so the file can name NPCs, owls and events long
-	// before they exist. Fill this in the Inspector as you build each one.
 	[Export] public Godot.Collections.Dictionary<string, PackedScene> Scenes { get; set; } = new();
 
 	// Print every spawn and skip to the Output panel while testing.
@@ -79,10 +74,7 @@ public partial class EntitySpawner : Node2D
 			InteractiveTiles.Instance?.CloseShuttersWhenClear();
 		if (!HasEnemiesLeft(room, null))
 			AnnounceCleared(room);
-		if (HasEnemiesLeft(room, null))
-			InteractiveTiles.Instance?.CloseShuttersWhenClear();
-		else
-			AnnounceCleared(room);
+
 	}
 
 	private string KeyFor(Vector2I room) => $"{_mapId}:{room.X:X}{room.Y:X}";
