@@ -26,6 +26,7 @@
  "131":{ "after": {"r": 133, "t": 8 } },
  "132":{ "after": {"r": 134, "t": 8 } },
 
+ "70":  { "unlock": { "r": 20, "fx": "poof" } },
  "53":  { "unlock": { "r": 114 }, "grouped": true, "perm": true },
  "54":  { "unlock": { "r": 115 }, "grouped": true, "perm": true },
  "114": { "after":  { "r": 98, "t": 8 } },

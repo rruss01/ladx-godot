@@ -367,7 +367,7 @@ Pickups = NodePath("../PickupSpawner")
 Entities = NodePath("../EntitySpawner")
 Events = NodePath("../RoomEvents")
 StartMap = "uid://l283ft8lf15v"
-StartRoom = Vector2i(6, 1)
+StartRoom = Vector2i(3, 5)
 StartScreenPosition = Vector2i(88, 92)
 DefaultWarpSound = ExtResource("19_n780a")
 
