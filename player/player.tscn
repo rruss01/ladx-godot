@@ -1182,7 +1182,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vgjww"]
-size = Vector2(7.9, 9.9)
+size = Vector2(7.9, 7.9)
 
 [node name="Player" type="CharacterBody2D" unique_id=1190535338]
 disable_mode = 2
@@ -1230,7 +1230,7 @@ animation = &"sword-raise"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=480050085]
 physics_interpolation_mode = 1
 visible = false
-position = Vector2(0, 3)
+position = Vector2(0, 4)
 shape = SubResource("RectangleShape2D_vgjww")
 
 [node name="SwordAudio" type="Node" parent="." unique_id=757369722]

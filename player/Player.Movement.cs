@@ -118,7 +118,9 @@ public partial class Player
 		else if (_pushTicks > 0)
 			_pushTicks--;
 
-		if (SwordForward)
+		if (IsPoking)
+			_sword.ShowPose(_facing, 2);
+		else if (SwordForward)
 		{
 			bool glow = Charged && (Engine.GetPhysicsFrames() & 4) != 0;
 			_sword.ShowPose(_facing, glow ? _sword.GlowPose : _sword.HoldPose);
@@ -135,6 +137,8 @@ public partial class Player
 					break;
 			}
 		}
+		else
+			_sword.HideSword();
 
 		if (InAir && ShowJumpPose())
 			return;
@@ -156,7 +160,6 @@ public partial class Player
 			_sprite.Frame = 2;
 			_sprite.Pause();
 			_sprite.FlipH = _facing.X < 0;
-			_sword.ShowPose(_facing, 2);
 		}
 
 		_sprite.SpeedScale = !bootsActive ? 1f : (!IsDashing && dpad.Count > 0) ? 3f : 2f;

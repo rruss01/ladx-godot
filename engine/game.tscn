@@ -367,8 +367,8 @@ Pickups = NodePath("../PickupSpawner")
 Entities = NodePath("../EntitySpawner")
 Events = NodePath("../RoomEvents")
 StartMap = "uid://l283ft8lf15v"
-StartRoom = Vector2i(3, 5)
-StartScreenPosition = Vector2i(88, 92)
+StartRoom = Vector2i(3, 2)
+StartScreenPosition = Vector2i(120, 32)
 DefaultWarpSound = ExtResource("19_n780a")
 
 [node name="InventoryMenu" parent="." unique_id=376511760 node_paths=PackedStringArray("BottomBar") instance=ExtResource("9_lkvhd")]
