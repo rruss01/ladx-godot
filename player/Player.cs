@@ -135,6 +135,13 @@ public partial class Player : CharacterBody2D
 			SetSideView(sideView);
 	}
 
+	public Rect2 BodyRect()
+	{
+		CollisionShape2D shape = GetNode<CollisionShape2D>("CollisionShape2D");
+		Vector2 size = ((RectangleShape2D)shape.Shape).Size;
+		return new Rect2(GlobalPosition + shape.Position - size / 2, size);
+	}
+
 	private Sprite2D MakeOverlay(Vector2 topLeft)
 	{
 		Sprite2D s = new() { Centered = false, Position = topLeft, Visible = false };

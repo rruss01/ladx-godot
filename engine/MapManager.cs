@@ -65,6 +65,7 @@ public partial class MapManager : Node
 	private Vector2I _pendingRoom;
 	private Vector2I _pendingScreen;
 
+	public bool InTransition => _phase != Phase.None;
 	public bool IsSideView(Vector2I room) => _current?.IsSideView(room) ?? false;
 
 	public override void _EnterTree()

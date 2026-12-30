@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Text.Json;
 using Godot;
 
-public enum Interaction { Slash, Lift, Push, Bomb, Powder, Fire, Shovel, Open, Unlock, Close, Clear, After, BossUnlock }
+public enum Interaction { Slash, Lift, Push, Bomb, Powder, Fire, Shovel, Open, Unlock, Close, Clear, After, BossUnlock, Press }
 
 // What the player is now holding after lifting a tile: enough to draw it and to break it later.
 public readonly record struct LiftedTile(int TileId, Vector2I Cell, Texture2D Art, string BreakEffect, string Spawns);
@@ -318,17 +318,12 @@ public partial class InteractiveTiles : Node
 	{
 		if (!_closePending)
 			return;
-		if (GetTree().GetFirstNodeInGroup("player") is not Node2D player)
+		if (GetTree().GetFirstNodeInGroup("player") is not Player player)
 			return;
 
-		Vector2 body = player.GlobalPosition + new Vector2(0, 3);
-		Vector2[] corners =
-		{
-			body + new Vector2(-4, -5), body + new Vector2(3.9f, -5),
-			body + new Vector2(-4, 4.9f), body + new Vector2(3.9f, 4.9f),
-		};
-		foreach (Vector2 corner in corners)
-			if (CanInteract(corner, Interaction.Close))
+		Rect2 body = player.BodyRect();
+		foreach (Vector2I cell in _shutterCells)
+			if (body.Intersects(new Rect2(cell * CellSize, new Vector2(CellSize, CellSize))))
 				return;
 
 		_closePending = false;
@@ -595,7 +590,7 @@ public partial class InteractiveTiles : Node
 			return false;
 		if (b.Walkable) return false;
 		foreach (Interaction kind in b.Reactions.Keys)
-			if (kind is not (Interaction.Shovel or Interaction.Close))
+			if (kind is not (Interaction.Shovel or Interaction.Close or Interaction.Press))
 				return true;
 		return false;
 	}

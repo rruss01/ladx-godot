@@ -21,6 +21,7 @@ public partial class RoomEvents : Node
 {
 	private const int CellSize = 16;
 	private const int PushTicksNeeded = 16;
+	private const int ButtonTicksNeeded = 24;
 
 	public static RoomEvents Instance { get; private set; }
 
@@ -28,6 +29,7 @@ public partial class RoomEvents : Node
 	[Export] public EntitySpawner Spawner { get; set; }
 	[Export] public PackedScene PickupScene { get; set; }
 	[Export] public AudioStream SecretSound { get; set; }
+	[Export] public AudioStream SwitchSound { get; set; }
 
 	private readonly Dictionary<Vector2I, RoomEvent> _events = new();
 	private string _mapId = "";
@@ -35,6 +37,7 @@ public partial class RoomEvents : Node
 	private int _pushTicks;
 	private bool _sliding;
 	private Node2D _droppedKey;
+	private int _buttonTicks;
 
 	public override void _EnterTree() => Instance = this;
 
@@ -105,6 +108,7 @@ public partial class RoomEvents : Node
 	private void OnRoomChanged(Vector2I room)
 	{
 		_pushTicks = 0;
+		_buttonTicks = 0;
 		if (IsInstanceValid(_droppedKey))
 			_droppedKey.QueueFree();
 		_droppedKey = null;
@@ -130,8 +134,14 @@ public partial class RoomEvents : Node
 		if (ev.Trigger == EventTrigger.Button)
 		{
 			Vector2 feet = player.GlobalPosition + new Vector2(0, 4);
-			if (CellAt(feet) == room * _cellsPerRoom + ev.Button && !player.InAir)
-				Solve(room, ev);
+			bool onButton = CellAt(feet) == room * _cellsPerRoom + ev.Button && !player.InAir;
+			_buttonTicks = onButton ? _buttonTicks + 1 : 0;
+			if (_buttonTicks < ButtonTicksNeeded)
+				return;
+			_buttonTicks = 0;
+			InteractiveTiles.Instance?.TryInteract(feet, Interaction.Press);
+			Sfx.Play(SwitchSound);
+			Solve(room, ev);
 		}
 		else if (ev.Trigger == EventTrigger.PushBlock && !_sliding)
 		{

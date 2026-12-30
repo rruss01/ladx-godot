@@ -19,14 +19,15 @@
  "101":{ "after": { "r": 41, "t": 8 } },
  "107":{ "after": { "r": 44, "t": 8 } }, 
 
- "61": { "open": { "r": 130 }, "perm": true, "hookshot": true },
+ "61":  { "open": { "r": 130 }, "perm": true, "hookshot": true },
+ "130": { "hookshot": true },
 
  "74": { "unlock": { "r": 131 }, "grouped": true, "perm": true },
  "76": { "unlock": { "r": 132 }, "grouped": true, "perm": true },
  "131":{ "after": {"r": 133, "t": 8 } },
  "132":{ "after": {"r": 134, "t": 8 } },
 
- "70":  { "unlock": { "r": 20, "fx": "poof" } },
+ "70":  { "unlock": { "r": 20, "fx": "poof" }, "perm": true },
  "53":  { "unlock": { "r": 114 }, "grouped": true, "perm": true },
  "54":  { "unlock": { "r": 115 }, "grouped": true, "perm": true },
  "114": { "after":  { "r": 98, "t": 8 } },
@@ -35,6 +36,8 @@
  "72": { "bomb": { "r": 20, "e": "", "p": 0 }, "perm": true, "link": [1, 0] },
  "73": { "bomb": { "r": 20, "e": "", "p": 0 }, "perm": true, "link": [-1, 0] },
  "78": { "slash": { "r": 20, "e": "", "p": 0, "fx": "rocks" } },
+
+ "85": { "press": { "r": 135 }, "perm": true, "walk": true },
 
  "57": { "bossunlock": { "r": 98 }, "grouped": true, "perm": true },
  "58": { "bossunlock": { "r": 99 }, "grouped": true, "perm": true }

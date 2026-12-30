@@ -5,8 +5,8 @@ public static class PlayerTables
 	// Directions are indexed like SwordHitbox.DirectionIndex: 0 right, 1 left, 2 up, 3 down.
 
 	// --- Body ---
-	public static readonly Vector2 BodyCenter = new(0, 3);
-	public static readonly Vector2 BodyHalf = new(4, 5);
+	public static readonly Vector2 BodyCenter = new(0, 4);
+	public static readonly Vector2 BodyHalf = new(4, 4);
 
 	// --- Wall sliding ---
 	public static readonly Vector2[][] NudgePoints =

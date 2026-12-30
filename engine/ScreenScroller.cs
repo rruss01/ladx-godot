@@ -149,13 +149,21 @@ public partial class ScreenScroller : Camera2D
 			StartScroll(dir);
 	}
 	
-	private void HoldInsideRoom() {
+	private void HoldInsideRoom()
+	{
 		Vector2 origin = RoomOrigin(_room);
 		Vector2 p = Target.GlobalPosition;
-		
-		p.X = Mathf.Clamp(p.X, origin.X + TargetHalfSize.X, origin.X + RoomSize.X - TargetHalfSize.X);
-		p.Y = Mathf.Clamp(p.Y, origin.Y + TargetHalfSize.Y, origin.Y + RoomSize.Y - TargetHalfSize.Y);
-		
+	
+		Vector2 lo = TargetHalfSize, hi = TargetHalfSize;
+		if (Target is Player player)
+		{
+			Rect2 body = player.BodyRect();
+			lo = p - body.Position;
+			hi = body.End - p;
+		}
+	
+		p.X = Mathf.Clamp(p.X, origin.X + lo.X, origin.X + RoomSize.X - hi.X);
+		p.Y = Mathf.Clamp(p.Y, origin.Y + lo.Y, origin.Y + RoomSize.Y - hi.Y);
 		Target.GlobalPosition = p;
 	}
  

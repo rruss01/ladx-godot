@@ -95,6 +95,7 @@
 [ext_resource type="Script" uid="uid://d34x6jc2ruae6" path="res://engine/RoomEvents.cs" id="91_aiqbt"]
 [ext_resource type="PackedScene" uid="uid://ddgvalf0xdxqq" path="res://engine/items/pickup.tscn" id="92_fy2hy"]
 [ext_resource type="AudioStream" uid="uid://bsnw2xe0vx27m" path="res://audio/sfx/engine/secret1.wav" id="93_sxhuy"]
+[ext_resource type="AudioStream" uid="uid://dqnrlmn3p7t1a" path="res://audio/sfx/dungeon/dungeon_switch.wav" id="96_fi0e4"]
 
 [sub_resource type="Resource" id="Resource_7530g"]
 script = ExtResource("32_vae2l")
@@ -367,8 +368,8 @@ Pickups = NodePath("../PickupSpawner")
 Entities = NodePath("../EntitySpawner")
 Events = NodePath("../RoomEvents")
 StartMap = "uid://l283ft8lf15v"
-StartRoom = Vector2i(3, 2)
-StartScreenPosition = Vector2i(120, 32)
+StartRoom = Vector2i(3, 5)
+StartScreenPosition = Vector2i(88, 90)
 DefaultWarpSound = ExtResource("19_n780a")
 
 [node name="InventoryMenu" parent="." unique_id=376511760 node_paths=PackedStringArray("BottomBar") instance=ExtResource("9_lkvhd")]
@@ -405,3 +406,4 @@ Scroller = NodePath("../ScreenScroller")
 Spawner = NodePath("../EntitySpawner")
 PickupScene = ExtResource("92_fy2hy")
 SecretSound = ExtResource("93_sxhuy")
+SwitchSound = ExtResource("96_fi0e4")
