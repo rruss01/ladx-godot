@@ -45,6 +45,13 @@ public partial class SwordSprite : AnimatedSprite2D
 	
 	public int HoldPose = 2;
 	public int GlowPose = 3;
+
+	public Vector2 TipGlobal(Vector2I facing)
+	{
+		Vector2 size = SpriteFrames.GetFrameTexture(Animation, Frame).GetSize();
+		Vector2 center = GlobalPosition + size / 2;
+		return center + (Vector2)facing * (size / 2);
+	}
 		
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()

@@ -35,6 +35,7 @@
 [ext_resource type="AudioStream" uid="uid://p3bk8sy24irh" path="res://audio/sfx/player/items/sword/sword_charge.wav" id="12_e7oew"]
 [ext_resource type="AudioStream" uid="uid://b4830qxdie0ul" path="res://audio/sfx/player/items/sword/sword_spin.wav" id="13_c35mf"]
 [ext_resource type="AudioStream" uid="uid://dh0ltk7prq6ub" path="res://audio/sfx/player/items/sword/sword_tap.wav" id="15_wodsf"]
+[ext_resource type="AudioStream" uid="uid://svj2oxrteiii" path="res://audio/sfx/player/items/shield_deflect.wav" id="36_ge24q"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_gi7ib"]
 shader = ExtResource("3_qjkh3")
@@ -1239,3 +1240,4 @@ SwingSounds = [ExtResource("8_kb6p2"), ExtResource("9_wodsf"), ExtResource("10_3
 ChargedSound = ExtResource("12_e7oew")
 SpinAttackSound = ExtResource("13_c35mf")
 ClinkSound = ExtResource("15_wodsf")
+HollowClinkSound = ExtResource("36_ge24q")

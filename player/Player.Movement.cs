@@ -93,6 +93,8 @@ public partial class Player
 
 		if (blocked && !InAir)
 			TryUnlockDoor();
+		else
+			ResetUnlockPush();
 
 		bool slashed = false;
 		if (IsDashing && SwordForward)

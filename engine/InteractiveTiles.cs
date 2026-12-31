@@ -459,6 +459,14 @@ public partial class InteractiveTiles : Node
 			&& power >= reaction.Power;
 	}
 
+	public int TicksFor(Vector2 worldPoint, Interaction kind)
+	{
+		Vector2I cell = CellAt(worldPoint);
+		return _current.TryGetValue(cell, out int id) && id >= 0
+			&& _behaviors.TryGetValue(id, out TileBehavior b)
+			&& b.Reactions.TryGetValue(kind, out TileReaction r) ? r.Ticks : 0;
+	}
+
 	// Lifts the tile at the point: the tile turns into whatever its "lift" reaction says
 	// (the copy that stays behind), and 'lifted' describes the object now in the player's hands.
 	public bool TryLift(Vector2 worldPoint, int power, out LiftedTile lifted)
@@ -625,6 +633,7 @@ public partial class InteractiveTiles : Node
 		if (!_behaviors.TryGetValue(id, out TileBehavior b))
 			return false;
 		if (b.Walkable) return false;
+		if (b.Solid) return true;
 		foreach (Interaction kind in b.Reactions.Keys)
 			if (kind is not (Interaction.Shovel or Interaction.Close or Interaction.Stand or Interaction.Press))
 				return true;

@@ -3,6 +3,10 @@ using System;
 
 public partial class Player
 {
+	private Vector2I _unlockCell;
+	private int _unlockTicks;
+	private void ResetUnlockPush() => _unlockTicks = 0;
+	
 	private void TryUnlockDoor()
 	{
 		InteractiveTiles iTiles = InteractiveTiles.Instance;
@@ -11,7 +15,7 @@ public partial class Player
 
 		Vector2 probe = SwordHitbox.TileProbePoint(_facing, GlobalPosition + SpriteTopLeftOffset);
 
-		if (!iTiles.CanInteract(probe, Interaction.Unlock))
+		if (!iTiles.CanInteract(probe, Interaction.Unlock) || !iTiles.CanInteract(probe, Interaction.BossUnlock))
 			return;
 		if (iTiles.CanInteract(probe, Interaction.BossUnlock))
 		{
@@ -21,6 +25,17 @@ public partial class Player
 			PlayOneShot(iTiles.UnlockSound);
 			return;
 		}
+
+		Vector2I cell = new(Mathf.FloorToInt(probe.X / 16), Mathf.FloorToInt(probe.Y / 16));
+		if (cell != _unlockCell)
+		{
+			_unlockCell = cell;
+			_unlockTicks = 0;
+		}
+		if (++_unlockTicks < iTiles.TicksFor(probe, Interaction.Unlock))
+			return;
+		_unlockTicks = 0;
+
 		if (!inventory.TrySpendSmallKey(inventory.CurrentDungeon))
 			return;
 			

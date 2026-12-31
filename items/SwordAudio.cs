@@ -6,7 +6,9 @@ public partial class SwordAudio : Node
 	[Export] public AudioStream ChargedSound { get; set; }
 	[Export] public AudioStream SpinAttackSound { get; set; }
 	[Export] public AudioStream ClinkSound { get; set; }
+	[Export] public AudioStream HollowClinkSound { get; set; }
 	public void PlayClink() => Play(ClinkSound);
+	public void PlayHollowClink() => Play(HollowClinkSound);
 
 	public override void _Ready()
 	{

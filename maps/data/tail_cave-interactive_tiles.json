@@ -20,14 +20,14 @@
  "107":{ "after": { "r": 44, "t": 8 } }, 
 
  "61":  { "open": { "r": 130 }, "perm": true, "hookshot": true },
- "130": { "hookshot": true },
+ "130": { "hookshot": true, "solid": true },
 
  "74": { "unlock": { "r": 131 }, "grouped": true, "perm": true },
  "76": { "unlock": { "r": 132 }, "grouped": true, "perm": true },
  "131":{ "after": {"r": 133, "t": 8 } },
  "132":{ "after": {"r": 134, "t": 8 } },
 
- "70":  { "unlock": { "r": 20, "fx": "poof" }, "perm": true },
+ "70":  { "unlock": { "r": 20, "t": 32, "fx": "poof" }, "perm": true },
  "53":  { "unlock": { "r": 114 }, "grouped": true, "perm": true },
  "54":  { "unlock": { "r": 115 }, "grouped": true, "perm": true },
  "114": { "after":  { "r": 98, "t": 8 } },

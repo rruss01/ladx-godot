@@ -143,7 +143,10 @@ public partial class Player
 			{
 				Charge = 0; Charged = false;
 				if (!SlashAt(probe) && IsSolidAt(probe))
+				{
+					_sword.ShowPose(_facing, 2);
 					Clink(probe);
+				}
 			}
 			LockMovement();
 			_pokeFrames--;
@@ -167,8 +170,15 @@ public partial class Player
 
 	private void Clink(Vector2 probe)
 	{
-		_swordAudio.PlayClink();
-		SpawnFx(ClinkScene, GlobalPosition + PlayerTables.ClinkOffsets[SwordHitbox.DirectionIndex(_facing)]);
+		InteractiveTiles tiles = InteractiveTiles.Instance;
+		bool hollow = tiles != null && (tiles.CanInteract(probe, Interaction.Bomb)
+			|| tiles.CanInteract(probe, Interaction.Unlock)
+			|| tiles.CanInteract(probe, Interaction.BossUnlock));
+
+		if (hollow) _swordAudio.PlayHollowClink();
+		else _swordAudio.PlayClink();
+
+		SpawnFx(ClinkScene, _sword.TipGlobal(_facing) - new Vector2(8, 8));
 	}
 
 	private int SwordState()
