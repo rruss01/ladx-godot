@@ -40,5 +40,7 @@
  "85": { "press": { "r": 135 }, "perm": true, "walk": true },
 
  "57": { "bossunlock": { "r": 98 }, "grouped": true, "perm": true },
- "58": { "bossunlock": { "r": 99 }, "grouped": true, "perm": true }
+ "58": { "bossunlock": { "r": 99 }, "grouped": true, "perm": true },
+
+ "83": { "stand": { "r": 36, "t": 40 } }
 }

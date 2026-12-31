@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Text.Json;
 using Godot;
 
-public enum Interaction { Slash, Lift, Push, Bomb, Powder, Fire, Shovel, Open, Unlock, Close, Clear, After, BossUnlock, Press }
+public enum Interaction { Slash, Lift, Push, Bomb, Powder, Fire, Shovel, Open, Unlock, Close, Clear, After, BossUnlock, Press, Stand }
 
 // What the player is now holding after lifting a tile: enough to draw it and to break it later.
 public readonly record struct LiftedTile(int TileId, Vector2I Cell, Texture2D Art, string BreakEffect, string Spawns);
@@ -79,6 +79,7 @@ public partial class InteractiveTiles : Node
 
 	[Export] public int AtlasSourceId { get; set; } = 0;
 	[Export] public int AtlasColumns { get; set; } = 32; // tiles per row in tiles16_atlas.png
+	[Export] public AudioStream CrumbleSound { get; set; }
 
 	[ExportGroup("Carried objects")]
 	[Export(PropertyHint.File, "*.png")] public string LiftSheetPath { get; set; } = "res://assets/maps/tiles/throwables.png";
@@ -118,10 +119,11 @@ public partial class InteractiveTiles : Node
 
 	// From the current map's MapInfo. Null when the map has no image-based interactive tiles.
 	private TileMapLayer Objects;
-
 	private int[] _ids;
 	private Vector2I _gridSize;
 	private bool _closePending;
+	private int _standTicks;
+	private Vector2I _standCell = new(int.MinValue, int.MinValue);
 	public void CloseShuttersWhenClear() => _closePending = true;
 
 	private Vector2I CellsPerRoom => new Vector2I(Loader.RoomSize.X / CellSize, Loader.RoomSize.Y / CellSize);
@@ -292,6 +294,7 @@ public partial class InteractiveTiles : Node
 	public override void _PhysicsProcess(double delta)
 	{
 		TickTimers();
+		TickStanding();
 		TryCloseShutters();
 	}
 
@@ -312,6 +315,37 @@ public partial class InteractiveTiles : Node
 			ReactAt(cell, Interaction.After, 0, true);
 		}
 
+	}
+
+	private void TickStanding()
+	{
+		if (GetTree().GetFirstNodeInGroup("player") is not Player player ||
+			player.InAir || player.State != PlayerState.Normal)
+		{
+			_standTicks = 0;
+			return;
+		}
+		Vector2I cell = CellAt(player.GlobalPosition + new Vector2(0, 4));
+		if (cell != _standCell)
+		{
+			_standCell = cell;
+			_standTicks = 0;
+		}
+
+		if (!_current.TryGetValue(cell, out int id) || id < 0 || 
+			!_behaviors.TryGetValue(id, out TileBehavior b) || 
+			!b.Reactions.TryGetValue(Interaction.Stand, out TileReaction stand))
+		{
+			_standTicks = 0;
+			return;
+		}
+
+		if (++_standTicks < stand.Ticks)
+			return;
+
+		_standTicks = 0;
+		ReactAt(cell, Interaction.Stand, 0, false);
+		Sfx.Play(CrumbleSound);
 	}
 
 	private void TryCloseShutters()
@@ -531,6 +565,8 @@ public partial class InteractiveTiles : Node
 
 	private void OnRoomLoaded(Vector2I room)
 	{
+		_shown.Clear();
+		_standTicks = 0;
 		_closePending = false;
 		_timers.Clear();
 		_shutterCells.Clear();
@@ -590,7 +626,7 @@ public partial class InteractiveTiles : Node
 			return false;
 		if (b.Walkable) return false;
 		foreach (Interaction kind in b.Reactions.Keys)
-			if (kind is not (Interaction.Shovel or Interaction.Close or Interaction.Press))
+			if (kind is not (Interaction.Shovel or Interaction.Close or Interaction.Stand or Interaction.Press))
 				return true;
 		return false;
 	}

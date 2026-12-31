@@ -40,6 +40,7 @@
 [ext_resource type="Texture2D" uid="uid://estpmd2d3wn4" path="res://assets/hud/digits/digit_7.tres" id="22_vkxd7"]
 [ext_resource type="Texture2D" uid="uid://c3gdi2arn7ell" path="res://assets/hud/digits/digit_8.tres" id="23_rud78"]
 [ext_resource type="Texture2D" uid="uid://d0v337whncvmo" path="res://assets/hud/digits/digit_9.tres" id="24_35au3"]
+[ext_resource type="AudioStream" uid="uid://o73vjslsc6st" path="res://audio/sfx/interactive_tiles/rock_push.wav" id="25_4hd08"]
 [ext_resource type="AudioStream" uid="uid://bdh2qxk4j2mto" path="res://audio/sfx/dungeon/dungeon_doorslam.wav" id="27_7me3j"]
 [ext_resource type="AudioStream" uid="uid://xr8c0edjws5t" path="res://audio/sfx/player/events/chest_open.wav" id="28_mysvt"]
 [ext_resource type="Script" uid="uid://deiyc2rnwjkyq" path="res://engine/music/MusicManager.cs" id="31_hpu6b"]
@@ -330,6 +331,7 @@ Collision = NodePath("../Collision")
 script = ExtResource("6_ukri2")
 Loader = NodePath("../CollisionLoader")
 Scroller = NodePath("../ScreenScroller")
+CrumbleSound = ExtResource("25_4hd08")
 LeafTexture = ExtResource("7_2p33s")
 LeafSound = ExtResource("8_e35ml")
 RockTexture = ExtResource("8_8ri5x")
