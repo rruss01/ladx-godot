@@ -15,7 +15,7 @@ public partial class Player
 
 		Vector2 probe = SwordHitbox.TileProbePoint(_facing, GlobalPosition + SpriteTopLeftOffset);
 
-		if (!iTiles.CanInteract(probe, Interaction.Unlock) || !iTiles.CanInteract(probe, Interaction.BossUnlock))
+		if (!iTiles.CanInteract(probe, Interaction.Unlock) && !iTiles.CanInteract(probe, Interaction.BossUnlock))
 			return;
 		if (iTiles.CanInteract(probe, Interaction.BossUnlock))
 		{

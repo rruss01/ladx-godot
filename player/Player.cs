@@ -54,12 +54,18 @@ public partial class Player : CharacterBody2D
 	// Y starts at 8 to fix diagonal jitter
 	private Vector2I _subpixel = new Vector2I(0, 8);
 	private Vector2I _room;
+	private Vector2 _bodyOffset;
+	private Vector2 _bodySize;
 
 	public Vector2 SpriteTopLeftOffset { get; set; } = new Vector2(-8, -8);
 
+	public Rect2 BodyRect() => new(GlobalPosition + _bodyOffset, _bodySize);
 	public override void _Ready()
 	{
 		AddToGroup("player");
+		CollisionShape2D shape = GetNode<CollisionShape2D>("CollisionShape2D");
+		_bodySize = ((RectangleShape2D)shape.Shape).Size;
+		_bodyOffset = shape.Position - _bodySize / 2;
 		CollisionLayer = PhysicsLayers.Player;
 		CollisionMask = PhysicsLayers.World;
 		ProcessPhysicsPriority = -1;
@@ -133,13 +139,6 @@ public partial class Player : CharacterBody2D
 		bool sideView = MapManager.Instance?.IsSideView(room) ?? false;
 		if (sideView != IsSideView)
 			SetSideView(sideView);
-	}
-
-	public Rect2 BodyRect()
-	{
-		CollisionShape2D shape = GetNode<CollisionShape2D>("CollisionShape2D");
-		Vector2 size = ((RectangleShape2D)shape.Shape).Size;
-		return new Rect2(GlobalPosition + shape.Position - size / 2, size);
 	}
 
 	private Sprite2D MakeOverlay(Vector2 topLeft)
