@@ -89,7 +89,6 @@ public partial class Player
 				bool instrument = _getItemId >= ItemId.Instrument1 && _getItemId <= ItemId.Instrument8;
 				ChangeState(_getItemId == ItemId.Sword1 ? PlayerState.SwordCeremony : 
 					instrument ? PlayerState.PlayingInstrument : PlayerState.Normal);
-					MapManager.Instance?.LeaveDungeon();
 				return;
 			}
 			if (TextBox.Instance.OpenKey(_getItemKeys.Peek()))

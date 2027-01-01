@@ -134,6 +134,7 @@ public partial class Player
 			case PlayerState.Falling:       UpdateFalling(); break;
 			case PlayerState.Drowning:      UpdateDrowning(); break;
 			case PlayerState.Teleporting:   UpdateTeleporting(); break;
+			case PlayerState.PlayingInstrument: UpdatePlayingInstrument(); break;
 		}
 	}
 

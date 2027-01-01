@@ -37,9 +37,11 @@
 [ext_resource type="PackedScene" uid="uid://f3rxm3mm1sx1" path="res://entity/enemies/hiding_zol.tscn" id="20_fy2hy"]
 [ext_resource type="Texture2D" uid="uid://c87mspg6myvw2" path="res://assets/hud/digits/digit_5.tres" id="20_ouy2d"]
 [ext_resource type="Texture2D" uid="uid://b4phcu7hkkj4" path="res://assets/hud/digits/digit_6.tres" id="21_8s3fr"]
-[ext_resource type="PackedScene" uid="uid://ctxyjguc3muov" path="res://engine/items/instrument.tscn" id="21_rthj7"]
+[ext_resource type="PackedScene" uid="uid://ctxyjguc3muov" path="res://entity/objects/instrument.tscn" id="21_rthj7"]
+[ext_resource type="PackedScene" uid="uid://doyrq03lacqhx" path="res://entity/objects/floating_item2.tscn" id="22_csj2d"]
 [ext_resource type="Texture2D" uid="uid://estpmd2d3wn4" path="res://assets/hud/digits/digit_7.tres" id="22_vkxd7"]
 [ext_resource type="AudioStream" uid="uid://divgpamqc8kyy" path="res://audio/sfx/player/events/sirens_instruments/sirensinstrument_fullmooncello.wav" id="23_6apxe"]
+[ext_resource type="PackedScene" uid="uid://c1r8khlks5osy" path="res://entity/enemies/fireball_shooter.tscn" id="23_71unn"]
 [ext_resource type="Texture2D" uid="uid://c3gdi2arn7ell" path="res://assets/hud/digits/digit_8.tres" id="23_rud78"]
 [ext_resource type="Texture2D" uid="uid://d0v337whncvmo" path="res://assets/hud/digits/digit_9.tres" id="24_35au3"]
 [ext_resource type="AudioStream" uid="uid://8aihpdbtc218" path="res://audio/sfx/player/events/sirens_instruments/sirensinstrument_conchhorn.wav" id="24_csj2d"]
@@ -303,6 +305,8 @@ collision_visibility_mode = 2
 script = ExtResource("66_o8vf0")
 Scroller = NodePath("../ScreenScroller")
 Scenes = Dictionary[String, PackedScene]({
+"FireballShooter": ExtResource("23_71unn"),
+"FloatingItem2": ExtResource("22_csj2d"),
 "Gel": ExtResource("75_02chc"),
 "Goomba": ExtResource("17_tx0i1"),
 "HardhatBeetle": ExtResource("73_m83jr"),
