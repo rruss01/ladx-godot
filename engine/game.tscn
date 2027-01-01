@@ -46,6 +46,7 @@
 [ext_resource type="Texture2D" uid="uid://d0v337whncvmo" path="res://assets/hud/digits/digit_9.tres" id="24_35au3"]
 [ext_resource type="PackedScene" uid="uid://cmw7b5ulktkqu" path="res://items/objects/owl_statue.tscn" id="24_arsaa"]
 [ext_resource type="AudioStream" uid="uid://8aihpdbtc218" path="res://audio/sfx/player/events/sirens_instruments/sirensinstrument_conchhorn.wav" id="24_csj2d"]
+[ext_resource type="PackedScene" uid="uid://dvn45i2qjah7j" path="res://entity/enemies/urchin.tscn" id="25_1gnsm"]
 [ext_resource type="AudioStream" uid="uid://o73vjslsc6st" path="res://audio/sfx/interactive_tiles/rock_push.wav" id="25_4hd08"]
 [ext_resource type="AudioStream" uid="uid://wkvjkf30j6xi" path="res://audio/sfx/player/events/sirens_instruments/sirensinstrument_sealilysbell.wav" id="25_71unn"]
 [ext_resource type="AudioStream" uid="uid://cpakmaaa3rwgf" path="res://audio/sfx/player/events/sirens_instruments/sirensinstrument_surfharp.wav" id="26_arsaa"]
@@ -326,6 +327,7 @@ Scenes = Dictionary[String, PackedScene]({
 "SpikedBeetle": ExtResource("19_q02uu"),
 "StalfosEvasive": ExtResource("76_02chc"),
 "ThreeOfAKind": ExtResource("18_4yhr4"),
+"Urchin": ExtResource("25_1gnsm"),
 "Zol": ExtResource("74_q0ssb")
 })
 DebugLog = true
