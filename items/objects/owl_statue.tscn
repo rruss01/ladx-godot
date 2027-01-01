@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://cmw7b5ulktkqu"]
+
+[ext_resource type="Texture2D" uid="uid://berffsvijewkf" path="res://assets/entity/owl_statue.png" id="1_7nfn5"]
+[ext_resource type="Script" uid="uid://bja3o4nmltqql" path="res://entity/objects/OwlStatue.cs" id="1_cfnym"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vgjww"]
+size = Vector2(16, 16)
+
+[node name="Owl Statue" type="StaticBody2D" unique_id=683673046]
+script = ExtResource("1_cfnym")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=329008232]
+texture = ExtResource("1_7nfn5")
+offset = Vector2(0, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=854244409]
+visible = false
+shape = SubResource("RectangleShape2D_vgjww")

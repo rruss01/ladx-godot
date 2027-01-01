@@ -4,7 +4,7 @@ public partial class Player
 {
     private bool TryRead()
     {
-        if (!Input.IsActionJustPressed("button_a") && !Input.IsActionJustPressed("button_b"))
+        if (!Input.IsActionJustPressed("button_a"))
             return false;
 
         var query = new PhysicsPointQueryParameters2D
