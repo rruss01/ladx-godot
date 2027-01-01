@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://ctxyjguc3muov"]
+
+[ext_resource type="Script" uid="uid://bow8m0aju5qt5" path="res://engine/items/InstrumentPickup.cs" id="1_qvg12"]
+[ext_resource type="Shader" uid="uid://cpop6em0c7svm" path="res://ui/instrument_cycle.gdshader" id="2_ejlfl"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qvg12"]
+shader = ExtResource("2_ejlfl")
+shader_parameter/light_color = Vector3(0, 0.627, 0.282)
+shader_parameter/dark_color = Vector3(0, 0.251, 0.125)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vgjww"]
+size = Vector2(12, 12)
+
+[node name="InstrumentPickup" type="Area2D" unique_id=580516138]
+script = ExtResource("1_qvg12")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=84373112]
+material = SubResource("ShaderMaterial_qvg12")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=607752434]
+visible = false
+shape = SubResource("RectangleShape2D_vgjww")

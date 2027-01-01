@@ -138,7 +138,7 @@ public partial class Player
 
 		if (IsPoking)
 		{
-			Vector2 probe = SwordHitbox.TileProbePoint(_facing, GlobalPosition + SpriteTopLeftOffset);
+			Vector2 probe = FrontProbe;
 			if (_pokeFrames == PokeDuration)
 			{
 				Charge = 0; Charged = false;
@@ -154,7 +154,7 @@ public partial class Player
 		}
 
 		bool pushingForward = _facing.X != 0 ? dpad.X == _facing.X : dpad.Y == _facing.Y;
-		Vector2 p = SwordHitbox.TileProbePoint(_facing, GlobalPosition + SpriteTopLeftOffset);
+		Vector2 p = FrontProbe;
 
 		if (SwordOut && !IsDashing && pushingForward && blocked && IsSolidAt(p))
 			_blockedTicks++;
@@ -171,9 +171,7 @@ public partial class Player
 	private void Clink(Vector2 probe)
 	{
 		InteractiveTiles tiles = InteractiveTiles.Instance;
-		bool hollow = tiles != null && (tiles.CanInteract(probe, Interaction.Bomb)
-			|| tiles.CanInteract(probe, Interaction.Unlock)
-			|| tiles.CanInteract(probe, Interaction.BossUnlock));
+		bool hollow = tiles?.IsHollow(probe) == true;
 
 		if (hollow) _swordAudio.PlayHollowClink();
 		else _swordAudio.PlayClink();
@@ -210,7 +208,7 @@ public partial class Player
 
 	private void ProbeSword()
 	{
-		Vector2 probe = SwordHitbox.TileProbePoint(_facing, GlobalPosition + SpriteTopLeftOffset);
+		Vector2 probe = FrontProbe;
 		SlashAt(probe);
 	}
 

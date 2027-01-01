@@ -37,13 +37,24 @@
 [ext_resource type="PackedScene" uid="uid://f3rxm3mm1sx1" path="res://entity/enemies/hiding_zol.tscn" id="20_fy2hy"]
 [ext_resource type="Texture2D" uid="uid://c87mspg6myvw2" path="res://assets/hud/digits/digit_5.tres" id="20_ouy2d"]
 [ext_resource type="Texture2D" uid="uid://b4phcu7hkkj4" path="res://assets/hud/digits/digit_6.tres" id="21_8s3fr"]
+[ext_resource type="PackedScene" uid="uid://ctxyjguc3muov" path="res://engine/items/instrument.tscn" id="21_rthj7"]
 [ext_resource type="Texture2D" uid="uid://estpmd2d3wn4" path="res://assets/hud/digits/digit_7.tres" id="22_vkxd7"]
+[ext_resource type="AudioStream" uid="uid://divgpamqc8kyy" path="res://audio/sfx/player/events/sirens_instruments/sirensinstrument_fullmooncello.wav" id="23_6apxe"]
 [ext_resource type="Texture2D" uid="uid://c3gdi2arn7ell" path="res://assets/hud/digits/digit_8.tres" id="23_rud78"]
 [ext_resource type="Texture2D" uid="uid://d0v337whncvmo" path="res://assets/hud/digits/digit_9.tres" id="24_35au3"]
+[ext_resource type="AudioStream" uid="uid://8aihpdbtc218" path="res://audio/sfx/player/events/sirens_instruments/sirensinstrument_conchhorn.wav" id="24_csj2d"]
 [ext_resource type="AudioStream" uid="uid://o73vjslsc6st" path="res://audio/sfx/interactive_tiles/rock_push.wav" id="25_4hd08"]
+[ext_resource type="AudioStream" uid="uid://wkvjkf30j6xi" path="res://audio/sfx/player/events/sirens_instruments/sirensinstrument_sealilysbell.wav" id="25_71unn"]
+[ext_resource type="AudioStream" uid="uid://cpakmaaa3rwgf" path="res://audio/sfx/player/events/sirens_instruments/sirensinstrument_surfharp.wav" id="26_arsaa"]
+[ext_resource type="AudioStream" uid="uid://bvqscfsedqlje" path="res://audio/sfx/player/events/sirens_instruments/sirensinstrument_windmarimba.wav" id="27_1gnsm"]
 [ext_resource type="AudioStream" uid="uid://bdh2qxk4j2mto" path="res://audio/sfx/dungeon/dungeon_doorslam.wav" id="27_7me3j"]
+[ext_resource type="AudioStream" uid="uid://bcfdrj2wjlxou" path="res://audio/sfx/player/events/sirens_instruments/sirensinstrument_coraltriangle.wav" id="28_j8ano"]
 [ext_resource type="AudioStream" uid="uid://xr8c0edjws5t" path="res://audio/sfx/player/events/chest_open.wav" id="28_mysvt"]
+[ext_resource type="AudioStream" uid="uid://bxysm8gt7bvbn" path="res://audio/sfx/player/events/sirens_instruments/sirensinstrument_organofeveningcalm.wav" id="29_q5tx1"]
+[ext_resource type="AudioStream" uid="uid://cl6iv2g55omh5" path="res://audio/sfx/player/events/sirens_instruments/sirensinstrument_thunderdrum.wav" id="30_dwmtk"]
+[ext_resource type="AudioStream" uid="uid://cqblfgkg2qa8f" path="res://audio/sfx/player/events/sirens_instruments/return_to_overworld.wav" id="31_3bspe"]
 [ext_resource type="Script" uid="uid://deiyc2rnwjkyq" path="res://engine/music/MusicManager.cs" id="31_hpu6b"]
+[ext_resource type="Texture2D" uid="uid://b2s22a4wsf7hp" path="res://assets/fx/music_note.png" id="32_8yj3e"]
 [ext_resource type="Script" uid="uid://dsnadbfx2gjk4" path="res://engine/music/MusicEntry.cs" id="32_vae2l"]
 [ext_resource type="AudioStream" uid="uid://dwkc2rga5yomw" path="res://audio/music/overworld/sword_search.ogg" id="33_v0ycv"]
 [ext_resource type="AudioStream" uid="uid://df6pletaft8mh" path="res://audio/sfx/player/events/get_rupee.wav" id="34_35au3"]
@@ -296,6 +307,7 @@ Scenes = Dictionary[String, PackedScene]({
 "Goomba": ExtResource("17_tx0i1"),
 "HardhatBeetle": ExtResource("73_m83jr"),
 "HidingZol": ExtResource("20_fy2hy"),
+"InstrumentOfTheSirens": ExtResource("21_rthj7"),
 "Keese": ExtResource("68_2hnnv"),
 "MiniMoldorm": ExtResource("77_52gdh"),
 "Moldorm": ExtResource("16_mwso0"),
@@ -316,6 +328,9 @@ DebugLog = true
 position = Vector2(90, 91)
 motion_mode = 1
 Scroller = NodePath("../ScreenScroller")
+InstrumentSongs = [ExtResource("23_6apxe"), ExtResource("24_csj2d"), ExtResource("25_71unn"), ExtResource("26_arsaa"), ExtResource("27_1gnsm"), ExtResource("28_j8ano"), ExtResource("29_q5tx1"), ExtResource("30_dwmtk")]
+InstrumentWarpSound = ExtResource("31_3bspe")
+NoteTexture = ExtResource("32_8yj3e")
 
 [node name="ScreenScroller" type="Camera2D" parent="." unique_id=1437178914 node_paths=PackedStringArray("Target", "Warps")]
 script = ExtResource("4_e35ml")

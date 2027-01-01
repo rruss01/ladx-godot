@@ -99,7 +99,7 @@ public partial class Player
 		bool slashed = false;
 		if (IsDashing && SwordForward)
 		{
-			Vector2 probe = SwordHitbox.TileProbePoint(_facing, GlobalPosition + SpriteTopLeftOffset);
+			Vector2 probe = FrontProbe;
 			slashed = SlashAt(probe);
 		}
 

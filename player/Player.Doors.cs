@@ -13,9 +13,9 @@ public partial class Player
 		Inventory inventory = Inventory.Instance;
 		if (iTiles == null || inventory == null || inventory.CurrentDungeon < 0) return;
 
-		Vector2 probe = SwordHitbox.TileProbePoint(_facing, GlobalPosition + SpriteTopLeftOffset);
+		Vector2 probe = FrontProbe;
 
-		if (!iTiles.CanInteract(probe, Interaction.Unlock) && !iTiles.CanInteract(probe, Interaction.BossUnlock))
+		if (!iTiles.IsLockedDoor(probe))
 			return;
 		if (iTiles.CanInteract(probe, Interaction.BossUnlock))
 		{

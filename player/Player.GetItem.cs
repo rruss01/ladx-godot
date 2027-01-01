@@ -24,7 +24,7 @@ public partial class Player
 		if (InAir || _facing != Vector2I.Up) return false;
 		if (!Input.IsActionJustPressed("button_a") && !Input.IsActionJustPressed("button_b")) return false;
 
-		Vector2 probe = SwordHitbox.TileProbePoint(_facing, GlobalPosition + SpriteTopLeftOffset);
+		Vector2 probe = FrontProbe;
 
 		// Ask first, change later
 		if (InteractiveTiles.Instance?.CanInteract(probe, Interaction.Open) != true) return false;
@@ -86,8 +86,9 @@ public partial class Player
 		{
 			if (_getItemKeys.Count == 0)
 			{
-				ChangeState(_getItemId == ItemId.Sword1 ? PlayerState.SwordCeremony : PlayerState.Normal);
-				if (_getItemId >= ItemId.Instrument1 && _getItemId <= ItemId.Instrument8)
+				bool instrument = _getItemId >= ItemId.Instrument1 && _getItemId <= ItemId.Instrument8;
+				ChangeState(_getItemId == ItemId.Sword1 ? PlayerState.SwordCeremony : 
+					instrument ? PlayerState.PlayingInstrument : PlayerState.Normal);
 					MapManager.Instance?.LeaveDungeon();
 				return;
 			}

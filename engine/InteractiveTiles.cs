@@ -108,6 +108,9 @@ public partial class InteractiveTiles : Node
 	// Audio bus the effect sounds play on.
 	[Export] public StringName SoundBus { get; set; } = "Master";
 
+	public bool IsLockedDoor(Vector2 p) => CanInteract(p, Interaction.Unlock) || CanInteract(p, Interaction.BossUnlock);
+	public bool IsHollow(Vector2 p) => IsLockedDoor(p) || CanInteract(p, Interaction.Bomb);
+
 	private readonly Dictionary<int, TileBehavior> _behaviors = new();
 	private readonly Dictionary<Vector2I, int> _current = new(); // this room: cell -> tile id (-1 = inert)
 	private readonly Dictionary<Vector2I, int> _shown = new();

@@ -38,19 +38,8 @@ public partial class CollectiblesPanel : Control
 	private const int InstrumentPlaceholderX = 1;
 	private const int InstrumentX0 = 18, InstrumentStep = 17;
 
-	// Instrument color cycle
-	private static readonly int[,] CycleColors =
-	{
-		{ 0x00A048, 0x004020 }, { 0x008870, 0x003830 }, { 0x0068A0, 0x003040 }, { 0x4040F8, 0x202068 },
-		{ 0x6828F8, 0x301060 }, { 0x8010B8, 0x380850 }, { 0x900080, 0x400038 }, { 0xA80060, 0x480028 },
-		{ 0xB80028, 0x480000 }, { 0xB83008, 0x501808 }, { 0xB84808, 0x502008 }, { 0xB86010, 0x502808 },
-		{ 0xA87810, 0x483008 }, { 0x808010, 0x383808 }, { 0x589008, 0x284008 }, { 0x00A800, 0x004800 },
-	};
-	private const int CycleStepFrames = 8;
 	private ShaderMaterial _cycleMaterial;
 	private ShaderMaterial _digitMaterial;
-	private int _cycleFrame;
-
 	private Texture2D _sheet;
 	private readonly Texture2D[] _digits = new Texture2D[10];
 
@@ -81,7 +70,6 @@ public partial class CollectiblesPanel : Control
 		_digitMaterial.SetShaderParameter("key_color", new Vector3(1f, 1f, 140f / 255f));
 
 		_cycleMaterial = new ShaderMaterial { Shader = GD.Load<Shader>(CycleShaderPath) };
-		ApplyCycle(0);
 
 		LoadPictures();
 		BuildCells();
@@ -192,24 +180,10 @@ public partial class CollectiblesPanel : Control
 	public override void _PhysicsProcess(double delta)
 	{
 		if (!IsVisibleInTree())
-		{
-			_cycleFrame = 0;
 			return;
-		}
 
-		_cycleFrame++;
-		ApplyCycle(_cycleFrame / CycleStepFrames % (CycleColors.GetLength(0)));
+		RainbowCycle.Apply(_cycleMaterial);
 	}
-
-	private void ApplyCycle(int step)
-	{
-		_cycleMaterial.SetShaderParameter("light_color", ToRgb(CycleColors[step, 0]));
-		_cycleMaterial.SetShaderParameter("dark_color", ToRgb(CycleColors[step, 1]));
-	}
-
-	// 0xRRGGBB -> 0..1 floats. Plain vec3 uniforms so 2D rendering uses the numbers as written.
-	private static Vector3 ToRgb(int rgb) =>
-		new Vector3(((rgb >> 16) & 0xFF) / 255f, ((rgb >> 8) & 0xFF) / 255f, (rgb & 0xFF) / 255f);
 
 	// Public so InventoryMenu can refresh it when it opens (and on the signal).
 	public void Refresh()

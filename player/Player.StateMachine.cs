@@ -13,7 +13,8 @@ public enum PlayerState
 	LedgeHopping,
 	Falling,
 	Drowning,
-	Teleporting
+	Teleporting,
+	PlayingInstrument
 }
 
 public partial class Player
@@ -90,7 +91,8 @@ public partial class Player
 			case PlayerState.GettingItem:
 				_getItemTick = 0;
 				_getItemBoxOpen = false;
-				if (to != PlayerState.SwordCeremony)
+				if (to != PlayerState.SwordCeremony &&
+					to != PlayerState.PlayingInstrument)
 					DropHeldIcon();
 				break;
 
@@ -107,6 +109,9 @@ public partial class Player
 			case PlayerState.Drowning:
 				_sprite.Visible = true;
 				_sprite.Scale = Vector2.One;
+				break;
+			case PlayerState.PlayingInstrument:
+				DropHeldIcon();
 				break;
 		}
 	}
