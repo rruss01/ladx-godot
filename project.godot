@@ -13,7 +13,7 @@ config_version=5
 config/name="ARPG Godot Project"
 run/main_scene="uid://dtblt8g3o488a"
 config/features=PackedStringArray("4.8", "C#", "Forward Plus")
-config/icon="res://icon.svg"
+config/icon="uid://bom31codavkbr"
 
 [audio]
 
