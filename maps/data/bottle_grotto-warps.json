@@ -1,0 +1,20 @@
+[
+	{ "room": [1, 6], "area": [64, 112, 32, 16], "to": "overworld", "toRoom": [4, 2], "toPos": [56, 34] },
+
+	{ "room": [5, 3], "area": [128, 16, 16, 16], "to": "bottle_grotto", "toRoom": [2, 2], "toPos": [24, 16] },
+	{ "room": [2, 2], "area": [16, 0, 16, 8],    "to": "bottle_grotto", "toRoom": [5, 3], "toPos": [136, 40] },
+	{ "room": [5, 0], "area": [128, 16, 16, 16], "flag": "bottle_grotto:event:50", "to": "bottle_grotto", "toRoom": [3, 2], "toPos": [136, 16] },
+	{ "room": [3, 2], "area": [128, 0, 16, 8],   "to": "bottle_grotto", "toRoom": [5, 0], "toPos": [136, 40] },
+	{ "room": [1, 2], "area": [64, 64, 16, 16],  "to": "bottle_grotto", "toRoom": [2, 3], "toPos": [24, 120] },
+	{ "room": [2, 3], "area": [16, 120, 16, 8],  "to": "bottle_grotto", "toRoom": [1, 2], "toPos": [72, 88] },
+	{ "room": [4, 1], "area": [16, 16, 16, 16],  "to": "bottle_grotto", "toRoom": [3, 3], "toPos": [136, 120] },
+	{ "room": [3, 3], "area": [128, 120, 16, 8], "to": "bottle_grotto", "toRoom": [4, 1], "toPos": [24, 40] },
+	{ "room": [0, 3], "area": [112, 96, 16, 16], "to": "bottle_grotto", "toRoom": [2, 1], "toPos": [24, 16] },
+	{ "room": [2, 1], "area": [16, 0, 16, 8],    "to": "bottle_grotto", "toRoom": [0, 3], "toPos": [120, 120] },
+	{ "room": [5, 4], "area": [128, 16, 16, 16], "flag": "bottle_grotto:event:54", "to": "bottle_grotto", "toRoom": [3, 1], "toPos": [136, 16] },
+	{ "room": [3, 1], "area": [128, 0, 16, 8],   "to": "bottle_grotto", "toRoom": [5, 4], "toPos": [136, 40] },
+
+	{ "room": [1, 1], "fall": true, "to": "bottle_grotto", "toRoom": [1, 6], "toPos": [80, 124] },
+	{ "room": [0, 2], "area": [64, 48, 16, 16], "flag": "bottle_grotto:event:02", "teleport": true, "to": "bottle_grotto", "toRoom": [1, 6], "toPos": [72, 56] },
+	{ "room": [1, 6], "area": [64, 48, 16, 16], "flag": "bottle_grotto:event:02", "teleport": true, "to": "bottle_grotto", "toRoom": [0, 2], "toPos": [72, 56] }
+]

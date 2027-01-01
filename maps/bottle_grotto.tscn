@@ -2,10 +2,37 @@
 
 [ext_resource type="Script" uid="uid://csx03j8hjp546" path="res://maps/MapInfo.cs" id="1_dsabx"]
 [ext_resource type="Texture2D" uid="uid://cn8png1vmtrmg" path="res://assets/maps/collision/bottle_grotto-collision.png" id="2_trxl5"]
-[ext_resource type="Texture2D" uid="uid://dbjokhh7a8dc6" path="res://assets/maps/tiles/tail_cave-tile_ids.png" id="3_qwfao"]
+[ext_resource type="Texture2D" uid="uid://b5svwm5txhid1" path="res://assets/maps/tiles/bottle_grotto-tile_ids.png" id="3_p6p0u"]
 [ext_resource type="Texture2D" uid="uid://cov35ea714t6c" path="res://assets/maps/bottle_grotto.png" id="4_dsabx"]
+[ext_resource type="Script" uid="uid://b02tqobym0hxl" path="res://engine/music/MusicRegionEntry.cs" id="4_p6p0u"]
 [ext_resource type="Texture2D" uid="uid://c4q30pbqm75r8" path="res://assets/maps/tiles/bottle_grotto-animated.png" id="5_dsabx"]
+[ext_resource type="Script" uid="uid://i35eoecuq4p4" path="res://engine/music/MusicRegions.cs" id="5_lke50"]
 [ext_resource type="Texture2D" uid="uid://nm5qcl0yfje2" path="res://assets/maps/tiles/bottle_grotto-atlas.png" id="6_v6q85"]
+
+[sub_resource type="Resource" id="Resource_nxwnk"]
+script = ExtResource("4_p6p0u")
+Letter = "B"
+Track = 14
+metadata/_custom_type_script = "uid://b02tqobym0hxl"
+
+[sub_resource type="Resource" id="Resource_walnc"]
+script = ExtResource("4_p6p0u")
+Letter = "C"
+Track = 8
+metadata/_custom_type_script = "uid://b02tqobym0hxl"
+
+[sub_resource type="Resource" id="Resource_xtmf6"]
+script = ExtResource("5_lke50")
+Default = 14
+Grid = "BBBBBB
+BBCCBB
+BBCCBB
+BBCCBB
+BBBBBB
+BBBBBB
+BBBBBB"
+Legend = Array[ExtResource("4_p6p0u")]([SubResource("Resource_nxwnk"), SubResource("Resource_walnc")])
+metadata/_custom_type_script = "uid://i35eoecuq4p4"
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_v6q85"]
 texture = ExtResource("4_dsabx")
@@ -3523,12 +3550,21 @@ sources/0 = SubResource("TileSetAtlasSource_p6p0u")
 [node name="BottleGrotto" type="Node2D" unique_id=1774674637 node_paths=PackedStringArray("Animated", "Objects")]
 script = ExtResource("1_dsabx")
 MapId = "bottle_grotto"
-MaxRoom = Vector2i(6, 5)
+MaxRoom = Vector2i(5, 6)
+DungeonId = 2
+SideViewRooms = Array[Vector2i]([Vector2i(2, 1), Vector2i(3, 1), Vector2i(2, 2), Vector2i(3, 2), Vector2i(2, 3), Vector2i(3, 3)])
 CollisionMask = ExtResource("2_trxl5")
-TileIds = ExtResource("3_qwfao")
+TileIds = ExtResource("3_p6p0u")
+TileLabels = "res://maps/data/bottle_grotto-interactive_tiles.json"
+TerrainTable = "res://maps/data/bottle_grotto-terrain.json"
+EventTable = "res://maps/data/bottle_grotto-events.json"
 Animated = NodePath("Animated")
 Objects = NodePath("Objects")
+MusicRegions = SubResource("Resource_xtmf6")
 Music = 14
+ExitMap = "uid://ffsh41po7lb3"
+ExitRoom = Vector2i(4, 2)
+ExitPosition = Vector2i(56, 34)
 
 [node name="Background" type="TileMapLayer" parent="." unique_id=1234633269]
 z_index = -4

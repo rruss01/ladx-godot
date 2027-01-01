@@ -19,5 +19,15 @@
  "tail_cave:33:0": "SmallKey",
  "tail_cave:34:0": "SmallKey",
  "tail_cave:44:0": "Map",
- "tail_cave:52:0": "StoneSlab"
+ "tail_cave:52:0": "StoneSlab",
+ "bottle_grotto:00:0": "PowerBracelet1",
+ "bottle_grotto:10:0": "Rupees20",
+ "bottle_grotto:20:0": "SmallKey",
+ "bottle_grotto:11:0": "Map",
+ "bottle_grotto:41:0": "BossKey",
+ "bottle_grotto:04:0": "StoneSlab",
+ "bottle_grotto:16:0": "Rupees50",
+ "bottle_grotto:26:0": "Compass",
+ "bottle_grotto:36:0": "SmallKey",
+ "bottle_grotto:46:0": "SmallKey"
 }

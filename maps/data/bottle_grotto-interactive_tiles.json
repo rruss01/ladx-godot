@@ -1,0 +1,11 @@
+{
+ "12": { "lift": { "r": 11, "e": "", "p": 1, "s": [1, 0] } },
+ "19": { "open": { "r": -1 }, "perm": true, "hookshot": true },
+ "15": { "toggle": { "r": 13 } },
+ "13": { "toggle": { "r": 15 }, "walk": true },
+ "18": { "powder": { "r": 41 }, "fire": { "r": 41 } },
+ "41": { "torch": true, "solid": true },
+ "87": { "torch": true, "solid": true },
+ "91": { "press": { "r": -1 }, "perm": true, "walk": true },
+ "54": { "stand": { "r": 16, "t": 40 } }
+}
