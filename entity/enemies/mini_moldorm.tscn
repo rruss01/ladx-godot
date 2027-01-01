@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://uorsx2oo0bpg" path="res://assets/entity/mini_moldorm.png" id="2_vl532"]
 [ext_resource type="AudioStream" uid="uid://cti8qn4v0wpmb" path="res://audio/sfx/enemies/general/enemy_die.wav" id="3_u4lvn"]
 [ext_resource type="AudioStream" uid="uid://cpygavm6a7paq" path="res://audio/sfx/enemies/general/enemy_fall.wav" id="4_87lcj"]
-[ext_resource type="PackedScene" path="res://engine/fx/death_cloud.tscn" id="5_77mwv"]
+[ext_resource type="PackedScene" uid="uid://dosqkldvd05p" path="res://engine/fx/death_cloud.tscn" id="5_77mwv"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_sn8u8"]
 atlas = ExtResource("2_vl532")

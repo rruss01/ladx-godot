@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://bd6cou85ghvyq" path="res://assets/player/roy_complete.png" id="2_yllr7"]
 [ext_resource type="AudioStream" uid="uid://cu680fvl8x6kx" path="res://audio/sfx/player/player_rebound.wav" id="3_32hag"]
 [ext_resource type="Texture2D" uid="uid://dw6uj4h7wna7p" path="res://assets/hud/weapons_items_hud.png" id="3_g1dw6"]
-[ext_resource type="PackedScene" path="res://engine/fx/sword_clink.tscn" id="3_q28gw"]
+[ext_resource type="PackedScene" uid="uid://b54f132ngmv2p" path="res://engine/fx/sword_clink.tscn" id="3_q28gw"]
 [ext_resource type="Shader" uid="uid://bepauv4h7vvhn" path="res://items/swingable.gdshader" id="3_qjkh3"]
 [ext_resource type="AudioStream" uid="uid://dymt0xkf4k8nn" path="res://audio/sfx/player/events/fanfare_item.wav" id="4_e7oew"]
 [ext_resource type="PackedScene" uid="uid://vxj7bksicqma" path="res://engine/fx/boots_dust.tscn" id="4_ge24q"]

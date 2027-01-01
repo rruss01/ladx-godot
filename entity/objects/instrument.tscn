@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bow8m0aju5qt5" path="res://engine/items/InstrumentPickup.cs" id="1_qvg12"]
 [ext_resource type="Shader" uid="uid://cpop6em0c7svm" path="res://ui/instrument_cycle.gdshader" id="2_ejlfl"]
+[ext_resource type="Texture2D" uid="uid://bkx1jm37sh3v2" path="res://assets/items/textures/bracelet1.tres" id="3_tdahn"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_qvg12"]
 shader = ExtResource("2_ejlfl")
@@ -16,6 +17,7 @@ script = ExtResource("1_qvg12")
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=84373112]
 material = SubResource("ShaderMaterial_qvg12")
+texture = ExtResource("3_tdahn")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=607752434]
 visible = false

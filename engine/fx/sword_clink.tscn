@@ -1,11 +1,10 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene format=3 uid="uid://b54f132ngmv2p"]
 
-[ext_resource type="Script" path="res://engine/fx/src/TimedFx.cs" id="1_timedfx"]
-[ext_resource type="Texture2D" path="res://assets/fx/sword_clink.png" id="2_sheet"]
+[ext_resource type="Script" uid="uid://bnoy3wsalker7" path="res://engine/fx/src/TimedFx.cs" id="1_timedfx"]
+[ext_resource type="Texture2D" uid="uid://fbfmumr3kwf3" path="res://assets/fx/sword_clink.png" id="2_sheet"]
 
-[node name="SwordClink" type="Node2D"]
+[node name="SwordClink" type="Node2D" unique_id=1722456717]
 z_index = 10
 script = ExtResource("1_timedfx")
 Sheet = ExtResource("2_sheet")
-FrameTicks = PackedInt32Array(7, 8)
 SheetOffset = Vector2(-1, 0)

@@ -1,9 +1,9 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene format=3 uid="uid://dosqkldvd05p"]
 
-[ext_resource type="Script" path="res://engine/fx/src/TimedFx.cs" id="1_timedfx"]
-[ext_resource type="Texture2D" path="res://assets/fx/death_cloud.png" id="2_sheet"]
+[ext_resource type="Script" uid="uid://bnoy3wsalker7" path="res://engine/fx/src/TimedFx.cs" id="1_timedfx"]
+[ext_resource type="Texture2D" uid="uid://cwfi6nc5mud8o" path="res://assets/fx/death_cloud.png" id="2_sheet"]
 
-[node name="DeathCloud" type="Node2D"]
+[node name="DeathCloud" type="Node2D" unique_id=1260101742]
 z_index = 10
 script = ExtResource("1_timedfx")
 Sheet = ExtResource("2_sheet")
